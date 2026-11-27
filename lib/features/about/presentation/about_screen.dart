@@ -5,6 +5,7 @@ import '../../../core/constants/k_spacing.dart';
 import '../../../core/constants/kreate_links.dart';
 import '../../../core/widgets/k_glass_card.dart';
 import '../../../core/widgets/k_page_container.dart';
+import '../../tools/data/tools_registry.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -58,7 +59,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Version 1.0.0 · 150 Mathematical Tools Suite',
+                  'Version 1.0.0 · ${ToolsRegistry.allTools.length} Mathematical Tools Suite',
                   style: TextStyle(color: textSecondary, fontSize: 13),
                 ),
                 const SizedBox(height: 4),
@@ -90,7 +91,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: KSpacing.sm),
                 Text(
-                  'Calculator is a high-precision, offline-first mathematical suite featuring 150 specialized tools spanning Mathematics, Calculus, Linear Algebra, Geometry, Discrete Mathematics, Statistics, Classical Physics, Engineering, Chemistry, and Financial Analysis. Engineered for maximum speed, accuracy, and total offline privacy with zero tracking.',
+                  'Calculator is a high-precision, offline-first mathematical suite featuring ${ToolsRegistry.allTools.length} specialized tools spanning Mathematics, Calculus, Linear Algebra, Geometry, Discrete Mathematics, Statistics, Classical Physics, Engineering, Chemistry, and Financial Analysis. Engineered for maximum speed, accuracy, and total offline privacy with zero tracking.',
                   style: TextStyle(color: textSecondary, fontSize: 13, height: 1.5),
                 ),
               ],

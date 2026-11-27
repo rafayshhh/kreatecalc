@@ -129,6 +129,8 @@ import '../../features/tools/math/presentation/distributions_screen.dart';
 import '../../features/tools/math/presentation/ellipse_geometry_screen.dart';
 import '../../features/tools/math/presentation/euler_totient_screen.dart';
 import '../../features/tools/math/presentation/fibonacci_golden_screen.dart';
+import '../../features/tools/math/presentation/extended/extended_math_tools_catalog.dart';
+import '../../features/tools/math/presentation/extended/generic_math_tool_screen.dart';
 import '../../features/tools/math/presentation/fraction_screen.dart';
 import '../../features/tools/math/presentation/gcd_lcm_screen.dart';
 import '../../features/tools/math/presentation/geometry_2d_screen.dart';
@@ -229,7 +231,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
 
-          // Branch 1: Tools (150 Specialized Calculation Tools)
+          // Branch 1: Tools (200 Specialized Calculation Tools)
           StatefulShellBranch(
             routes: [
               GoRoute(
@@ -1100,7 +1102,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                       ),
                     ],
                   ),
-                  // --- Group: MATH (65 tools / part of 150+ suite) ---
+                  // --- Group: MATH (101 tools / part of 200+ suite) ---
                   GoRoute(
                     path: 'math',
                     builder: (context, state) => const ToolsScreen(),
@@ -1566,6 +1568,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             initialStateJson: initialState,
                           );
                         },
+                      ),
+                      ...ExtendedMathToolsCatalog.allSpecs.map(
+                        (spec) => GoRoute(
+                          path: spec.id,
+                          builder: (context, state) {
+                            final initialState = WebStateSerializer.decodeState(
+                              state.uri.queryParameters['state'],
+                            );
+                            return GenericMathToolScreen(
+                              spec: spec,
+                              initialStateJson: initialState,
+                            );
+                          },
+                        ),
                       ),
                       GoRoute(
                         path: 'advanced',

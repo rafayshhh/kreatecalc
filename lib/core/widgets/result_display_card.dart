@@ -136,24 +136,23 @@ class ResultDisplayCard extends StatelessWidget {
           ),
           if (secondaryLabel != null && secondaryValue != null) ...[
             const SizedBox(height: KSpacing.sm),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '$secondaryLabel: ',
-                  style: TextStyle(color: textSecondary, fontSize: 13),
-                ),
-                Expanded(
-                  child: Text(
-                    secondaryValue!,
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '$secondaryLabel: ',
+                    style: TextStyle(color: textSecondary, fontSize: 13),
+                  ),
+                  TextSpan(
+                    text: secondaryValue!,
                     style: TextStyle(
                       color: textPrimary,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
           if (formula != null) ...[

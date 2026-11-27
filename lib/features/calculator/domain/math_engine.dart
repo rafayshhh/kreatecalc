@@ -33,17 +33,20 @@ class CalculatorEngine {
     String expr = expression.trim();
     if (expr.isEmpty) return 0.0;
 
-    for (final entry in variables.entries) {
+    final sortedEntries = variables.entries.toList()
+      ..sort((a, b) => b.key.length.compareTo(a.key.length));
+
+    for (final entry in sortedEntries) {
+      final key = RegExp.escape(entry.key);
       final valStr = '(${entry.value})';
       expr = expr.replaceAllMapped(
-        RegExp(r'(\d)' + RegExp.escape(entry.key)),
+        RegExp(r'(\d|\))' + key + r'(?![a-zA-Z])'),
         (m) => '${m[1]}*$valStr',
       );
       expr = expr.replaceAllMapped(
-        RegExp(r'(\))' + RegExp.escape(entry.key)),
-        (m) => '${m[1]}*$valStr',
+        RegExp(r'(?<![a-zA-Z])' + key + r'(?![a-zA-Z])'),
+        (m) => valStr,
       );
-      expr = expr.replaceAll(entry.key, valStr);
     }
 
     final parser = _MathParser(expr, angleMode);
@@ -476,6 +479,18 @@ class _MathParser {
       case 'ln':
         if (x <= 0) throw ArgumentError('ln of non-positive number');
         return math.log(x);
+      case 'exp':
+        return math.exp(x);
+      case 'sinh':
+        return (math.exp(x) - math.exp(-x)) / 2.0;
+      case 'cosh':
+        return (math.exp(x) + math.exp(-x)) / 2.0;
+      case 'tanh':
+        if (x > 20.0) return 1.0;
+        if (x < -20.0) return -1.0;
+        final eX = math.exp(x);
+        final eMinusX = math.exp(-x);
+        return (eX - eMinusX) / (eX + eMinusX);
       case 'abs':
         return x.abs();
       default:

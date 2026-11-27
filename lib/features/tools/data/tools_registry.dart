@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import '../domain/tool_definition.dart';
+import '../math/presentation/extended/extended_math_tools_catalog.dart';
 
-/// Centralized registry of all 150 specialized mathematical, scientific,
+/// Centralized registry of all 200 specialized mathematical, scientific,
 /// engineering, and everyday calculation tools.
 class ToolsRegistry {
   ToolsRegistry._();
 
   static final List<ToolDefinition> allTools = [
     // =========================================
-    // Mathematics, Calculus & Geometry (51 Tools)
+    // Mathematics, Calculus & Geometry (101 Tools)
     // =========================================
     const ToolDefinition(
       id: 'complex_number',
@@ -520,6 +521,7 @@ class ToolsRegistry {
       route: '/tools/math/triangle_solver',
       keywords: ['geometry', 'area', 'volume', 'shape', 'angles', 'perimeter'],
     ),
+    ...ExtendedMathToolsCatalog.toToolDefinitions(),
     // =========================================
     // Statistics & Probability (14 Tools)
     // =========================================

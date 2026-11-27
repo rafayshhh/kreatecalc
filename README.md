@@ -5,7 +5,7 @@
 <h1 align="center">Calculator</h1>
 
 <p align="center">
-  <b>High-Precision Offline Calculation Engine & 150+ Specialized Scientific Tools</b><br />
+  <b>High-Precision Offline Calculation Engine & 200 Specialized Scientific Tools</b><br />
   Built with Flutter & Dart for Android, Web, and Desktop.
 </p>
 
@@ -36,12 +36,12 @@
 
 ---
 
-### 2. Toolbox Hub & 150+ Specialized Calculators
+### 2. Toolbox Hub & 200 Specialized Calculators
 
-| Toolbox Hub | 150+ Tools Directory | Tip & Bill Split | Compound Interest |
+| Toolbox Hub | 200 Tools Directory | Tip & Bill Split | Compound Interest |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/screen_toolbox_hub.png" width="100%" alt="Toolbox Hub" /> | <img src="docs/screenshots/screen_tools_directory.png" width="100%" alt="All Tools Directory" /> | <img src="docs/screenshots/screen_tip_calculator.png" width="100%" alt="Tip Calculator" /> | <img src="docs/screenshots/screen_compound_interest.png" width="100%" alt="Compound Interest" /> |
-| **10 Domain Categories**<br />Finance, Math, Physics, Engineering, Chemistry, Developer, Everyday, Date/Time. | **Search & Filter**<br />Instant search across 150+ tools with Favorites and Recents tabs. | **Interactive Breakdown**<br />Tip rate chips, split dining checks, and formula breakdown cards. | **Financial Growth**<br />Principal, annual rate, compounding intervals, and final balance projections. |
+| **10 Domain Categories**<br />Finance, Math, Physics, Engineering, Chemistry, Developer, Everyday, Date/Time. | **Search & Filter**<br />Instant search across 200 tools with Favorites and Recents tabs. | **Interactive Breakdown**<br />Tip rate chips, split dining checks, and formula breakdown cards. | **Financial Growth**<br />Principal, annual rate, compounding intervals, and final balance projections. |
 
 ---
 
@@ -62,7 +62,7 @@
   * **Equation Solver**: Linear, quadratic, and numerical root finding.
   * **Function Grapher**: Interactive $y = f(x)$ function plotting with pan and zoom.
   * **Function Table Generator**: Discrete interval step-evaluation.
-* **150+ Specialized Mathematical & Scientific Tools**:
+* **200 Specialized Mathematical & Scientific Tools**:
   * **Calculus & Analysis**: Derivatives, Definite Simpson Integration, Limits, Taylor Series, Root Bisection, Tangent & Normal Equations.
   * **Linear Algebra**: Eigenvalues & Trace, Matrix Inverse ($A^{-1}$), Gaussian Elimination Linear Systems, Vector Projection, 3D Cross/Dot Products.
   * **Geometry 2D & 3D**: SSS Triangle Solver, Circle/Sector, Regular Polygons, Spheres, Cylinders, Cones, Pyramids, Prisms, Tori, Conic Sections.

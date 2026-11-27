@@ -64,7 +64,7 @@ class ToolsScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '150+ Specialized Calculators',
+                          '${ToolsRegistry.allTools.length} Specialized Calculators',
                           style: TextStyle(
                             color: textPrimary,
                             fontWeight: FontWeight.bold,
