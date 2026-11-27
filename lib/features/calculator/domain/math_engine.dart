@@ -69,9 +69,12 @@ class CalculatorEngine {
     if (val.isNaN) throw ArgumentError('Result is undefined (NaN)');
     if (val.isInfinite) throw ArgumentError('Division by zero');
 
-    // Round very close to integer or zero
-    if ((val - val.roundToDouble()).abs() < 1e-11) {
-      val = val.roundToDouble();
+    // Round very close to non-zero integer or near-zero float noise
+    final rounded = val.roundToDouble();
+    if (rounded != 0.0 && (val - rounded).abs() < 1e-11) {
+      val = rounded;
+    } else if (rounded == 0.0 && val.abs() < 1e-15) {
+      val = 0.0;
     }
 
     if (val == 0.0 || val == -0.0) return '0';
@@ -82,6 +85,21 @@ class CalculatorEngine {
 
     if (val % 1 == 0 && val.abs() < 1e14) {
       return val.toInt().toString();
+    }
+
+    final absVal = val.abs();
+    if (absVal > 0 && (absVal < 1e-9 || absVal >= 1e14)) {
+      String exp = val.toStringAsExponential(6);
+      if (exp.contains('e')) {
+        final parts = exp.split('e');
+        var mantissa = parts[0];
+        if (mantissa.contains('.')) {
+          mantissa = mantissa.replaceAll(RegExp(r'0+$'), '');
+          mantissa = mantissa.replaceAll(RegExp(r'\.$'), '');
+        }
+        return '${mantissa}e${parts[1]}';
+      }
+      return exp;
     }
 
     // Format float with up to 10 decimal places, stripping trailing zeros
@@ -229,6 +247,9 @@ class _MathParser {
   }
 
   double _computePower(double base, double exponent) {
+    if (base == 0 && exponent < 0) {
+      throw ArgumentError('Division by zero');
+    }
     if (base >= 0) {
       return math.pow(base, exponent).toDouble();
     }
@@ -424,7 +445,17 @@ class _MathParser {
         final c = math.cos(rad);
         return (c.abs() < 1e-15) ? 0.0 : c;
       case 'tan':
+        if (angleMode == AngleMode.degrees && ((x - 90) % 180).abs() < 1e-11) {
+          throw ArgumentError('Tangent is undefined at $x°');
+        }
+        if (angleMode == AngleMode.gradians && ((x - 100) % 200).abs() < 1e-11) {
+          throw ArgumentError('Tangent is undefined at $x grad');
+        }
         final rad = _toRad(x);
+        final c = math.cos(rad);
+        if (c.abs() < 1e-15) {
+          throw ArgumentError('Tangent is undefined');
+        }
         return math.tan(rad);
       case 'asin':
         if (x < -1.0 || x > 1.0) throw ArgumentError('asin domain is [-1, 1]');

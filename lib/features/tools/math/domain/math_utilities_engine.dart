@@ -83,30 +83,39 @@ class MathUtilitiesEngine {
       throw ArgumentError('Denominator cannot be zero');
     }
 
+    final isNegative = (numerator < 0) ^ (denominator < 0);
+    final absNum = numerator.abs();
+    final absDen = denominator.abs();
     final double decimal = numerator / denominator;
-    final whole = numerator ~/ denominator;
-    final rem = (numerator % denominator).abs();
+    final whole = absNum ~/ absDen;
+    final rem = absNum % absDen;
 
     if (rem == 0) {
+      final signedWhole = isNegative ? -whole : whole;
       return FractionResult(
         numerator: 0,
         denominator: 1,
-        wholeNumber: whole,
-        mixedFraction: '$whole',
+        wholeNumber: signedWhole,
+        mixedFraction: '$signedWhole',
         decimal: decimal,
       );
     }
 
-    final divisor = gcd(rem, denominator.abs());
+    final divisor = gcd(rem, absDen);
     final simpNum = rem ~/ divisor;
-    final simpDen = denominator.abs() ~/ divisor;
+    final simpDen = absDen ~/ divisor;
 
-    final mixed = whole != 0 ? '$whole $simpNum/$simpDen' : '$simpNum/$simpDen';
+    final String mixed = whole > 0
+        ? '${isNegative ? '-' : ''}$whole $simpNum/$simpDen'
+        : '${isNegative ? '-' : ''}$simpNum/$simpDen';
+
+    final signedWhole = isNegative && whole > 0 ? -whole : whole;
+    final signedNum = isNegative && whole == 0 ? -simpNum : simpNum;
 
     return FractionResult(
-      numerator: simpNum,
+      numerator: signedNum,
       denominator: simpDen,
-      wholeNumber: whole,
+      wholeNumber: signedWhole,
       mixedFraction: mixed,
       decimal: decimal,
     );

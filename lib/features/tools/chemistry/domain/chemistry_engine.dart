@@ -105,14 +105,30 @@ class ChemistryEngine {
     'U': ('Uranium', 238.03),
   };
 
+  /// Normalizes unicode subscripts (e.g. H₂O -> H2O)
+  static String normalizeSubscripts(String input) {
+    const subscripts = {
+      '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
+      '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+    };
+    var result = input;
+    subscripts.forEach((sub, digit) {
+      result = result.replaceAll(sub, digit);
+    });
+    return result;
+  }
+
   /// Parses formula and computes total molar mass and elemental breakdown
   static MolarMassResult calculateMolarMass(String formula) {
-    final trimmed = formula.trim();
+    final trimmed = normalizeSubscripts(formula.trim());
     if (trimmed.isEmpty) {
       throw ArgumentError('Chemical formula cannot be empty');
     }
 
     final counts = _parseFormula(trimmed);
+    if (counts.isEmpty) {
+      throw ArgumentError('Invalid chemical formula: no elements parsed');
+    }
     double totalMass = 0;
     final breakdown = <ElementBreakdown>[];
 
@@ -147,18 +163,20 @@ class ChemistryEngine {
     );
   }
 
-  static Map<String, int> _parseFormula(String formula) {
+  static Map<String, int> _parseFormula(String rawFormula) {
+    final formula = normalizeSubscripts(rawFormula);
     int index = 0;
 
-    Map<String, int> parseGroup() {
+    Map<String, int> parseGroup({String? expectedClosingBracket}) {
       final groupCounts = <String, int>{};
 
       while (index < formula.length) {
         final ch = formula[index];
 
         if (ch == '(' || ch == '[' || ch == '{') {
+          final closingBracket = ch == '(' ? ')' : (ch == '[' ? ']' : '}');
           index++;
-          final sub = parseGroup();
+          final sub = parseGroup(expectedClosingBracket: closingBracket);
           int multiplier = 1;
           final numStart = index;
           while (index < formula.length && RegExp(r'[0-9]').hasMatch(formula[index])) {
@@ -171,6 +189,9 @@ class ChemistryEngine {
             groupCounts[k] = (groupCounts[k] ?? 0) + v * multiplier;
           });
         } else if (ch == ')' || ch == ']' || ch == '}') {
+          if (expectedClosingBracket == null || ch != expectedClosingBracket) {
+            throw ArgumentError('Unmatched closing bracket "$ch" in formula: $rawFormula');
+          }
           index++;
           return groupCounts;
         } else if (RegExp(r'[A-Z]').hasMatch(ch)) {
@@ -189,9 +210,15 @@ class ChemistryEngine {
             count = int.parse(formula.substring(numStart, index));
           }
           groupCounts[symbol] = (groupCounts[symbol] ?? 0) + count;
-        } else {
+        } else if (ch == ' ' || ch == '\t') {
           index++;
+        } else {
+          throw ArgumentError('Unexpected character "$ch" in formula: $rawFormula');
         }
+      }
+
+      if (expectedClosingBracket != null) {
+        throw ArgumentError('Unclosed bracket "$expectedClosingBracket" in formula: $rawFormula');
       }
 
       return groupCounts;

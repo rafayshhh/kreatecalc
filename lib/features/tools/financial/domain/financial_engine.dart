@@ -134,6 +134,8 @@ class FinancialEngine {
     if (contrib > 0 && r > 0) {
       final pmtFutureVal = contrib * ((math.pow(1.0 + r, totalCompounds) - 1.0) / r);
       amount += pmtFutureVal;
+    } else if (contrib > 0 && r == 0) {
+      amount += contrib * totalCompounds;
     }
 
     final totalPrincipal = principal + (contrib * totalCompounds);

@@ -196,7 +196,8 @@ class FinanceEngine {
         res = avg != 0 ? ((val1 - val2).abs() / avg) * 100.0 : double.nan;
         break;
       case 'reversePercent':
-        res = val2 / (1.0 + (val1 / 100.0));
+        final denom = 1.0 + (val1 / 100.0);
+        res = denom.abs() > 1e-12 ? val2 / denom : double.nan;
         break;
       default:
         res = 0.0;

@@ -201,6 +201,15 @@ class LinearAlgebraEngine {
     required List<double> u,
     required List<double> v,
   }) {
+    if (u.length != v.length || u.isEmpty) {
+      return {
+        'error': 'Vectors must be non-empty and of identical dimensions',
+        'proj': <double>[],
+        'scalarProj': 0.0,
+        'angleDeg': 0.0,
+      };
+    }
+
     double dot = 0;
     double normU2 = 0;
     double normV2 = 0;
