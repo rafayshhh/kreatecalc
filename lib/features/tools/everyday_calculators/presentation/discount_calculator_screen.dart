@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
@@ -8,6 +7,7 @@ import '../../../../core/widgets/k_formula_card.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/discount_provider.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DiscountCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -45,7 +45,7 @@ class _DiscountCalculatorScreenState
       icon: Icons.local_offer_outlined,
       onBack: () {
         notifier.reset();
-        context.pop();
+        context.safeBackFromUri();
       },
       onRefresh: notifier.reset,
       inputs: [

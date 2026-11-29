@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class CagrScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -92,7 +92,7 @@ class _CagrScreenState extends ConsumerState<CagrScreen> {
       title: 'CAGR Calculator',
       description: 'Compute Compound Annual Growth Rate of investments across multi-year horizons.',
       icon: Icons.auto_graph_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(

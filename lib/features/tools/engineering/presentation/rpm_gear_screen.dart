@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class RpmGearScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _RpmGearScreenState extends ConsumerState<RpmGearScreen> {
       title: 'RPM & Gear Speed',
       description: 'Compute driven shaft rotational speed from input RPM and gear reduction ratio.',
       icon: Icons.sync_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _RpmGearScreenState extends ConsumerState<RpmGearScreen> {
             secondaryValue: '${(_outputRpm! * 2 * 3.14159265 / 60.0).toStringAsFixed(2)} rad/s',
             formula: 'RPM_out = RPM_in / Ratio',
             substitution: 'RPM_out = $_inputRpm / $_gearRatio = ${_outputRpm!.toStringAsFixed(1)} RPM',
-            onShare: () {},
           ),
         ],
       ],

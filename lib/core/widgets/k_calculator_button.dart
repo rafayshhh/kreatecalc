@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../constants/k_radius.dart';
 import '../theme/k_theme_extension.dart';
 
-class KCalculatorButton extends ConsumerWidget {
+class KCalculatorButton extends ConsumerStatefulWidget {
   final String label;
   final VoidCallback onTap;
   final bool isOperator;
@@ -27,23 +27,32 @@ class KCalculatorButton extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<KCalculatorButton> createState() => _KCalculatorButtonState();
+}
+
+class _KCalculatorButtonState extends ConsumerState<KCalculatorButton> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
     final palette = context.kPalette;
-    final borderColor = palette.glassBorder;
+    final borderColor = _hovered
+        ? palette.primary.withValues(alpha: 0.55)
+        : palette.glassBorder;
 
     Color bgColor;
     Color textColor;
 
-    if (isOperator) {
+    if (widget.isOperator) {
       bgColor = palette.operatorBg;
       textColor = palette.operatorText;
-    } else if (isAction) {
+    } else if (widget.isAction) {
       bgColor = palette.actionBg;
       textColor = palette.actionText;
-    } else if (isEqual) {
+    } else if (widget.isEqual) {
       bgColor = palette.equalsBg;
       textColor = palette.equalsText;
-    } else if (isSecondary) {
+    } else if (widget.isSecondary) {
       bgColor = palette.secondaryButtonBg;
       textColor = palette.secondaryButtonText;
     } else {
@@ -51,31 +60,41 @@ class KCalculatorButton extends ConsumerWidget {
       textColor = palette.numButtonText;
     }
 
+    if (_hovered && !widget.isEqual) {
+      bgColor = Color.lerp(bgColor, palette.primary, 0.08) ?? bgColor;
+    }
+
     return Semantics(
       button: true,
-      label: semanticLabel ?? label,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(KRadius.md),
-          child: Ink(
-            decoration: BoxDecoration(
-              color: bgColor,
-              borderRadius: BorderRadius.circular(KRadius.md),
-              border: Border.all(color: borderColor, width: 1),
-            ),
-            child: Center(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: fontSize ?? 28,
-                  fontWeight: isOperator || isEqual
-                      ? FontWeight.w600
-                      : FontWeight.w400,
-                  color: textColor,
+      label: widget.semanticLabel ?? widget.label,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hovered = true),
+        onExit: (_) => setState(() => _hovered = false),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: widget.onTap,
+            borderRadius: BorderRadius.circular(KRadius.md),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              decoration: BoxDecoration(
+                color: bgColor,
+                borderRadius: BorderRadius.circular(KRadius.md),
+                border: Border.all(color: borderColor, width: _hovered ? 1.4 : 1),
+              ),
+              child: Center(
+                child: Text(
+                  widget.label,
+                  style: TextStyle(
+                    fontSize: widget.fontSize ?? 26,
+                    fontWeight: widget.isOperator || widget.isEqual
+                        ? FontWeight.w600
+                        : FontWeight.w400,
+                    color: textColor,
+                  ),
+                  semanticsLabel: widget.semanticLabel ?? widget.label,
                 ),
-                semanticsLabel: semanticLabel ?? label,
               ),
             ),
           ),

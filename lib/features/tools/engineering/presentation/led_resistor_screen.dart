@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class LedResistorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -129,7 +129,7 @@ class _LedResistorScreenState extends ConsumerState<LedResistorScreen> {
       description:
           'Current-limiting series resistor & power dissipation for LEDs',
       icon: Icons.lightbulb_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(

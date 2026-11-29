@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class MeanMedianModeScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -66,7 +66,7 @@ class _MeanMedianModeScreenState extends ConsumerState<MeanMedianModeScreen> {
       title: 'Mean, Median & Mode',
       description: 'Analyze central tendency metrics across sample datasets.',
       icon: Icons.equalizer_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         _ctrl.text = '4, 8, 6, 5, 3, 2, 8, 9, 2, 5';
         _calculate();
@@ -93,7 +93,6 @@ class _MeanMedianModeScreenState extends ConsumerState<MeanMedianModeScreen> {
             secondaryValue: '${_result!['median']}',
             formula: 'Mean = Σx / N',
             substitution: 'Mode: ${_result!['mode']}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Median', value: '${_result!['median']}'),

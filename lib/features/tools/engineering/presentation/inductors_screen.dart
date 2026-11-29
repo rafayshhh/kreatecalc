@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class InductorsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -118,7 +118,7 @@ class _InductorsScreenState extends ConsumerState<InductorsScreen> {
       title: 'Inductor Networks',
       description: 'Compute equivalent inductance in series (ΣL) and parallel (1/L) circuits.',
       icon: Icons.repeat_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         setState(() {
           _controllers.clear();
@@ -184,7 +184,6 @@ class _InductorsScreenState extends ConsumerState<InductorsScreen> {
             secondaryValue: '${_parallelL!.toStringAsFixed(2)} mH',
             formula: 'L_series = Σ Lᵢ | 1/L_parallel = Σ (1/Lᵢ)',
             substitution: 'Series: ${_seriesL!.toStringAsFixed(2)} mH | Parallel: ${_parallelL!.toStringAsFixed(2)} mH',
-            onShare: () {},
           ),
         ],
       ],

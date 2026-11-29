@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
@@ -14,6 +13,7 @@ import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 enum IdealGasSolveMode { pressure, volume, moles, temperature }
 
@@ -280,7 +280,7 @@ class _IdealGasScreenState extends ConsumerState<IdealGasScreen> {
       title: 'Ideal Gas Law',
       description: 'Equation of state relating pressure, volume, amount, and temperature across ideal gases',
       icon: Icons.air_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         KVariableSelector<IdealGasSolveMode>(

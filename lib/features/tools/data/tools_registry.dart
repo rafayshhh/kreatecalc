@@ -333,7 +333,7 @@ class ToolsRegistry {
     ),
     const ToolDefinition(
       id: 'euler_totient',
-      title: 'Euler',
+      title: "Euler's Totient Function φ(n)",
       description: 'Counts positive integers up to n that are relatively prime to n',
       icon: Icons.tag_outlined,
       category: ToolCategory.mathematics,
@@ -578,7 +578,7 @@ class ToolsRegistry {
     const ToolDefinition(
       id: 'linear_regression',
       title: 'Ordinary Least Squares Linear Regression',
-      description: 'Finds best fit line y = mx + b, Pearson',
+      description: "Finds best fit line y = mx + b, Pearson's r, and coefficient of determination R²",
       icon: Icons.analytics_outlined,
       category: ToolCategory.statistics,
       subcategory: ToolSubcategory.statistics,
@@ -637,7 +637,7 @@ class ToolsRegistry {
     ),
     const ToolDefinition(
       id: 't_distribution',
-      title: 'Student',
+      title: "Student's t-Distribution Calculator",
       description: 'Computes degrees of freedom df = n - 1, t-score, and critical thresholds',
       icon: Icons.analytics_outlined,
       category: ToolCategory.statistics,
@@ -691,7 +691,7 @@ class ToolsRegistry {
     const ToolDefinition(
       id: 'force',
       title: 'Force Calculator',
-      description: 'Compute net force according to Newton',
+      description: "Compute net force according to Newton's Second Law (F = m · a).",
       icon: Icons.speed_outlined,
       category: ToolCategory.physics,
       subcategory: ToolSubcategory.mechanicsKinematics,
@@ -701,7 +701,7 @@ class ToolsRegistry {
     const ToolDefinition(
       id: 'gravitational_orbit',
       title: 'Orbital Mechanics & Gravitation',
-      description: 'Computes circular orbital velocity, period, and Newton',
+      description: "Computes circular orbital velocity, period, and Newton's universal gravitation",
       icon: Icons.speed_outlined,
       category: ToolCategory.physics,
       subcategory: ToolSubcategory.mechanicsKinematics,
@@ -730,7 +730,7 @@ class ToolsRegistry {
     ),
     const ToolDefinition(
       id: 'ohms_law',
-      title: 'Ohm',
+      title: "Ohm's Law Calculator",
       description: 'Solve voltage, current, and resistance in DC electrical circuits.',
       icon: Icons.speed_outlined,
       category: ToolCategory.physics,
@@ -903,8 +903,8 @@ class ToolsRegistry {
     ),
     const ToolDefinition(
       id: 'spring_force',
-      title: 'Spring Force (Hooke',
-      description: 'Calculate restoring elastic force (F = -kx) from Hooke',
+      title: "Spring Force (Hooke's Law)",
+      description: "Calculate restoring elastic force (F = -kx) from Hooke's Law.",
       icon: Icons.handyman_outlined,
       category: ToolCategory.engineering,
       subcategory: ToolSubcategory.mechanical,
@@ -943,7 +943,7 @@ class ToolsRegistry {
     ),
     const ToolDefinition(
       id: 'young_modulus',
-      title: 'Young',
+      title: "Young's Modulus",
       description: 'Compute material elastic modulus (E = σ / ε) in GigaPascals.',
       icon: Icons.handyman_outlined,
       category: ToolCategory.engineering,

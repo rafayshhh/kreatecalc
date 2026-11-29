@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/date_time_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class AgeCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -85,7 +85,7 @@ class _AgeCalculatorScreenState extends ConsumerState<AgeCalculatorScreen> {
       title: 'Age Calculator',
       description: 'Calculate precise biological age in years, months, days, and total hours.',
       icon: Icons.cake_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         setState(() {
           _birthDate = DateTime(2000, 1, 1);
@@ -127,7 +127,6 @@ class _AgeCalculatorScreenState extends ConsumerState<AgeCalculatorScreen> {
             secondaryValue: '${_result!.months} months, ${_result!.days} days',
             formula: 'Age = AsOfDate - BirthDate',
             substitution: '${_result!.years}y ${_result!.months}m ${_result!.days}d',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Total Days Lived', value: '${_result!.totalDays} days'),

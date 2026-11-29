@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../core/constants/k_spacing.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/k_buttons.dart';
 import '../../../../core/widgets/specialized_tool_header.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/date_diff_provider.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DateDiffScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -72,7 +72,7 @@ class _DateDiffScreenState extends ConsumerState<DateDiffScreen> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             notifier.reset();
-            context.pop();
+            context.safeBackFromUri();
           },
         ),
         actions: [

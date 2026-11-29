@@ -1,10 +1,11 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/k_spacing.dart';
+import '../../../core/navigation/safe_navigation.dart';
 import '../../../core/widgets/tool_page_scaffold.dart';
 import '../../../core/widgets/premium_numeric_field.dart';
 import '../../../core/widgets/result_display_card.dart';
@@ -55,6 +56,13 @@ class _EquationSolverScreenState extends ConsumerState<EquationSolverScreen> {
             toolRoute: '/calculator/equation',
             toolStateJson: stateJson,
           );
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Saved equation to history'),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
     } catch (_) {}
   }
 
@@ -84,14 +92,15 @@ class _EquationSolverScreenState extends ConsumerState<EquationSolverScreen> {
       title: 'Equation Solver',
       description: 'Solve linear, quadratic, polynomial, and single-variable equations with step-by-step resolution.',
       icon: Icons.functions_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safePop(fallback: '/'),
       onRefresh: _reset,
+      onSave: solution != null ? () => _logHistory(solution!) : null,
       inputs: [
         PremiumNumericField(
           label: 'Equation in x (e.g. 2x + 5 = 15)',
           value: _equation,
           onChanged: (val) => setState(() => _equation = val),
-          keyboardType: TextInputType.none,
+          keyboardType: kIsWeb ? TextInputType.text : TextInputType.none,
         ),
         const SizedBox(height: KSpacing.md),
         const Text(
@@ -150,7 +159,6 @@ class _EquationSolverScreenState extends ConsumerState<EquationSolverScreen> {
             substitution: solution.steps.join('\n'),
             details: solution.verification,
             onReset: _reset,
-            onShare: () => _logHistory(solution!),
           ),
         ],
       ],

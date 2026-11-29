@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class SalaryScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -37,7 +37,7 @@ class _SalaryScreenState extends ConsumerState<SalaryScreen> {
       title: 'Salary & Wage Converter',
       description: 'Convert between hourly wage, weekly paycheck, monthly income, and annual salary.',
       icon: Icons.account_balance_wallet_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() {
         _hourlyRate = '35.0';
         _hoursPerWeek = '40.0';
@@ -73,7 +73,6 @@ class _SalaryScreenState extends ConsumerState<SalaryScreen> {
           secondaryValue: '\$${monthly.toStringAsFixed(2)}',
           formula: 'Annual = Hourly × Hours/Wk × Wks/Yr',
           substitution: '\$$hr/hr × $hw h/wk = \$${annual.toStringAsFixed(2)}/yr',
-          onShare: () {},
         ),
         const SizedBox(height: KSpacing.md),
         KStatRow(label: 'Weekly Paycheck', value: '\$${weekly.toStringAsFixed(2)}'),

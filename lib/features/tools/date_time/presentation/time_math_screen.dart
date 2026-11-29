@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../core/constants/k_spacing.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/specialized_tool_header.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/time_math_provider.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class TimeMathScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -84,7 +84,7 @@ class _TimeMathScreenState extends ConsumerState<TimeMathScreen> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             notifier.reset();
-            context.pop();
+            context.safeBackFromUri();
           },
         ),
         actions: [

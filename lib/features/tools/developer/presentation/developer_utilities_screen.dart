@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_glass_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/developer_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DeveloperUtilitiesScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -106,7 +106,7 @@ class _DeveloperUtilitiesScreenState extends ConsumerState<DeveloperUtilitiesScr
       title: 'Developer Utilities',
       description: 'Format JSON, minify strings, URL encode/decode, and Base64 convert.',
       icon: Icons.terminal_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         _inputController.text = '{"name":"Kreate","open_source":true}';
         _formatJson();

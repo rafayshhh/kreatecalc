@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class PercentileScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -76,7 +76,7 @@ class _PercentileScreenState extends ConsumerState<PercentileScreen> {
       title: 'Percentile Calculator',
       description: 'Compute arbitrary kth percentile thresholds using linear rank interpolation.',
       icon: Icons.stacked_bar_chart_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         _ctrl.text = '15, 20, 35, 40, 50';
         _pPercent = '75';
@@ -109,7 +109,6 @@ class _PercentileScreenState extends ConsumerState<PercentileScreen> {
             value: _result!.toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'Percentile Rank Interpolation',
             substitution: 'Rank = (P / 100) × (N - 1)',
-            onShare: () {},
           ),
         ],
       ],

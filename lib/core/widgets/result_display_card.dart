@@ -52,7 +52,25 @@ class ResultDisplayCard extends StatelessWidget {
     final textPrimary = KColors.textPrimaryAdaptive(context);
     final textSecondary = KColors.textSecondaryAdaptive(context);
 
-    final displayVal = (prefix != null ? '$prefix ' : '') + value + (suffix != null ? ' $suffix' : '');
+    final displayVal = (prefix != null ? '$prefix ' : '') +
+        value +
+        (suffix != null ? ' $suffix' : '');
+    final effectiveShare = isError
+        ? null
+        : (onShare ??
+            () {
+              ShareImagePreviewDialog.show(
+                context,
+                CalculationShareData(
+                  title: label,
+                  expression: formula ?? label,
+                  result: displayVal,
+                  formula: formula,
+                  substitution: substitution,
+                  timestamp: DateTime.now(),
+                ),
+              );
+            });
 
     return KGlassCard(
       padding: const EdgeInsets.all(KSpacing.md),
@@ -101,25 +119,12 @@ class ResultDisplayCard extends StatelessWidget {
                       tooltip: 'Copy',
                       onPressed: onCopy,
                     ),
-                  if (!isError)
+                  if (effectiveShare != null)
                     IconButton(
                       icon: const Icon(Icons.share_rounded, size: 16),
                       color: textSecondary,
                       tooltip: 'Share as Image',
-                      onPressed: onShare ??
-                          () {
-                            ShareImagePreviewDialog.show(
-                              context,
-                              CalculationShareData(
-                                title: label,
-                                expression: formula ?? label,
-                                result: displayVal,
-                                formula: formula,
-                                substitution: substitution,
-                                timestamp: DateTime.now(),
-                              ),
-                            );
-                          },
+                      onPressed: effectiveShare,
                     ),
                 ],
               ),
@@ -201,7 +206,7 @@ class ResultDisplayCard extends StatelessWidget {
             const SizedBox(height: KSpacing.sm),
             bottomContent!,
           ],
-          if (onShare != null || onReset != null) ...[
+          if (effectiveShare != null || onReset != null) ...[
             const SizedBox(height: KSpacing.md),
             const Divider(height: 1),
             const SizedBox(height: KSpacing.xs),
@@ -214,10 +219,10 @@ class ResultDisplayCard extends StatelessWidget {
                     icon: const Icon(Icons.refresh_rounded, size: 16),
                     label: const Text('Reset'),
                   ),
-                if (onShare != null) ...[
+                if (effectiveShare != null) ...[
                   const SizedBox(width: KSpacing.sm),
                   ElevatedButton.icon(
-                    onPressed: onShare,
+                    onPressed: effectiveShare,
                     icon: const Icon(Icons.share_rounded, size: 16),
                     label: const Text('Share'),
                   ),

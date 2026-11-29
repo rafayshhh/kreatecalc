@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../constants/k_colors.dart';
-import '../constants/k_spacing.dart';
-import 'k_glass_card.dart';
 import '../../features/tools/data/tools_registry.dart';
+import '../constants/k_spacing.dart';
+import '../theme/k_theme_extension.dart';
+import 'k_glass_card.dart';
 
 class RelatedToolsSection extends StatelessWidget {
   final String? toolId;
@@ -21,9 +21,10 @@ class RelatedToolsSection extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final primaryColor = KColors.primaryAdaptive(context);
-    final textPrimary = KColors.textPrimaryAdaptive(context);
-    final textSecondary = KColors.textSecondaryAdaptive(context);
+    final palette = context.kPalette;
+    final primaryColor = palette.primary;
+    final textPrimary = palette.textPrimary;
+    final textSecondary = palette.textSecondary;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +42,7 @@ class RelatedToolsSection extends StatelessWidget {
           ),
         ),
         SizedBox(
-          height: 110,
+          height: 114,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: related.length,
@@ -49,9 +50,9 @@ class RelatedToolsSection extends StatelessWidget {
             itemBuilder: (context, index) {
               final tool = related[index];
               return SizedBox(
-                width: 170,
+                width: 196,
                 child: KGlassCard(
-                  onTap: () => context.push(tool.route),
+                  onTap: () => GoRouter.maybeOf(context)?.push(tool.route),
                   padding: const EdgeInsets.all(KSpacing.sm),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

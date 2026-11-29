@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -11,6 +10,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class StoichiometryScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -113,7 +113,7 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
       title: 'Stoichiometry Calculator',
       description: 'Compute theoretical molar yield and mass products from balanced reaction coefficients.',
       icon: Icons.bubble_chart_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -196,7 +196,6 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
             secondaryValue: '${_yieldMoles!.toStringAsFixed(2)} mol',
             formula: 'n_B = n_A × (b/a)',
             substitution: 'n_$_productFormula = $_reactantMoles mol × ($_productCoeff/$_reactantCoeff) = ${_yieldMoles!.toStringAsFixed(2)} mol',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(

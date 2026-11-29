@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/savings_provider.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class SavingsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -39,7 +39,7 @@ class _SavingsScreenState extends ConsumerState<SavingsScreen> {
       icon: Icons.savings,
       onBack: () {
         notifier.reset();
-        context.pop();
+        context.safeBackFromUri();
       },
       onRefresh: notifier.reset,
       inputs: [

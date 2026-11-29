@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
@@ -10,6 +9,7 @@ import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class CoordinateGeometryScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -95,7 +95,7 @@ class _CoordinateGeometryScreenState
       title: 'Coordinate Geometry',
       description: 'Compute Euclidean distance, midpoint, line slope, and linear equations between 2D points.',
       icon: Icons.timeline_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const Text(

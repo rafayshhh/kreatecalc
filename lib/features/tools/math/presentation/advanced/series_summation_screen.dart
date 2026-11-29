@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class SeriesSummationScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -49,7 +49,7 @@ class _SeriesSummationScreenState extends ConsumerState<SeriesSummationScreen> {
       title: 'Series Summation (Σ)',
       description: 'Compute finite series power sums Σ k^p over custom integer intervals.',
       icon: Icons.functions_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() {
         _startK = '1';
         _endN = '100';
@@ -87,7 +87,6 @@ class _SeriesSummationScreenState extends ConsumerState<SeriesSummationScreen> {
             secondaryValue: '${(int.tryParse(_endN) ?? 0) - (int.tryParse(_startK) ?? 0) + 1}',
             formula: 'Σ_{k=$_startK}^{$_endN} k^$_power',
             substitution: 'Total Sum = ${_sum!.toInt()}',
-            onShare: () {},
           ),
       ],
     );

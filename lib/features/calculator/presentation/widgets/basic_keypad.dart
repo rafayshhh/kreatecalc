@@ -43,9 +43,10 @@ class BasicKeypad extends StatelessWidget {
                             !expr.endsWith('+') &&
                             !expr.endsWith('-') &&
                             !expr.endsWith('*') &&
-                            !expr.endsWith('*') &&
+                            !expr.endsWith('×') &&
                             !expr.endsWith('/') &&
-                            !expr.endsWith('/')) {
+                            !expr.endsWith('÷') &&
+                            !expr.endsWith('^')) {
                           notifier.append(')');
                         } else {
                           notifier.append('(');

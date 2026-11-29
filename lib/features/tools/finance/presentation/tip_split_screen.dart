@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class TipSplitScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -81,7 +81,7 @@ class _TipSplitScreenState extends ConsumerState<TipSplitScreen> {
       title: 'Tip & Bill Splitter',
       description: 'Calculate gratuity amounts and divide dining bills evenly across party members.',
       icon: Icons.receipt_long_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(
@@ -125,7 +125,6 @@ class _TipSplitScreenState extends ConsumerState<TipSplitScreen> {
             secondaryValue: '\$${(_result!['totalBill'] as double).toStringAsFixed(2)}',
             formula: 'Total = Bill × (1 + Tip%) / People',
             substitution: '\$$_bill + $_tipPercent% tip / $_people people = \$${(_result!['totalPerPerson'] as double).toStringAsFixed(2)} each',
-            onShare: () {},
           ),
         ],
       ],

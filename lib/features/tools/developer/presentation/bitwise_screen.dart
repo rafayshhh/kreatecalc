@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/developer_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class BitwiseScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -87,7 +87,7 @@ class _BitwiseScreenState extends ConsumerState<BitwiseScreen> {
       title: 'Bitwise Logic Operations',
       description: 'Perform bitwise AND, OR, XOR, NOT, NAND, NOR, and bitshifts across configurable bit widths.',
       icon: Icons.memory_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(
@@ -144,7 +144,6 @@ class _BitwiseScreenState extends ConsumerState<BitwiseScreen> {
             secondaryValue: _result!.hexadecimal,
             formula: '$_valA $_op ${_op == "NOT" ? "" : _valB}',
             substitution: 'Binary: ${_result!.binary}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Binary (Base 2)', value: _result!.binary),

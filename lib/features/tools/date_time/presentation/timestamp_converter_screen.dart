@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_colors.dart';
 import '../../../../core/constants/k_spacing.dart';
@@ -13,6 +12,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/date_time_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 enum TimestampInputMode { unixSeconds, unixMilliseconds, dateTime, iso8601 }
 
@@ -226,7 +226,7 @@ class _TimestampConverterScreenState
       title: 'Timestamp Converter',
       description: 'Bidirectional converter between Unix seconds, milliseconds, UTC, Local DateTime, and ISO 8601',
       icon: Icons.schedule_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SingleChildScrollView(

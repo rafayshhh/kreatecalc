@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class SpringForceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _SpringForceScreenState extends ConsumerState<SpringForceScreen> {
       title: "Spring Force (Hooke's Law)",
       description: "Calculate restoring elastic force (F = -kx) from Hooke's Law.",
       icon: Icons.all_inclusive_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _SpringForceScreenState extends ConsumerState<SpringForceScreen> {
             secondaryValue: '${(0.5 * double.parse(_k) * double.parse(_displacement) * double.parse(_displacement)).toStringAsFixed(3)} J',
             formula: 'F = k × x',
             substitution: 'F = $_k N/m × $_displacement m = ${_force!.toStringAsFixed(2)} N',
-            onShare: () {},
           ),
         ],
       ],

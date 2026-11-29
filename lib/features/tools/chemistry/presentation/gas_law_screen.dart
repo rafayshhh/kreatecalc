@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 enum GasLawMode { boyle, charles, gayLussac, avogadro }
 
@@ -143,7 +143,7 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
       title: 'Gas Laws Calculator',
       description: 'Compute isobaric, isochoric, and isothermal gas state transitions.',
       icon: Icons.compress_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<GasLawMode>(
@@ -275,7 +275,6 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
             value: '${_result!.toStringAsFixed(2)} $resultUnit',
             formula: _mode == GasLawMode.boyle ? 'P₂ = (P₁ × V₁) / V₂' : 'V₂ = (V₁ × T₂) / T₁',
             substitution: '$resultLabel = ${_result!.toStringAsFixed(2)} $resultUnit',
-            onShare: () {},
           ),
         ],
       ],

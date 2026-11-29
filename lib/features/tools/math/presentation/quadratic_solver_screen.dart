@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class QuadraticSolverScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -82,7 +82,7 @@ class _QuadraticSolverScreenState extends ConsumerState<QuadraticSolverScreen> {
       title: 'Quadratic Equation Solver',
       description: 'Solve quadratic equations ax² + bx + c = 0, discriminant Δ, and parabola vertex.',
       icon: Icons.ssid_chart_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(
@@ -135,7 +135,6 @@ class _QuadraticSolverScreenState extends ConsumerState<QuadraticSolverScreen> {
             secondaryValue: '${_result!['discriminant']}',
             formula: 'x = (-b ± √(b² - 4ac)) / (2a)',
             substitution: 'Vertex: (${_result!['vertexX']}, ${_result!['vertexY']})',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Parabola Vertex', value: '(${_result!['vertexX']}, ${_result!['vertexY']})'),

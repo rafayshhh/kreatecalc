@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/date_time_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DateDifferenceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -84,7 +84,7 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
       title: 'Date Difference Calculator',
       description: 'Compute exact elapsed calendar time and total days between two dates.',
       icon: Icons.date_range_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         setState(() {
           _startDate = DateTime.now().subtract(const Duration(days: 30));
@@ -126,7 +126,6 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
             secondaryValue: '${_result!.totalDays} days',
             formula: 'Difference = EndDate - StartDate',
             substitution: '${_format(_startDate)} to ${_format(_endDate)} = ${_result!.totalDays} days',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Total Weeks', value: '${_result!.totalWeeks} weeks'),

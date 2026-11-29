@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class CurrencyScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -80,7 +80,7 @@ class _CurrencyScreenState extends ConsumerState<CurrencyScreen> {
       title: 'Currency Converter',
       description: 'Convert between currencies using customized or live exchange rates.',
       icon: Icons.currency_exchange_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(
@@ -113,7 +113,6 @@ class _CurrencyScreenState extends ConsumerState<CurrencyScreen> {
             secondaryValue: '$_amount $_sourceCur',
             formula: 'Target = Base × ExchangeRate',
             substitution: '$_amount × $_rate = ${_converted!.toStringAsFixed(2)}',
-            onShare: () {},
           ),
         ],
       ],

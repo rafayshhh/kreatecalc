@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
@@ -10,6 +9,7 @@ import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class LogarithmScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -78,7 +78,7 @@ class _LogarithmScreenState extends ConsumerState<LogarithmScreen> {
       title: 'Logarithm Calculator',
       description: 'Evaluate natural log (ln), common log (log₁₀), and arbitrary base logarithms.',
       icon: Icons.functions_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(

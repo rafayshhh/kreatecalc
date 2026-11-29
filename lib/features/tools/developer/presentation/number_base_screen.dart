@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_colors.dart';
 import '../../../../core/constants/k_spacing.dart';
@@ -13,6 +12,7 @@ import '../../../../core/widgets/k_glass_card.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/developer_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class NumberBaseScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -128,7 +128,7 @@ class _NumberBaseScreenState extends ConsumerState<NumberBaseScreen> {
       title: 'Number Base Converter',
       description: 'Convert values between Binary, Octal, Decimal, Hexadecimal, and arbitrary radix (2-36)',
       icon: Icons.numbers_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(

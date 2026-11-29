@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DistributionsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -83,7 +83,7 @@ class _DistributionsScreenState extends ConsumerState<DistributionsScreen> {
       title: 'Probability Distributions',
       description: 'Compute binomial probability mass function P(X = k) and cumulative likelihoods.',
       icon: Icons.stacked_line_chart_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(
@@ -134,7 +134,6 @@ class _DistributionsScreenState extends ConsumerState<DistributionsScreen> {
             secondaryValue: '${((_result!['exactProbability'] as double) * 100).toStringAsFixed(3)}%',
             formula: 'P(X=k) = (nCk) × p^k × (1-p)^(n-k)',
             substitution: 'P(X=$_successesK) = ${(_result!['exactProbability'] as double).toStringAsFixed(6)}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Cumulative P(X ≤ k)', value: '${(_result!['cumulativeProbability'] as double).toStringAsFixed(6)}'),

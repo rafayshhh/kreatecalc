@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class ResistanceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _ResistanceScreenState extends ConsumerState<ResistanceScreen> {
       title: 'Resistance Calculator',
       description: 'Compute electrical resistance from potential drop and current.',
       icon: Icons.grain_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _ResistanceScreenState extends ConsumerState<ResistanceScreen> {
             secondaryValue: '${(_resistance! / 1000.0).toStringAsFixed(3)} kΩ',
             formula: 'R = V / I',
             substitution: 'R = $_voltage V / $_current A = ${_resistance!.toStringAsFixed(2)} Ω',
-            onShare: () {},
           ),
         ],
       ],

@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
@@ -10,6 +9,7 @@ import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class PolynomialScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -91,7 +91,7 @@ class _PolynomialScreenState extends ConsumerState<PolynomialScreen> {
       title: 'Polynomial Calculator',
       description: 'Evaluate polynomials P(x) = a₀ + a₁x + a₂x² + ... and analytical derivatives P\'(x).',
       icon: Icons.ssid_chart_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const Text(

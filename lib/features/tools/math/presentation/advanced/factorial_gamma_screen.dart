@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class FactorialGammaScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -72,7 +72,7 @@ class _FactorialGammaScreenState extends ConsumerState<FactorialGammaScreen> {
       title: 'Factorial & Gamma Function',
       description: 'Evaluate integer factorials (n!) and real Gamma function values Γ(x).',
       icon: Icons.priority_high_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(
@@ -95,7 +95,6 @@ class _FactorialGammaScreenState extends ConsumerState<FactorialGammaScreen> {
             secondaryValue: (_result!['gamma'] as double).toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'n! = Γ(n + 1)',
             substitution: '$_valN! = ${(_result!['factorial'] as double).toStringAsFixed(4)}',
-            onShare: () {},
           ),
         ],
       ],

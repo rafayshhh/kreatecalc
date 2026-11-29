@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class AverageScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -80,7 +80,7 @@ class _AverageScreenState extends ConsumerState<AverageScreen> {
       title: 'Average & Mean Calculator',
       description: 'Calculate arithmetic mean, median, sum, and range of number sets.',
       icon: Icons.functions_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         _ctrl.text = '12, 15, 23, 42, 55, 68';
         _calculate();
@@ -107,7 +107,6 @@ class _AverageScreenState extends ConsumerState<AverageScreen> {
             secondaryValue: '${_result!.count} values',
             formula: 'Mean = (Σ x) / N',
             substitution: 'Sum = ${_result!.sum}, Count = ${_result!.count}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Median', value: '${_result!.median}'),

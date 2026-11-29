@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class ElectricalPowerScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _ElectricalPowerScreenState extends ConsumerState<ElectricalPowerScreen> {
       title: 'Electrical Power Calculator',
       description: 'Compute electric power (P = VI) in Watts and kiloWatts.',
       icon: Icons.power_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _ElectricalPowerScreenState extends ConsumerState<ElectricalPowerScreen> {
             secondaryValue: '${(_power! / 1000.0).toStringAsFixed(3)} kW',
             formula: 'P = V × I',
             substitution: 'P = $_voltage V × $_current A = ${_power!.toStringAsFixed(2)} W',
-            onShare: () {},
           ),
         ],
       ],

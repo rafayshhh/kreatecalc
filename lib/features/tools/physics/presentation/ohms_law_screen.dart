@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class OhmsLawScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -104,7 +104,7 @@ class _OhmsLawScreenState extends ConsumerState<OhmsLawScreen> {
       title: "Ohm's Law Calculator",
       description: 'Solve voltage, current, and resistance in DC electrical circuits.',
       icon: Icons.electric_bolt_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<int>(
@@ -164,7 +164,6 @@ class _OhmsLawScreenState extends ConsumerState<OhmsLawScreen> {
             value: '${_result!.toStringAsFixed(2)} $unit',
             formula: 'V = I × R',
             substitution: '$label = ${_result!.toStringAsFixed(2)} $unit',
-            onShare: () {},
           ),
         ],
       ],

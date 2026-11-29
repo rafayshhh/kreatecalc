@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -11,6 +10,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class PhScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -104,7 +104,7 @@ class _PhScreenState extends ConsumerState<PhScreen> {
       title: 'pH Calculator',
       description: 'Compute pH, pOH, and hydronium concentration in aqueous equilibrium.',
       icon: Icons.water_drop_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -133,7 +133,6 @@ class _PhScreenState extends ConsumerState<PhScreen> {
             secondaryValue: _poh!.toStringAsFixed(2),
             formula: 'pH = -log₁₀($_hConcentration)',
             substitution: 'pH = ${_ph!.toStringAsFixed(2)} | pOH = ${_poh!.toStringAsFixed(2)}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(

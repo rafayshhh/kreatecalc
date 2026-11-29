@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DiscountSaleScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -81,7 +81,7 @@ class _DiscountSaleScreenState extends ConsumerState<DiscountSaleScreen> {
       title: 'Discount & Sale Calculator',
       description: 'Compute final checkout price after stacked discounts and localized sales tax.',
       icon: Icons.sell_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(
@@ -125,7 +125,6 @@ class _DiscountSaleScreenState extends ConsumerState<DiscountSaleScreen> {
             secondaryValue: '\$${(_result!['savedAmount'] as double).toStringAsFixed(2)}',
             formula: 'Price = (Original - Discount) × (1 + Tax)',
             substitution: '\$$_origPrice - $_discPercent% + $_taxPercent% tax = \$${(_result!['finalPriceWithTax'] as double).toStringAsFixed(2)}',
-            onShare: () {},
           ),
         ],
       ],

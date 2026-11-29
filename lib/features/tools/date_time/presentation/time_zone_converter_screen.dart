@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class TimeZoneConverterScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -42,7 +42,7 @@ class _TimeZoneConverterScreenState extends ConsumerState<TimeZoneConverterScree
       title: 'Time Zone Converter',
       description: 'Convert date and clock times between international timezone offsets.',
       icon: Icons.public_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() => _utcTime = DateTime.now().toUtc()),
       inputs: [
         DropdownButtonFormField<int>(
@@ -62,7 +62,6 @@ class _TimeZoneConverterScreenState extends ConsumerState<TimeZoneConverterScree
           secondaryValue: _format(_utcTime),
           formula: 'T_target = UTC + Offset',
           substitution: 'Offset: UTC${_targetOffset >= 0 ? "+" : ""}$_targetOffset:00',
-          onShare: () {},
         ),
       ],
     );

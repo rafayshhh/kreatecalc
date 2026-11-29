@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/date_time_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DayOfWeekScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -54,7 +54,7 @@ class _DayOfWeekScreenState extends ConsumerState<DayOfWeekScreen> {
       title: 'Day of the Week',
       description: 'Identify the exact day of the week and yearly metrics for any calendar date.',
       icon: Icons.calendar_view_day_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() => _date = DateTime.now()),
       inputs: [
         ListTile(
@@ -73,7 +73,6 @@ class _DayOfWeekScreenState extends ConsumerState<DayOfWeekScreen> {
           secondaryValue: 'Day ${_date.weekday} of 7',
           formula: 'Zeller / Gregorian Algorithmic Day',
           substitution: weekdayName,
-          onShare: () {},
         ),
         const SizedBox(height: KSpacing.md),
         KStatRow(label: 'Day of the Year', value: 'Day $dayOfYear of ${isLeap ? 366 : 365}'),

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class SeriesParallelResistanceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -118,7 +118,7 @@ class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelR
       title: 'Series & Parallel Resistors',
       description: 'Compute equivalent resistance of series and parallel resistor networks.',
       icon: Icons.alt_route_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         setState(() {
           _controllers.clear();
@@ -184,7 +184,6 @@ class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelR
             secondaryValue: '${_parallelReq!.toStringAsFixed(2)} Ω',
             formula: 'R_series = Σ Rᵢ | 1/R_parallel = Σ (1/Rᵢ)',
             substitution: 'Series: ${_seriesReq!.toStringAsFixed(2)} Ω | Parallel: ${_parallelReq!.toStringAsFixed(2)} Ω',
-            onShare: () {},
           ),
         ],
       ],

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class TorqueScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -90,7 +90,7 @@ class _TorqueScreenState extends ConsumerState<TorqueScreen> {
       title: 'Torque Calculator',
       description: 'Compute rotational moment of force (τ = r · F · sin θ) in Newton-meters.',
       icon: Icons.rotate_right_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -139,7 +139,6 @@ class _TorqueScreenState extends ConsumerState<TorqueScreen> {
             secondaryValue: '${(_torque! * 0.737562).toStringAsFixed(2)} ft·lb',
             formula: 'τ = r × F × sin(θ)',
             substitution: 'τ = $_radius m × $_force N × sin($_angle°) = ${_torque!.toStringAsFixed(2)} N·m',
-            onShare: () {},
           ),
         ],
       ],

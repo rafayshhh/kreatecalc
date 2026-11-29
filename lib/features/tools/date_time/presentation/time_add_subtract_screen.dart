@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class TimeAddSubtractScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -43,7 +43,7 @@ class _TimeAddSubtractScreenState extends ConsumerState<TimeAddSubtractScreen> {
       title: 'Time Add / Subtract',
       description: 'Add or subtract hours and minutes from any clock time.',
       icon: Icons.more_time_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() {
         _initialTime = const TimeOfDay(hour: 12, minute: 0);
         _isAdd = true;
@@ -98,7 +98,6 @@ class _TimeAddSubtractScreenState extends ConsumerState<TimeAddSubtractScreen> {
           secondaryValue: '${_isAdd ? "+" : "-"}\$h h \$m m',
           formula: 'Time_out = Time_in ± ΔTime',
           substitution: '${_formatTod(_initialTime)} ${_isAdd ? "+" : "-"} \$h h \$m m = ${_formatTod(outTime)}',
-          onShare: () {},
         ),
       ],
     );

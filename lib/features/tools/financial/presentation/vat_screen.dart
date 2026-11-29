@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/financial_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class VatScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -80,7 +80,7 @@ class _VatScreenState extends ConsumerState<VatScreen> {
       title: 'Value Added Tax (VAT)',
       description: 'Compute inclusive and exclusive Value Added Tax.',
       icon: Icons.local_activity_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<bool>(
@@ -126,7 +126,6 @@ class _VatScreenState extends ConsumerState<VatScreen> {
             secondaryValue: '\$${_result!['taxAmount']!.toStringAsFixed(2)}',
             formula: _isInclusive ? 'Net = Gross / (1 + Rate)' : 'Gross = Net × (1 + Rate)',
             substitution: 'Total = \$${_result!['total']!.toStringAsFixed(2)}',
-            onShare: () {},
           ),
         ],
       ],

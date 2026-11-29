@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_colors.dart';
 import '../../../../core/constants/k_spacing.dart';
@@ -14,6 +13,7 @@ import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/developer_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 enum ColorConvertMode { rgbToHex, hexToRgb }
 
@@ -162,7 +162,7 @@ class _ColorConverterScreenState extends ConsumerState<ColorConverterScreen> {
       title: 'RGB ↔ HEX Converter',
       description: 'Convert between CSS RGB/RGBA, HEX, and HEXA formats with real-time preview swatch',
       icon: Icons.palette_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<ColorConvertMode>(

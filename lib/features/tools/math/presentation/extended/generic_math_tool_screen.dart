@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_colors.dart';
 import '../../../../../core/constants/k_spacing.dart';
@@ -13,6 +12,7 @@ import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import 'math_tool_spec.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 /// Shared declarative UI runner for extended mathematics tools.
 class GenericMathToolScreen extends ConsumerStatefulWidget {
@@ -192,7 +192,7 @@ class _GenericMathToolScreenState
       title: widget.spec.title,
       description: widget.spec.description,
       icon: widget.spec.icon,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       onSave: output != null ? () => _saveHistory(output) : null,
       inputs: inputs,

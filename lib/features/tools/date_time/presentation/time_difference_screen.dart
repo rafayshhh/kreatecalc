@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class TimeDifferenceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -51,7 +51,7 @@ class _TimeDifferenceScreenState extends ConsumerState<TimeDifferenceScreen> {
       title: 'Time Difference',
       description: 'Calculate elapsed duration between two clock times across hours and minutes.',
       icon: Icons.timelapse_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() {
         _t1 = const TimeOfDay(hour: 9, minute: 0);
         _t2 = const TimeOfDay(hour: 17, minute: 30);
@@ -89,7 +89,6 @@ class _TimeDifferenceScreenState extends ConsumerState<TimeDifferenceScreen> {
           secondaryValue: '${(diffMin / 60.0).toStringAsFixed(2)} hrs',
           formula: 'Duration = Time₂ - Time₁',
           substitution: '${_formatTod(_t1)} to ${_formatTod(_t2)} = $hours h $minutes m',
-          onShare: () {},
         ),
         const SizedBox(height: KSpacing.md),
         KStatRow(label: 'Total Minutes', value: '$diffMin minutes'),

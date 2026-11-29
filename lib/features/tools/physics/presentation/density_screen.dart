@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 enum DensitySolveTarget { density, mass, volume }
 
@@ -164,7 +164,7 @@ class _DensityScreenState extends ConsumerState<DensityScreen> {
       title: 'Density Calculator',
       description: 'Volumetric mass density & mass-volume relations (ρ = m/V)',
       icon: Icons.opacity_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<DensitySolveTarget>(

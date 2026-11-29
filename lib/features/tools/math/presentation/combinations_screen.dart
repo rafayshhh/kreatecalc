@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_colors.dart';
 import '../../../../core/constants/k_spacing.dart';
@@ -12,6 +11,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class CombinationsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -100,7 +100,7 @@ class _CombinationsScreenState extends ConsumerState<CombinationsScreen> {
       title: 'Combinations (nCr)',
       description: 'Unordered subsets of r elements chosen from n items',
       icon: Icons.grain_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(

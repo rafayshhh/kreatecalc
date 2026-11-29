@@ -179,10 +179,66 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
     initialLocation: '/',
+    errorBuilder: (context, state) {
+      return Scaffold(
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 460),
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.explore_off_rounded,
+                    size: 64,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Page Not Found',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'No calculator or tool matches "${state.uri.path}".',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 24),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    alignment: WrapAlignment.center,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: () => context.go('/'),
+                        icon: const Icon(Icons.calculate_rounded),
+                        label: const Text('Open Calculator'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => context.go('/tools'),
+                        icon: const Icon(Icons.grid_view_rounded),
+                        label: const Text('Browse 200 Tools'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return AppNavigationShell(navigationShell: navigationShell);
+          return AppNavigationShell(
+            navigationShell: navigationShell,
+            currentPath: state.uri.path,
+          );
         },
         branches: [
           // Branch 0: Calculator (Home)
@@ -286,7 +342,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: CHEMISTRY (8 tools) ---
                   GoRoute(
                     path: 'chemistry',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.chemistry),
                     routes: [
                       GoRoute(
                         path: 'concentration',
@@ -381,7 +438,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: DATE_TIME (15 tools) ---
                   GoRoute(
                     path: 'date_time',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.dateTime),
                     routes: [
                       GoRoute(
                         path: 'age_calculator',
@@ -553,7 +611,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: DEVELOPER (6 tools) ---
                   GoRoute(
                     path: 'developer',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.developer),
                     routes: [
                       GoRoute(
                         path: 'bitwise',
@@ -626,7 +685,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: ENGINEERING (14 tools) ---
                   GoRoute(
                     path: 'engineering',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.engineering),
                     routes: [
                       GoRoute(
                         path: 'capacitors',
@@ -787,7 +847,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: EVERYDAY (5 tools) ---
                   GoRoute(
                     path: 'everyday',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.everyday),
                     routes: [
                       GoRoute(
                         path: 'discount_calculator',
@@ -849,7 +910,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: FINANCE (12 tools) ---
                   GoRoute(
                     path: 'finance',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.finance),
                     routes: [
                       GoRoute(
                         path: 'break_even',
@@ -988,7 +1050,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: FINANCIAL (10 tools) ---
                   GoRoute(
                     path: 'financial',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.finance),
                     routes: [
                       GoRoute(
                         path: 'compound_interest',
@@ -1105,7 +1168,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: MATH (101 tools / part of 200+ suite) ---
                   GoRoute(
                     path: 'math',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.mathematics),
                     routes: [
                       GoRoute(
                         path: 'average',
@@ -1847,7 +1911,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   // --- Group: PHYSICS (14 tools) ---
                   GoRoute(
                     path: 'physics',
-                    builder: (context, state) => const ToolsScreen(),
+                    builder: (context, state) =>
+                        const CategoryScreen(category: ToolCategory.physics),
                     routes: [
                       GoRoute(
                         path: 'density',

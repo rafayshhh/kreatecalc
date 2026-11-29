@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class SimpleInterestScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -81,7 +81,7 @@ class _SimpleInterestScreenState extends ConsumerState<SimpleInterestScreen> {
       title: 'Simple Interest Calculator',
       description: 'Compute linear interest accumulation (I = P · r · t).',
       icon: Icons.savings_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(
@@ -125,7 +125,6 @@ class _SimpleInterestScreenState extends ConsumerState<SimpleInterestScreen> {
             secondaryValue: '\$${(_result!['finalAmount'] as double).toStringAsFixed(2)}',
             formula: 'I = P × r × t',
             substitution: '\$$_principal × $_rate% × $_years yrs = \$${(_result!['interest'] as double).toStringAsFixed(2)}',
-            onShare: () {},
           ),
         ],
       ],

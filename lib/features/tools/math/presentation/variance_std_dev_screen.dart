@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class VarianceStdDevScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -66,7 +66,7 @@ class _VarianceStdDevScreenState extends ConsumerState<VarianceStdDevScreen> {
       title: 'Variance & Standard Deviation',
       description: 'Compute sample and population dispersion, variance, and standard deviation.',
       icon: Icons.scatter_plot_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         _ctrl.text = '10, 12, 23, 23, 16, 23, 21, 16';
         _calculate();
@@ -93,7 +93,6 @@ class _VarianceStdDevScreenState extends ConsumerState<VarianceStdDevScreen> {
             secondaryValue: (_result!['sampleVariance'] as double).toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 's = √[Σ(x - x̄)² / (n - 1)]',
             substitution: 'Population σ = ${(_result!['standardDeviation'] as double).toStringAsFixed(4)}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Population Standard Deviation (σ)', value: '${(_result!['standardDeviation'] as double).toStringAsFixed(4)}'),

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class RcTimeConstantScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _RcTimeConstantScreenState extends ConsumerState<RcTimeConstantScreen> {
       title: 'RC Time Constant',
       description: 'Calculate charging and discharging time constant (τ = R · C) of RC circuits.',
       icon: Icons.timer_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _RcTimeConstantScreenState extends ConsumerState<RcTimeConstantScreen> {
             secondaryValue: '${(_tau! * 5.0).toStringAsFixed(3)} s',
             formula: 'τ = R × C',
             substitution: 'τ = $_resistance Ω × $_capacitance F = ${_tau!.toStringAsFixed(3)} s',
-            onShare: () {},
           ),
         ],
       ],

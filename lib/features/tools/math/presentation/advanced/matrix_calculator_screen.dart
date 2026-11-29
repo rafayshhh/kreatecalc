@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/k_stat_row.dart';
@@ -10,6 +9,7 @@ import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class MatrixCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -84,7 +84,7 @@ class _MatrixCalculatorScreenState extends ConsumerState<MatrixCalculatorScreen>
       title: 'Matrix Calculator',
       description: 'Compute matrix determinant (det A), trace, and inversion properties.',
       icon: Icons.grid_4x4_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const Text('2×2 Matrix Elements', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -116,7 +116,6 @@ class _MatrixCalculatorScreenState extends ConsumerState<MatrixCalculatorScreen>
             secondaryValue: _trace ?? '',
             formula: 'det A = a₁₁a₂₂ - a₁₂a₂₁',
             substitution: '($_m00 × $_m11) - ($_m01 × $_m10) = $_det',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Invertible Matrix', value: _det != 0 ? 'Yes (det ≠ 0)' : 'No (Singular)'),

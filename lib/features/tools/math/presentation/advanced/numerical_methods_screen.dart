@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class NumericalMethodsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -46,7 +46,7 @@ class _NumericalMethodsScreenState extends ConsumerState<NumericalMethodsScreen>
       title: 'Numerical Methods',
       description: 'Iterative root approximation via Newton-Raphson numerical algorithm.',
       icon: Icons.sync_problem_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() {
         _targetN = '25.0';
         _initialGuess = '5.0';
@@ -80,7 +80,6 @@ class _NumericalMethodsScreenState extends ConsumerState<NumericalMethodsScreen>
             secondaryValue: 'Newton-Raphson',
             formula: "x_{k+1} = x_k - f(x_k) / f'(x_k)",
             substitution: 'Converged in 20 iterations to ${_root!.toStringAsFixed(6)}',
-            onShare: () {},
           ),
       ],
     );

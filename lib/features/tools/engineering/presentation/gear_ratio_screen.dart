@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class GearRatioScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _GearRatioScreenState extends ConsumerState<GearRatioScreen> {
       title: 'Gear Ratio Calculator',
       description: 'Compute drive gear train ratio, torque multiplication, and speed reduction.',
       icon: Icons.settings_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _GearRatioScreenState extends ConsumerState<GearRatioScreen> {
             secondaryValue: '${_ratio!.toStringAsFixed(2)}x',
             formula: 'Ratio = N_out / N_in',
             substitution: 'Ratio = $_outputTeeth / $_inputTeeth = ${_ratio!.toStringAsFixed(2)}',
-            onShare: () {},
           ),
         ],
       ],

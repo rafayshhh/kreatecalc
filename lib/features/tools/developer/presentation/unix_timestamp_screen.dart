@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/developer_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class UnixTimestampScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -49,7 +49,7 @@ class _UnixTimestampScreenState extends ConsumerState<UnixTimestampScreen> {
       title: 'Unix Timestamp Converter',
       description: 'Convert between Unix epoch integer seconds/milliseconds and human date strings.',
       icon: Icons.access_time_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         _secController.text = '${DateTime.now().millisecondsSinceEpoch ~/ 1000}';
         _convertFromSec();
@@ -73,7 +73,6 @@ class _UnixTimestampScreenState extends ConsumerState<UnixTimestampScreen> {
           secondaryValue: _dateTime.toLocal().toIso8601String().replaceAll('T', ' ').split('.').first,
           formula: 'Epoch = Seconds since 1970-01-01 00:00:00 UTC',
           substitution: '${_secController.text} = ${_dateTime.toIso8601String()}',
-          onShare: () {},
         ),
         const SizedBox(height: KSpacing.md),
         KStatRow(label: 'Milliseconds (ms)', value: '${_dateTime.millisecondsSinceEpoch}'),

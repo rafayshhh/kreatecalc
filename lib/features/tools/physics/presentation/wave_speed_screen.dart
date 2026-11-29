@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class WaveSpeedScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _WaveSpeedScreenState extends ConsumerState<WaveSpeedScreen> {
       title: 'Wave Speed Calculator',
       description: 'Compute phase velocity of mechanical and electromagnetic waves (v = fλ).',
       icon: Icons.waves_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _WaveSpeedScreenState extends ConsumerState<WaveSpeedScreen> {
             secondaryValue: '${(_speed! * 3.6).toStringAsFixed(2)} km/h',
             formula: 'v = f × λ',
             substitution: 'v = $_frequency Hz × $_wavelength m = ${_speed!.toStringAsFixed(2)} m/s',
-            onShare: () {},
           ),
         ],
       ],

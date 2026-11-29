@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_colors.dart';
 import '../../../../core/constants/k_spacing.dart';
@@ -14,6 +13,7 @@ import '../../../../core/widgets/k_glass_card.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class MolarMassScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -121,7 +121,7 @@ class _MolarMassScreenState extends ConsumerState<MolarMassScreen> {
       title: 'Molar Mass Calculator',
       description: 'Calculate molecular weight, molar mass, and stoichiometric elemental composition',
       icon: Icons.science_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Text(

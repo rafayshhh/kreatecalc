@@ -43,9 +43,11 @@ class CalculatorState {
     AngleMode? angleMode,
     bool? hasError,
     String? errorType,
+    bool clearErrorType = false,
     bool? isScientific,
     bool? isScientificExpanded,
   }) {
+    final nextHasError = hasError ?? this.hasError;
     return CalculatorState(
       expression: expression ?? this.expression,
       result: result ?? this.result,
@@ -53,8 +55,10 @@ class CalculatorState {
       redoStack: redoStack ?? this.redoStack,
       memoryValue: clearMemory ? null : (memoryValue ?? this.memoryValue),
       angleMode: angleMode ?? this.angleMode,
-      hasError: hasError ?? this.hasError,
-      errorType: errorType ?? this.errorType,
+      hasError: nextHasError,
+      errorType: clearErrorType || !nextHasError
+          ? null
+          : (errorType ?? this.errorType),
       isScientific: isScientific ?? this.isScientific,
       isScientificExpanded: isScientificExpanded ?? this.isScientificExpanded,
     );
@@ -157,11 +161,13 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
 
   void delete() {
     if (state.expression.length > 1) {
+      _pushUndo(state.expression);
       state = state.copyWith(
         expression: state.expression.substring(0, state.expression.length - 1),
         hasError: false,
       );
-    } else {
+    } else if (state.expression != '0') {
+      _pushUndo(state.expression);
       state = state.copyWith(
         expression: '0',
         hasError: false,
@@ -218,6 +224,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
       state = state.copyWith(
         result: res,
         hasError: false,
+        clearErrorType: true,
       );
 
       // Record in history
@@ -227,10 +234,53 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
               res,
             );
       } catch (_) {}
-    } catch (_) {
+    } catch (e) {
+      final msg = e.toString().toLowerCase();
+      final String badge;
+      if (msg.contains('division by zero')) {
+        badge = 'Division by Zero';
+      } else if (e is FormatException ||
+          msg.contains('unexpected') ||
+          msg.contains('missing') ||
+          msg.contains('trailing') ||
+          msg.contains('consecutive') ||
+          msg.contains('expected (')) {
+        badge = 'Syntax Error';
+      } else if (msg.contains('domain') ||
+          msg.contains('undefined') ||
+          msg.contains('negative') ||
+          msg.contains('positive') ||
+          msg.contains('factorial') ||
+          msg.contains('complex') ||
+          msg.contains('nan')) {
+        badge = 'Domain Error';
+      } else {
+        badge = 'Math Error';
+      }
+
       state = state.copyWith(
         hasError: true,
+        errorType: badge,
       );
+    }
+  }
+
+  /// Evaluates the in-progress expression quietly for live preview without mutating history.
+  String? computeLivePreview() {
+    final expr = state.expression.trim();
+    if (expr.isEmpty || expr == '0' || state.hasError) return null;
+    if (!RegExp(r'[+\-×÷*/^%!()]|[a-zA-Z]').hasMatch(expr)) return null;
+    try {
+      final precisionSetting = ref.read(appSettingsProvider).decimalPrecision;
+      final preview = MathEngine.evaluate(
+        expr,
+        angleMode: state.angleMode,
+        precision: precisionSetting >= 0 ? precisionSetting : null,
+      );
+      if (preview == expr || preview == state.result) return null;
+      return preview;
+    } catch (_) {
+      return null;
     }
   }
 

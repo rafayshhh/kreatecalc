@@ -1,13 +1,13 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/date_time_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DateFormatterScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -55,7 +55,7 @@ class _DateFormatterScreenState extends ConsumerState<DateFormatterScreen> {
       title: 'Date Formatter',
       description: 'Convert and inspect international date strings and standards.',
       icon: Icons.format_paint_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() => _date = DateTime.now()),
       inputs: [
         ListTile(
@@ -74,7 +74,6 @@ class _DateFormatterScreenState extends ConsumerState<DateFormatterScreen> {
           secondaryValue: weekday,
           formula: 'Standard YYYY-MM-DD',
           substitution: iso,
-          onShare: () {},
         ),
         const SizedBox(height: KSpacing.md),
         KStatRow(label: 'US Format (MM/DD/YYYY)', value: us),

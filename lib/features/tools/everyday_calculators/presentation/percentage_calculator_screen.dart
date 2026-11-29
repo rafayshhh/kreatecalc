@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/everyday_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class PercentageCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -103,7 +103,7 @@ class _PercentageCalculatorScreenState extends ConsumerState<PercentageCalculato
       title: 'Percentage Calculator',
       description: 'Compute percent of values, proportions, and percentage increase/decrease.',
       icon: Icons.percent_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<int>(
@@ -147,7 +147,6 @@ class _PercentageCalculatorScreenState extends ConsumerState<PercentageCalculato
             value: '${_result!.toStringAsFixed(2)}$unit',
             formula: _modeIndex == 0 ? '(X / 100) × Y' : _modeIndex == 1 ? '(X / Y) × 100' : '((Y - X) / X) × 100',
             substitution: 'Result = ${_result!.toStringAsFixed(2)}$unit',
-            onShare: () {},
           ),
         ],
       ],

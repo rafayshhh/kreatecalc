@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class GcdLcmScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -83,7 +83,7 @@ class _GcdLcmScreenState extends ConsumerState<GcdLcmScreen> {
       title: 'GCD & LCM Calculator',
       description: 'Compute Greatest Common Divisor and Least Common Multiple of integers.',
       icon: Icons.device_hub_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(
@@ -123,7 +123,6 @@ class _GcdLcmScreenState extends ConsumerState<GcdLcmScreen> {
             secondaryValue: '$_lcm',
             formula: 'Euclidean Algorithm | LCM = (|a × b|) / GCD',
             substitution: 'GCD($_valA, $_valB) = $_gcd | LCM($_valA, $_valB) = $_lcm',
-            onShare: () {},
           ),
         ],
       ],

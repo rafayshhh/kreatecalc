@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_glass_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class StopwatchTimerScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -74,7 +74,7 @@ class _StopwatchTimerScreenState extends ConsumerState<StopwatchTimerScreen> {
       title: 'Stopwatch & Timer',
       description: 'High-precision lap timer and millisecond stopwatch.',
       icon: Icons.timer_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Center(

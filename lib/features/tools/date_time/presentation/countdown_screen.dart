@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class CountdownScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -55,7 +55,7 @@ class _CountdownScreenState extends ConsumerState<CountdownScreen> {
       title: 'Event Countdown',
       description: 'Compute precise remaining time until target events or deadlines.',
       icon: Icons.hourglass_bottom_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() => _targetDate = DateTime.now().add(const Duration(days: 100))),
       inputs: [
         ListTile(
@@ -74,7 +74,6 @@ class _CountdownScreenState extends ConsumerState<CountdownScreen> {
           secondaryValue: '$hours hrs, $minutes mins',
           formula: 'Remaining = TargetDate - Now',
           substitution: '$days days, $hours hours remaining',
-          onShare: () {},
         ),
         const SizedBox(height: KSpacing.md),
         KStatRow(label: 'Total Hours Remaining', value: '${diff.inHours} hours'),

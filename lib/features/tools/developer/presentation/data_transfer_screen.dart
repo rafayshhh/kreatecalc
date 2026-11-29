@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/developer_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class DataTransferScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -98,7 +98,7 @@ class _DataTransferScreenState extends ConsumerState<DataTransferScreen> {
       title: 'Data Transfer Time',
       description: 'Compute download/upload ETA based on file size and connection bandwidth.',
       icon: Icons.cloud_download_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(
@@ -172,7 +172,6 @@ class _DataTransferScreenState extends ConsumerState<DataTransferScreen> {
             secondaryValue: '${_result!.totalSeconds.toStringAsFixed(1)} s',
             formula: 'Time = Total Bits / Transfer Speed',
             substitution: '\$_fileSize \$_fileUnit @ \$_speed \$_speedUnit',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Total Bytes', value: '${_result!.totalBytes.toInt()} B'),

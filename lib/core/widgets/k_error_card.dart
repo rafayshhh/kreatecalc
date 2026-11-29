@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../constants/k_colors.dart';
 import '../constants/k_spacing.dart';
+import '../theme/k_theme_extension.dart';
 import 'k_glass_card.dart';
 
 class KErrorCard extends StatelessWidget {
@@ -18,8 +18,8 @@ class KErrorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final errorColor = isDark ? KColors.error : Colors.red.shade700;
+    final palette = context.kPalette;
+    final errorColor = palette.error;
 
     return KGlassCard(
       padding: const EdgeInsets.all(KSpacing.md),
@@ -47,7 +47,7 @@ class KErrorCard extends StatelessWidget {
           Text(
             message,
             style: TextStyle(
-              color: isDark ? Colors.white70 : Colors.black87,
+              color: palette.textSecondary,
               fontSize: 13,
             ),
           ),

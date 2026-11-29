@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/k_error_card.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/fuel_cost_provider.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class FuelCostScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -44,7 +44,7 @@ class _FuelCostScreenState extends ConsumerState<FuelCostScreen> {
       icon: Icons.directions_car_outlined,
       onBack: () {
         notifier.reset();
-        context.pop();
+        context.safeBackFromUri();
       },
       onRefresh: notifier.reset,
       inputs: [

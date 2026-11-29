@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/k_stat_row.dart';
@@ -10,6 +9,7 @@ import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class VectorCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -93,7 +93,7 @@ class _VectorCalculatorScreenState extends ConsumerState<VectorCalculatorScreen>
       title: '3D Vector Calculator',
       description: 'Compute vector dot product, cross product, magnitude, and angle between 3D vectors.',
       icon: Icons.navigation_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const Text('Vector u (x, y, z)', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -131,7 +131,6 @@ class _VectorCalculatorScreenState extends ConsumerState<VectorCalculatorScreen>
             secondaryValue: '${(_result!['angleDegrees'] as double).toStringAsFixed(2)}°',
             formula: 'u · v = |u||v| cos(θ)',
             substitution: 'Angle between vectors = ${(_result!['angleDegrees'] as double).toStringAsFixed(2)}°',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(

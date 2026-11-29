@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class ComplexNumberScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _ComplexNumberScreenState extends ConsumerState<ComplexNumberScreen> {
       title: 'Complex Numbers',
       description: 'Compute complex arithmetic, magnitude (modulus), and phase argument.',
       icon: Icons.grain_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const Text('First Complex Number (z₁)', style: TextStyle(fontWeight: FontWeight.bold)),
@@ -136,7 +136,6 @@ class _ComplexNumberScreenState extends ConsumerState<ComplexNumberScreen> {
             secondaryValue: (_result!['magnitude'] as double).toStringAsFixed(4),
             formula: 'z = a + bi',
             substitution: 'Phase Argument θ = ${(_result!['argumentDegrees'] as double).toStringAsFixed(2)}°',
-            onShare: () {},
           ),
         ],
       ],

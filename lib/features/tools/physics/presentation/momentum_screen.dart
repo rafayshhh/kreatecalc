@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class MomentumScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _MomentumScreenState extends ConsumerState<MomentumScreen> {
       title: 'Momentum Calculator',
       description: 'Compute linear momentum (p = mv) of moving bodies.',
       icon: Icons.airline_stops_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _MomentumScreenState extends ConsumerState<MomentumScreen> {
             secondaryValue: '${_momentum!.toStringAsFixed(2)} N·s',
             formula: 'p = m × v',
             substitution: 'p = $_mass kg × $_velocity m/s = ${_momentum!.toStringAsFixed(2)} kg·m/s',
-            onShare: () {},
           ),
         ],
       ],

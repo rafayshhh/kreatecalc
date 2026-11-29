@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_colors.dart';
 import '../../../../core/constants/k_spacing.dart';
@@ -12,6 +11,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 enum MolaritySolveMode { molarity, moles, volume }
 
@@ -183,7 +183,7 @@ class _MolarityScreenState extends ConsumerState<MolarityScreen> {
       description:
           'Calculate concentration in molarity (mol/L), moles, or volume',
       icon: Icons.water_drop_outlined,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<MolaritySolveMode>(

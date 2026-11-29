@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/k_stat_row.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class TrigonometrySolverScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -49,7 +49,7 @@ class _TrigonometrySolverScreenState extends ConsumerState<TrigonometrySolverScr
       title: 'Trigonometry Solver',
       description: 'Evaluate sine, cosine, tangent, and trigonometric functions in degrees or radians.',
       icon: Icons.details_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() {
         _angle = '45.0';
         _isDegrees = true;
@@ -87,7 +87,6 @@ class _TrigonometrySolverScreenState extends ConsumerState<TrigonometrySolverScr
             secondaryValue: _cos!.toStringAsFixed(6).replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'tan(θ) = sin(θ) / cos(θ)',
             substitution: 'tan(θ) = ${_tan != null ? _tan!.toStringAsFixed(6) : "Undefined"}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Tangent tan(θ)', value: _tan != null ? _tan!.toStringAsFixed(6) : 'Undefined (Asymptote)'),

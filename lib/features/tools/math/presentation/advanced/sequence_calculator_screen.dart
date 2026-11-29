@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class SequenceCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -83,7 +83,7 @@ class _SequenceCalculatorScreenState extends ConsumerState<SequenceCalculatorScr
       title: 'Sequence & Progressions',
       description: 'Compute nth term and series sum for arithmetic and geometric progressions.',
       icon: Icons.auto_stories_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         SegmentedButton<bool>(
@@ -136,7 +136,6 @@ class _SequenceCalculatorScreenState extends ConsumerState<SequenceCalculatorScr
             secondaryValue: (_result!['sum'] as double).toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: _isGeometric ? 'a_n = a₁ × r^(n-1)' : 'a_n = a₁ + (n-1)d',
             substitution: 'S_n = ${(_result!['sum'] as double).toStringAsFixed(4)}',
-            onShare: () {},
           ),
         ],
       ],

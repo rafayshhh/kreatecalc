@@ -5,6 +5,10 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../constants/k_colors.dart';
 import '../constants/k_spacing.dart';
+import '../navigation/safe_navigation.dart';
+import '../providers/platform_layout_provider.dart';
+import '../theme/k_theme_extension.dart';
+import 'k_glass_card.dart';
 import 'k_page_container.dart';
 import 'k_formula_card.dart';
 import 'specialized_tool_header.dart';
@@ -99,7 +103,7 @@ class ToolPageScaffold extends ConsumerWidget {
     final effectiveToolId = _deriveToolId();
     final effectiveCategoryText = _deriveCategoryText();
     final effectiveIcon = icon ?? Icons.calculate_outlined;
-    final effectiveBack = onBack ?? () => Navigator.of(context).maybePop();
+    final effectiveBack = onBack ?? () => context.safeBackFromUri();
     final effectiveRefresh = onRefresh ?? onReset ?? () {};
 
     Widget? effectiveFormulaCard = formulaCard;
@@ -199,14 +203,19 @@ class ToolPageScaffold extends ConsumerWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final isDesktop = constraints.maxWidth >= 768;
+          final isDesktop =
+              useWebWorkspace(ref, constraints.maxWidth) &&
+                  constraints.maxWidth >= 768;
+          final palette = context.kPalette;
 
           return Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1100),
+              constraints: BoxConstraints(
+                maxWidth: isDesktop ? 1200 : 1100,
+              ),
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: KSpacing.md,
+                padding: EdgeInsets.symmetric(
+                  horizontal: isDesktop ? KSpacing.lg : KSpacing.md,
                   vertical: KSpacing.md,
                 ),
                 child: Column(
@@ -236,35 +245,44 @@ class ToolPageScaffold extends ConsumerWidget {
                         children: [
                           Expanded(
                             flex: 5,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Row(
-                                  children: [
-                                    Icon(Icons.tune_rounded,
-                                        size: 16, color: primaryColor),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      'INPUTS',
-                                      style: TextStyle(
-                                        color: primaryColor,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 12,
-                                        letterSpacing: 1.1,
+                            child: KGlassCard(
+                              padding: const EdgeInsets.all(KSpacing.lg),
+                              color: palette.surfaceElevated.withValues(
+                                alpha: 0.55,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.tune_rounded,
+                                        size: 16,
+                                        color: palette.primary,
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: KSpacing.sm),
-                                ...effectiveInputs,
-                                if (actionButton != null) ...[
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        'PARAMETERS & INPUTS',
+                                        style: TextStyle(
+                                          color: palette.primary,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
+                                          letterSpacing: 1.1,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                   const SizedBox(height: KSpacing.md),
-                                  actionButton!,
+                                  ...effectiveInputs,
+                                  if (actionButton != null) ...[
+                                    const SizedBox(height: KSpacing.md),
+                                    actionButton!,
+                                  ],
                                 ],
-                              ],
+                              ),
                             ),
                           ),
-                          const SizedBox(width: KSpacing.xl),
+                          const SizedBox(width: KSpacing.lg),
                           Expanded(
                             flex: 6,
                             child: Column(
@@ -272,13 +290,16 @@ class ToolPageScaffold extends ConsumerWidget {
                               children: [
                                 Row(
                                   children: [
-                                    Icon(Icons.analytics_outlined,
-                                        size: 16, color: primaryColor),
+                                    Icon(
+                                      Icons.analytics_outlined,
+                                      size: 16,
+                                      color: palette.primary,
+                                    ),
                                     const SizedBox(width: 6),
                                     Text(
                                       'RESULTS & ANALYSIS',
                                       style: TextStyle(
-                                        color: primaryColor,
+                                        color: palette.primary,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 12,
                                         letterSpacing: 1.1,

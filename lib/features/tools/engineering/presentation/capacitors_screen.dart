@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class CapacitorsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -118,7 +118,7 @@ class _CapacitorsScreenState extends ConsumerState<CapacitorsScreen> {
       title: 'Capacitor Networks',
       description: 'Compute equivalent capacitance in series (1/C) and parallel (ΣC) circuits.',
       icon: Icons.battery_charging_full_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () {
         setState(() {
           _controllers.clear();
@@ -184,7 +184,6 @@ class _CapacitorsScreenState extends ConsumerState<CapacitorsScreen> {
             secondaryValue: '${_parallelC!.toStringAsFixed(2)} µF',
             formula: '1/C_series = Σ(1/Cᵢ) | C_parallel = ΣCᵢ',
             substitution: 'Series: ${_seriesC!.toStringAsFixed(2)} µF | Parallel: ${_parallelC!.toStringAsFixed(2)} µF',
-            onShare: () {},
           ),
         ],
       ],

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class ForceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -86,7 +86,7 @@ class _ForceScreenState extends ConsumerState<ForceScreen> {
       title: 'Force Calculator',
       description: "Compute net force according to Newton's Second Law of Motion (F = ma).",
       icon: Icons.fitness_center_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -125,7 +125,6 @@ class _ForceScreenState extends ConsumerState<ForceScreen> {
             secondaryValue: '${(_force! / 1000.0).toStringAsFixed(3)} kN',
             formula: 'F = m × a',
             substitution: 'F = $_mass kg × $_acceleration m/s² = ${_force!.toStringAsFixed(2)} N',
-            onShare: () {},
           ),
         ],
       ],

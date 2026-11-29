@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class MortgageScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -84,7 +84,7 @@ class _MortgageScreenState extends ConsumerState<MortgageScreen> {
       title: 'Mortgage Calculator',
       description: 'Compute monthly mortgage payments, interest amortizations, and down payment ratios.',
       icon: Icons.home_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(
@@ -138,7 +138,6 @@ class _MortgageScreenState extends ConsumerState<MortgageScreen> {
             secondaryValue: '\$${(_result!['principal'] as double).toStringAsFixed(0)}',
             formula: 'Monthly = P × [r(1+r)^n] / [(1+r)^n - 1]',
             substitution: '\$${(_result!['totalMonthlyPayment'] as double).toStringAsFixed(2)} per month',
-            onShare: () {},
           ),
         ],
       ],

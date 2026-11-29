@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class FractionScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -79,7 +79,7 @@ class _FractionScreenState extends ConsumerState<FractionScreen> {
       title: 'Fraction Simplifier',
       description: 'Reduce fractions to lowest terms and convert to mixed numerals and decimals.',
       icon: Icons.call_split_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(
@@ -119,7 +119,6 @@ class _FractionScreenState extends ConsumerState<FractionScreen> {
             secondaryValue: _result!.decimalValue.toStringAsFixed(6).replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'Reduced by GCD',
             substitution: '$_num / $_denom = ${_result!.numerator} / ${_result!.denominator}',
-            onShare: () {},
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Proper Fraction', value: _result!.isProper ? 'Yes' : 'No (Improper)'),

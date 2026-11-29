@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_formula_card.dart';
@@ -10,6 +9,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class WorkEnergyScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -90,7 +90,7 @@ class _WorkEnergyScreenState extends ConsumerState<WorkEnergyScreen> {
       title: 'Work & Energy Calculator',
       description: 'Compute mechanical work done (W = F · d · cos θ) in Joules.',
       icon: Icons.bolt_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
@@ -139,7 +139,6 @@ class _WorkEnergyScreenState extends ConsumerState<WorkEnergyScreen> {
             secondaryValue: '${(_work! / 1000.0).toStringAsFixed(3)} kJ',
             formula: 'W = F × d × cos(θ)',
             substitution: 'W = $_force N × $_distance m × cos($_angle°) = ${_work!.toStringAsFixed(2)} J',
-            onShare: () {},
           ),
         ],
       ],

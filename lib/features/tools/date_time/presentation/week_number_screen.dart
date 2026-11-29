@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/date_time_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class WeekNumberScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -50,7 +50,7 @@ class _WeekNumberScreenState extends ConsumerState<WeekNumberScreen> {
       title: 'Week Number',
       description: 'Compute ISO 8601 calendar week number for any date.',
       icon: Icons.view_week_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: () => setState(() => _date = DateTime.now()),
       inputs: [
         ListTile(
@@ -69,7 +69,6 @@ class _WeekNumberScreenState extends ConsumerState<WeekNumberScreen> {
           secondaryValue: '${_date.year}',
           formula: 'ISO 8601 Week Standard',
           substitution: 'Week $weekNum of ${_date.year}',
-          onShare: () {},
         ),
       ],
     );

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class PermutationsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -83,7 +83,7 @@ class _PermutationsScreenState extends ConsumerState<PermutationsScreen> {
       title: 'Permutations & Combinations',
       description: 'Compute permutations nPr and combinations nCr of finite sets.',
       icon: Icons.shuffle_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         Row(
@@ -123,7 +123,6 @@ class _PermutationsScreenState extends ConsumerState<PermutationsScreen> {
             secondaryValue: '$_combinations Possibilities',
             formula: 'nPr = n! / (n - r)! | nCr = n! / [r!(n - r)!]',
             substitution: 'P($_valN, $_valR) = $_permutations | C($_valN, $_valR) = $_combinations',
-            onShare: () {},
           ),
         ],
       ],

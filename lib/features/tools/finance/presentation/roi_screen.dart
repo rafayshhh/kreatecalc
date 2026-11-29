@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
@@ -9,6 +8,7 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
+import 'package:calculator/core/navigation/safe_navigation.dart';
 
 class RoiScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -78,7 +78,7 @@ class _RoiScreenState extends ConsumerState<RoiScreen> {
       title: 'Return on Investment (ROI)',
       description: 'Compute overall capital gain percentage and net profitability from invested assets.',
       icon: Icons.trending_up_rounded,
-      onBack: () => context.pop(),
+      onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         PremiumNumericField(
@@ -112,7 +112,6 @@ class _RoiScreenState extends ConsumerState<RoiScreen> {
             secondaryValue: '\$${(_result!['netProfit'] as double).toStringAsFixed(2)}',
             formula: 'ROI = (Gain - Cost) / Cost × 100%',
             substitution: '(\$$_returned - \$$_invested) / \$$_invested = ${(_result!['roiPercent'] as double).toStringAsFixed(2)}%',
-            onShare: () {},
           ),
         ],
       ],
