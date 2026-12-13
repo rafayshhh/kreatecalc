@@ -316,7 +316,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(NavigationBar), findsNothing);
-        expect(find.text('Search tools & formulas...'), findsOneWidget);
+        expect(find.byTooltip('Search tools and formulas'), findsOneWidget);
         expect(find.text('WORKBENCH STUDIO'), findsOneWidget);
 
         // 3. Full Web layout shows live tape instead of static placeholder

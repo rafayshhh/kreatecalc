@@ -64,42 +64,14 @@ class _KToolCardState extends ConsumerState<KToolCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          widget.tool.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: textPrimary,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      if (widget.showCategoryBadge) ...[
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: primaryColor.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            widget.tool.category.displayName,
-                            style: TextStyle(
-                              color: primaryColor,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
+                  Text(
+                    widget.tool.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 3),
                   Text(
@@ -120,13 +92,11 @@ class _KToolCardState extends ConsumerState<KToolCard> {
             else if (widget.showFavoriteToggle)
               IconButton(
                 tooltip: isFavorite ? 'Remove favorite' : 'Pin to favorites',
-                visualDensity: VisualDensity.compact,
+                visualDensity: VisualDensity.standard,
                 icon: Icon(
                   isFavorite ? Icons.star_rounded : Icons.star_outline_rounded,
                   size: 19,
-                  color: isFavorite
-                      ? const Color(0xFFFFB300)
-                      : palette.textMuted,
+                  color: isFavorite ? palette.warning : palette.textMuted,
                 ),
                 onPressed: () {
                   ref

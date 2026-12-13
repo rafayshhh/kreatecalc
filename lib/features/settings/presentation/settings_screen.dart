@@ -71,7 +71,8 @@ class SettingsScreen extends ConsumerWidget {
               constraints.maxWidth >= 820;
 
           if (isWebGrid) {
-            return Center(
+            return Align(
+              alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1120),
                 child: SingleChildScrollView(
@@ -138,30 +139,13 @@ class SettingsScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(KSpacing.lg),
       child: Column(
         children: [
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              color: primaryColor.withValues(alpha: 0.15),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: primaryColor.withValues(alpha: 0.4),
-                width: 2,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: primaryColor.withValues(alpha: 0.25),
-                  blurRadius: 16,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Center(
-              child: Icon(
-                Icons.calculate_rounded,
-                size: 40,
-                color: primaryColor,
-              ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Image.asset(
+              'assets/brand/logo.png',
+              width: 72,
+              height: 72,
+              semanticLabel: 'KreateCalc+',
             ),
           ),
           const SizedBox(height: KSpacing.md),
@@ -306,9 +290,9 @@ class SettingsScreen extends ConsumerWidget {
                     [
                       (
                         theme: KColorTheme.kreateBlue,
-                        name: 'Electric Cyan',
+                        name: 'Kreate Teal',
                         tag: 'Signature',
-                        color: const Color(0xFF00E5FF),
+                        color: const Color(0xFF007F77),
                       ),
                       (
                         theme: KColorTheme.emeraldGreen,

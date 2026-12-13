@@ -21,21 +21,22 @@ void main() {
     }
   });
 
-  setUp(() {
+  setUp(() async {
     final box = Hive.box<String>('kreate_recent_tools_box');
-    box.clear();
+    await box.clear();
   });
 
   group('RecentToolsNotifier Tests', () {
-    test('Records and sorts recent tools by newest first', () {
+    test('Records and sorts recent tools by newest first', () async {
       final container = ProviderContainer();
+      addTearDown(container.dispose);
       final notifier = container.read(recentToolsProvider.notifier);
 
-      notifier.recordToolUsage(
+      await notifier.recordToolUsage(
         toolId: 'molar_mass',
         route: '/tools/chemistry/molar_mass',
       );
-      notifier.recordToolUsage(
+      await notifier.recordToolUsage(
         toolId: 'ohms_law',
         route: '/tools/physics/ohms_law',
       );
@@ -46,34 +47,39 @@ void main() {
       expect(list[1].toolId, 'molar_mass');
     });
 
-    test('Increments usageCount and updates timestamp on repeat usage', () {
+    test(
+      'Increments usageCount and updates timestamp on repeat usage',
+      () async {
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+        final notifier = container.read(recentToolsProvider.notifier);
+
+        await notifier.recordToolUsage(
+          toolId: 'molar_mass',
+          route: '/tools/chemistry/molar_mass',
+        );
+        await notifier.recordToolUsage(
+          toolId: 'molar_mass',
+          route: '/tools/chemistry/molar_mass',
+        );
+
+        final list = container.read(recentToolsProvider);
+
+        expect(list[0].toolId, 'molar_mass');
+        expect(list[0].usageCount, 2);
+      },
+    );
+
+    test('Clears recent tools', () async {
       final container = ProviderContainer();
+      addTearDown(container.dispose);
       final notifier = container.read(recentToolsProvider.notifier);
 
-      notifier.recordToolUsage(
+      await notifier.recordToolUsage(
         toolId: 'molar_mass',
         route: '/tools/chemistry/molar_mass',
       );
-      notifier.recordToolUsage(
-        toolId: 'molar_mass',
-        route: '/tools/chemistry/molar_mass',
-      );
-
-      final list = container.read(recentToolsProvider);
-
-      expect(list[0].toolId, 'molar_mass');
-      expect(list[0].usageCount, 2);
-    });
-
-    test('Clears recent tools', () {
-      final container = ProviderContainer();
-      final notifier = container.read(recentToolsProvider.notifier);
-
-      notifier.recordToolUsage(
-        toolId: 'molar_mass',
-        route: '/tools/chemistry/molar_mass',
-      );
-      notifier.clearRecentTools();
+      await notifier.clearRecentTools();
       expect(container.read(recentToolsProvider).isEmpty, true);
     });
   });

@@ -168,7 +168,8 @@ class _AllToolsScreenState extends ConsumerState<AllToolsScreen>
                           ),
                           const SizedBox(height: KSpacing.sm),
                           SizedBox(
-                            height: 36,
+                            height:
+                                32 + MediaQuery.textScalerOf(context).scale(24),
                             child: ListView(
                               scrollDirection: Axis.horizontal,
                               children: [
@@ -303,9 +304,9 @@ class _AllToolsScreenState extends ConsumerState<AllToolsScreen>
     if (isWebGrid) {
       return GridView.builder(
         padding: const EdgeInsets.all(KSpacing.md),
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 380,
-          mainAxisExtent: 120,
+          mainAxisExtent: 72 + MediaQuery.textScalerOf(context).scale(64),
           crossAxisSpacing: KSpacing.md,
           mainAxisSpacing: KSpacing.md,
         ),

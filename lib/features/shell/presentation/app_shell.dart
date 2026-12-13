@@ -70,7 +70,7 @@ class AppNavigationShell extends ConsumerWidget {
                   body: Row(
                     children: [
                       NavigationRail(
-                        selectedIndex: navigationShell.currentIndex.clamp(0, 2),
+                        selectedIndex: navigationShell.currentIndex,
                         onDestinationSelected: _onBranchTapped,
                         backgroundColor: bgElevated,
                         indicatorColor: indicatorColor,
@@ -108,6 +108,10 @@ class AppNavigationShell extends ConsumerWidget {
                             ),
                             label: const Text('Settings'),
                           ),
+                          const NavigationRailDestination(
+                            icon: Icon(Icons.history_rounded),
+                            label: Text('History'),
+                          ),
                         ],
                       ),
                       VerticalDivider(
@@ -124,7 +128,7 @@ class AppNavigationShell extends ConsumerWidget {
                 return Scaffold(
                   body: navigationShell,
                   bottomNavigationBar: NavigationBar(
-                    selectedIndex: navigationShell.currentIndex.clamp(0, 2),
+                    selectedIndex: navigationShell.currentIndex,
                     onDestinationSelected: _onBranchTapped,
                     backgroundColor: bgElevated,
                     indicatorColor: indicatorColor,
@@ -135,7 +139,7 @@ class AppNavigationShell extends ConsumerWidget {
                           Icons.calculate,
                           color: primaryColor,
                         ),
-                        label: 'KreateCalc+',
+                        label: 'Calculate',
                       ),
                       NavigationDestination(
                         icon: const Icon(Icons.grid_view_outlined),
@@ -149,6 +153,10 @@ class AppNavigationShell extends ConsumerWidget {
                         icon: const Icon(Icons.settings_outlined),
                         selectedIcon: Icon(Icons.settings, color: primaryColor),
                         label: 'Settings',
+                      ),
+                      const NavigationDestination(
+                        icon: Icon(Icons.history_rounded),
+                        label: 'History',
                       ),
                     ],
                   ),

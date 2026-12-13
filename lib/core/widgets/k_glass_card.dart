@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../constants/k_radius.dart';
@@ -19,7 +17,7 @@ class KGlassCard extends StatelessWidget {
     required this.child,
     this.borderRadius = KRadius.lg,
     this.padding,
-    this.blurAmount = 20.0,
+    this.blurAmount = 0.0,
     this.color,
     this.borderColor,
     this.onTap,
@@ -28,36 +26,20 @@ class KGlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.kPalette;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final defaultBg = isDark ? palette.glassSurface : palette.surface;
-    final defaultBorder = palette.glassBorder;
-
-    Widget content = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: color ?? defaultBg,
-        borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: borderColor ?? defaultBorder, width: 1.0),
+    final radius = BorderRadius.circular(borderRadius);
+    return Material(
+      color: color ?? palette.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: borderColor ?? palette.glassBorder),
       ),
-      child: Material(type: MaterialType.transparency, child: child),
-    );
-
-    if (onTap != null) {
-      content = Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(borderRadius),
-          child: content,
-        ),
-      );
-    }
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(borderRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: blurAmount, sigmaY: blurAmount),
-        child: content,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        hoverColor: palette.primary.withValues(alpha: 0.06),
+        focusColor: palette.primary.withValues(alpha: 0.12),
+        child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
       ),
     );
   }

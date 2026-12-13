@@ -20,79 +20,43 @@ class SpecializedToolHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.kPalette;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primaryColor = palette.primary;
-    final secondaryColor = palette.secondary;
-    final textPrimaryColor = palette.textPrimary;
-    final textMutedColor = palette.textMuted;
-
-    return Column(
-      children: [
-        if (categoryText != null && categoryText!.isNotEmpty) ...[
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-            decoration: BoxDecoration(
-              color: primaryColor.withValues(alpha: isDark ? 0.12 : 0.08),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: primaryColor.withValues(alpha: isDark ? 0.25 : 0.18),
-              ),
-            ),
-            child: Text(
-              categoryText!.toUpperCase(),
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 1.1,
-                color: primaryColor,
-              ),
-            ),
-          ),
-          const SizedBox(height: KSpacing.sm),
-        ],
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: primaryColor.withValues(alpha: isDark ? 0.1 : 0.12),
-            boxShadow: [
-              BoxShadow(
-                color: primaryColor.withValues(alpha: isDark ? 0.2 : 0.15),
-                blurRadius: 20,
-                spreadRadius: 2,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: KSpacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 24, color: palette.primary),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  (categoryText?.trim().isNotEmpty ?? false)
+                      ? categoryText!.toUpperCase()
+                      : 'MATHEMATICAL WORKSPACE',
+                  style: Theme.of(context).textTheme.labelMedium
+                      ?.copyWith(color: palette.primary, letterSpacing: 1.2),
+                ),
               ),
             ],
           ),
-          child: ShaderMask(
-            shaderCallback: (bounds) => LinearGradient(
-              colors: [primaryColor, secondaryColor],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ).createShader(bounds),
-            child: Icon(icon, size: 36, color: Colors.white),
+          const SizedBox(height: 16),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.8),
           ),
-        ),
-        const SizedBox(height: KSpacing.sm),
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-            letterSpacing: -0.3,
-            color: textPrimaryColor,
+          const SizedBox(height: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 680),
+            child: Text(
+              description,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: palette.textSecondary, height: 1.6),
+            ),
           ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: KSpacing.xs),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 600),
-          child: Text(
-            description,
-            style: TextStyle(fontSize: 13, color: textMutedColor, height: 1.3),
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

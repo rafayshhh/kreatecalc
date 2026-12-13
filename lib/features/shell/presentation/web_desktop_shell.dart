@@ -148,16 +148,13 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                       borderRadius: BorderRadius.circular(10),
                       child: Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: palette.primary.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Icon(
-                              Icons.calculate_rounded,
-                              color: palette.primary,
-                              size: 20,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.asset(
+                              'assets/brand/logo.png',
+                              width: 40,
+                              height: 40,
+                              semanticLabel: 'KreateCalc+',
                             ),
                           ),
                           const SizedBox(width: 10),
@@ -166,17 +163,17 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'KREATECALC+',
+                                  'KreateCalc+',
                                   style: TextStyle(
                                     fontSize: 13.5,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: 1.8,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -0.3,
                                     color: palette.textPrimary,
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
                                 Text(
-                                  'WEB SUITE · ${ToolsRegistry.allTools.length} TOOLS',
+                                  'More than a calculator.',
                                   style: TextStyle(
                                     fontSize: 9.5,
                                     fontWeight: FontWeight.bold,
@@ -434,7 +431,9 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                       Expanded(
                         flex: 3,
                         child: Text(
-                          _breadcrumbForPath(currentUri),
+                          widget.isCompactViewport
+                              ? 'KreateCalc+'
+                              : _breadcrumbForPath(currentUri),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -445,71 +444,80 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                         ),
                       ),
 
-                      // Global Command Search Bar
-                      Expanded(
-                        flex: 4,
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 420),
-                            child: InkWell(
-                              onTap: () => QuickLauncherDialog.show(context),
-                              borderRadius: BorderRadius.circular(10),
-                              child: Container(
-                                height: 38,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: palette.inputBg,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                    color: palette.glassBorder,
+                      // Compact search preserves a full touch target on phones.
+                      if (widget.isCompactViewport)
+                        IconButton(
+                          tooltip: 'Search tools and formulas',
+                          icon: const Icon(Icons.search_rounded),
+                          onPressed: () => QuickLauncherDialog.show(context),
+                        )
+                      else
+                        Expanded(
+                          flex: 4,
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 420),
+                              child: InkWell(
+                                onTap: () => QuickLauncherDialog.show(context),
+                                borderRadius: BorderRadius.circular(10),
+                                child: Container(
+                                  height: 48,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
                                   ),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Icon(
-                                      Icons.search_rounded,
-                                      size: 18,
-                                      color: palette.primary,
+                                  decoration: BoxDecoration(
+                                    color: palette.inputBg,
+                                    borderRadius: BorderRadius.circular(10),
+                                    border: Border.all(
+                                      color: palette.glassBorder,
                                     ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: Text(
-                                        'Search tools & formulas...',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: palette.textSecondary,
-                                          fontSize: 13,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(
+                                        Icons.search_rounded,
+                                        size: 18,
+                                        color: palette.primary,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          'Search tools & formulas...',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: palette.textSecondary,
+                                            fontSize: 13,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 6,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: palette.surfaceElevated,
-                                        borderRadius: BorderRadius.circular(4),
-                                      ),
-                                      child: Text(
-                                        'Ctrl+K',
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.bold,
-                                          color: palette.textSecondary,
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: palette.surfaceElevated,
+                                          borderRadius: BorderRadius.circular(
+                                            4,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          'Ctrl+K',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold,
+                                            color: palette.textSecondary,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ),
 
                       const SizedBox(width: 8),
 

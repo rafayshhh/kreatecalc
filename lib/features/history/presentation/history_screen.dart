@@ -237,7 +237,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                   : 'Try clearing your search query or switching filter tabs.',
                               actionLabel: history.isNotEmpty
                                   ? 'Reset Filter'
-                                  : null,
+                                  : 'Start calculating',
                               onAction: history.isNotEmpty
                                   ? () {
                                       setState(() {
@@ -246,7 +246,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                         _filter = _HistoryFilter.all;
                                       });
                                     }
-                                  : null,
+                                  : () => context.go('/'),
                             )
                           : isWebGrid
                           ? GridView.builder(

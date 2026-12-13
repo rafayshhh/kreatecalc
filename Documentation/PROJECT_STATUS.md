@@ -1,6 +1,6 @@
 # Project status — 2026-12-13
 
-KreateCalc+ foundation is implemented; store publication and complete visual redesign are not complete.
+KreateCalc+ foundation and the Phase 2 shared UI redesign are implemented. Store publication and real-device certification remain pending.
 
 | Area | Evidence / status |
 |---|---|
@@ -14,15 +14,19 @@ KreateCalc+ foundation is implemented; store publication and complete visual red
 | Native alignment | Six libraries in the inherited APK passed ELF LOAD alignment inspection. All six new AAB libraries also pass ELF alignment; all three new APKs pass zipalign 16 KB checks. Device testing remains pending. |
 | Devices / UI | No Pixel 8 connected. Interactive automation helpers timed out. An isolated headless browser rendered calculator and About screens without runtime exceptions. Real-device testing remains unverified. |
 | Other platforms | Incomplete pre-existing native runners preserved; Windows/macOS icon assets prepared. Native builds on these platforms are unverified. |
-| Phase 2 | Private source-level screen inventory and component audit in `.local/PHASE2_DESIGN_AUDIT.md`; visual captures and accessibility/performance measurements remain pending. |
+| Phase 2 | Shared theme/components, responsive discovery, branded navigation/settings, actionable empty states, haptic preference handling and reduced-motion corrections implemented. All 275 tests pass. Release web build and unsigned Android AAB build pass; desktop and phone browser captures report no runtime exceptions. Static analysis is clean; 322 Dart files pass formatting unchanged. See [design implementation](PHASE2_DESIGN.md) for coverage and remaining limits. |
 
 The ignored local signing-properties file references a missing keystore. The project never substitutes a debug key for production signing. No Google Play upload occurred. Review [release gates](ANDROID_RELEASE.md) before distribution.
 
 Vulnerability lookup methodology: [OSV API](https://google.github.io/osv.dev/api/). Current Play requirements are linked in the release guide. Do not describe this build as production-ready.
 
-## Final artifact sizes (unsigned)
+## Phase 1 artifact sizes (unsigned)
 
 - `app-release.aab`: 153,421,262 bytes
 - `app-arm64-v8a-release-unsigned.apk`: 181,348,997 bytes
 - `app-armeabi-v7a-release-unsigned.apk`: 165,017,961 bytes
 - `app-x86_64-release-unsigned.apk`: 178,847,367 bytes
+
+## Phase 2 Android validation
+
+Unsigned release AAB rebuilt successfully (153,451,789 bytes). Local SDK configuration was restored in ignored `android/local.properties`. No signing credentials, application ID, storage schema or release version were changed. Existing Gradle deprecation warnings remain; no store upload occurred.

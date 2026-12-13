@@ -16,40 +16,50 @@ class FeedbackService {
   FeedbackService._();
 
   static void buttonPress([dynamic intensity]) {
-    if (_isOff(intensity)) return;
+    if (_applyPreference(intensity)) return;
     HapticFeedback.lightImpact();
   }
 
   static void operatorPress([dynamic intensity]) {
-    if (_isOff(intensity)) return;
+    if (_applyPreference(intensity)) return;
     HapticFeedback.mediumImpact();
   }
 
   static void selection([dynamic intensity]) {
-    if (_isOff(intensity)) return;
+    if (_applyPreference(intensity)) return;
     HapticFeedback.selectionClick();
   }
 
   static void toolSelect([dynamic intensity]) {
-    if (_isOff(intensity)) return;
+    if (_applyPreference(intensity)) return;
     HapticFeedback.selectionClick();
   }
 
   static void settingChange([dynamic intensity]) {
-    if (_isOff(intensity)) return;
+    if (_applyPreference(intensity)) return;
     HapticFeedback.selectionClick();
   }
 
   static void error([dynamic intensity]) {
-    if (_isOff(intensity)) return;
+    if (_applyPreference(intensity)) return;
     HapticFeedback.heavyImpact();
   }
 
-  static bool _isOff(dynamic intensity) {
-    if (intensity is FeedbackIntensity) {
-      return intensity == FeedbackIntensity.off;
+  static bool _applyPreference(dynamic intensity) {
+    if (intensity == FeedbackIntensity.off) return true;
+    switch (intensity) {
+      case FeedbackIntensity.light:
+        HapticFeedback.lightImpact();
+        return true;
+      case FeedbackIntensity.medium:
+        HapticFeedback.mediumImpact();
+        return true;
+      case FeedbackIntensity.strong:
+        HapticFeedback.heavyImpact();
+        return true;
+      default:
+        return false;
     }
-    return false;
   }
 }
 

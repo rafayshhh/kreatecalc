@@ -48,7 +48,7 @@ void main() {
         expect(find.text('APPEARANCE & THEME'), findsOneWidget);
         expect(find.text('Display Mode'), findsOneWidget);
         expect(find.text('Color Themes'), findsOneWidget);
-        expect(find.text('Electric Cyan'), findsOneWidget);
+        expect(find.text('Kreate Teal'), findsOneWidget);
         expect(find.text('Emerald Mint'), findsOneWidget);
         expect(find.text('Royal Violet'), findsOneWidget);
 

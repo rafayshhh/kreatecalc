@@ -376,7 +376,9 @@ class _WebCalculatorWorkbenchState
   ) {
     if (history.isEmpty) {
       return SingleChildScrollView(
-        child: const KEmptyState(
+        child: KEmptyState(
+          actionLabel: 'Explore constants',
+          onAction: () => setState(() => _showConstantsTab = true),
           icon: Icons.receipt_long_rounded,
           title: 'Live Calculation Tape',
           description: 'Evaluate any expression or specialized tool to pin results here. Tap any row to reuse it.',

@@ -1,3 +1,5 @@
+import '../constants/k_design.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -75,12 +77,12 @@ class _KCalculatorButtonState extends ConsumerState<KCalculatorButton> {
           color: Colors.transparent,
           child: InkWell(
             onTap: widget.onTap,
-            borderRadius: BorderRadius.circular(KRadius.md),
+            borderRadius: BorderRadius.circular(KRadius.lg),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 120),
+              duration: KDesign.motion(context, KDesign.quick),
               decoration: BoxDecoration(
                 color: bgColor,
-                borderRadius: BorderRadius.circular(KRadius.md),
+                borderRadius: BorderRadius.circular(KRadius.lg),
                 border: Border.all(
                   color: borderColor,
                   width: _hovered ? 1.4 : 1,
@@ -91,6 +93,7 @@ class _KCalculatorButtonState extends ConsumerState<KCalculatorButton> {
                   widget.label,
                   style: TextStyle(
                     fontSize: widget.fontSize ?? 26,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontWeight: widget.isOperator || widget.isEqual
                         ? FontWeight.w600
                         : FontWeight.w400,

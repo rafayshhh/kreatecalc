@@ -25,7 +25,15 @@ class KPageContainer extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: appBar,
-        body: SafeArea(child: child),
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1280),
+              child: child,
+            ),
+          ),
+        ),
         floatingActionButton: floatingActionButton,
       ),
     );

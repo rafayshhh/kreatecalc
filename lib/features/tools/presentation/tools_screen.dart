@@ -270,9 +270,11 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           gridDelegate:
-                              const SliverGridDelegateWithMaxCrossAxisExtent(
+                              SliverGridDelegateWithMaxCrossAxisExtent(
                                 maxCrossAxisExtent: 380,
-                                mainAxisExtent: 116,
+                                mainAxisExtent:
+                                    72 +
+                                    MediaQuery.textScalerOf(context).scale(64),
                                 crossAxisSpacing: KSpacing.md,
                                 mainAxisSpacing: KSpacing.md,
                               ),
@@ -307,7 +309,8 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                         ),
                         const SizedBox(height: KSpacing.xs),
                         SizedBox(
-                          height: 40,
+                          height:
+                              32 + MediaQuery.textScalerOf(context).scale(24),
                           child: ListView(
                             scrollDirection: Axis.horizontal,
                             children: recents.take(8).map((r) {
@@ -351,7 +354,8 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                           maxCrossAxisExtent: isWebLayout ? 260 : 200,
-                          mainAxisExtent: isWebLayout ? 116 : 102,
+                          mainAxisExtent:
+                              66 + MediaQuery.textScalerOf(context).scale(60),
                           crossAxisSpacing: KSpacing.sm,
                           mainAxisSpacing: KSpacing.sm,
                         ),
@@ -444,9 +448,12 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             gridDelegate:
-                                const SliverGridDelegateWithMaxCrossAxisExtent(
+                                SliverGridDelegateWithMaxCrossAxisExtent(
                                   maxCrossAxisExtent: 380,
-                                  mainAxisExtent: 116,
+                                  mainAxisExtent:
+                                      72 +
+                                      MediaQuery.textScalerOf(context)
+                                          .scale(64),
                                   crossAxisSpacing: KSpacing.md,
                                   mainAxisSpacing: KSpacing.md,
                                 ),

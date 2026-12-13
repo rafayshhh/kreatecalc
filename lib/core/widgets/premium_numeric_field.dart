@@ -37,6 +37,10 @@ class PremiumNumericField extends StatefulWidget {
 
 class _PremiumNumericFieldState extends State<PremiumNumericField> {
   late final TextEditingController _controller;
+  final FocusNode _focus = FocusNode();
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void initState() {
@@ -44,6 +48,8 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
     _controller = TextEditingController(
       text: widget.value ?? widget.initialValue ?? '',
     );
+    _controller.addListener(_refresh);
+    _focus.addListener(_refresh);
   }
 
   @override
@@ -66,6 +72,7 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
 
   @override
   void dispose() {
+    _focus.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -102,7 +109,9 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
             color: surfaceBg,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: widget.hasError ? palette.error : defaultBorder,
+              color: widget.hasError
+                  ? palette.error
+                  : (_focus.hasFocus ? palette.primary : defaultBorder),
               width: 1,
             ),
           ),
@@ -121,6 +130,7 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
               ],
               Expanded(
                 child: TextField(
+                  focusNode: _focus,
                   controller: _controller,
                   onChanged: widget.onChanged,
                   onSubmitted: widget.onSubmitted,
@@ -132,7 +142,8 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
                       ),
                   textInputAction: TextInputAction.next,
                   style: TextStyle(
-                    fontSize: 24,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                    fontSize: 22,
                     fontWeight: FontWeight.bold,
                     color: textPrimaryColor,
                   ),
@@ -140,6 +151,9 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
                     hintText: widget.hint ?? '0',
                     hintStyle: TextStyle(color: textMutedColor),
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(
                       vertical: KSpacing.sm,
@@ -161,8 +175,8 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
                   tooltip: 'Clear ${widget.label}',
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(
-                    minWidth: 28,
-                    minHeight: 28,
+                    minWidth: 48,
+                    minHeight: 48,
                   ),
                 ),
               if (widget.suffix != null) ...[

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
 import '../constants/k_colors.dart';
 import '../constants/k_spacing.dart';
@@ -106,7 +105,7 @@ class ToolPageScaffold extends ConsumerWidget {
     final effectiveCategoryText = _deriveCategoryText();
     final effectiveIcon = icon ?? Icons.calculate_outlined;
     final effectiveBack = onBack ?? () => context.safeBackFromUri();
-    final effectiveRefresh = onRefresh ?? onReset ?? () {};
+    final effectiveRefresh = onRefresh ?? onReset;
 
     Widget? effectiveFormulaCard = formulaCard;
     if (effectiveFormulaCard == null &&
@@ -224,14 +223,11 @@ class ToolPageScaffold extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     SpecializedToolHeader(
-                          title: title,
-                          description: description,
-                          icon: effectiveIcon,
-                          categoryText: effectiveCategoryText,
-                        )
-                        .animate()
-                        .fadeIn(duration: 350.ms)
-                        .slideY(begin: 0.05, end: 0),
+                      title: title,
+                      description: description,
+                      icon: effectiveIcon,
+                      categoryText: effectiveCategoryText,
+                    ),
                     const SizedBox(height: KSpacing.lg),
 
                     // If children provided, render children mode

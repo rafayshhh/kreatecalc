@@ -3,6 +3,7 @@
 - [Architecture](ARCHITECTURE.md)
 - [Development](DEVELOPMENT.md)
 - [Design system](DESIGN_SYSTEM.md)
+- [Phase 2 design implementation](PHASE2_DESIGN.md)
 - [Mathematical engines](MATH_ENGINE.md)
 - [Tool registry](TOOL_REGISTRY.md)
 - [Testing](TESTING.md)
