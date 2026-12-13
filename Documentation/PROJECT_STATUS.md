@@ -1,73 +1,28 @@
-# Calculator — Project Status & Verification
+# Project status — 2026-12-13
 
-## 📊 Current Status: OPEN SOURCE RELEASE CANDIDATE (RC)
+KreateCalc+ foundation is implemented; store publication and complete visual redesign are not complete.
 
-The **Calculator** repository is fully audited, verified, and prepared for public open-source distribution as a Free and Open Source (FOSS) GitHub repository project.
+| Area | Evidence / status |
+|---|---|
+| Baseline | Commit `24b3fdd`: 268 tests passed; static analysis clean; 249 Dart files required formatting. |
+| Functional checks | 272 tests passed after foundation changes, including all 200 route matches, exact IDs, history corruption and migration, and palette persistence. Final source: all 272 tests passed. |
+| Formatting / analysis | Full repository formatting normalized; analyzer reported no issues. |
+| Web | Release build passed with local rendering resources; final visual corrections rebuilt successfully. |
+| Android | API 36 configuration, original application ID, R8/resource shrinking and explicit unsigned validation. Unsigned AAB and three split APKs built successfully; final visual corrections rebuilt successfully. |
+| Security | Staged scan found no credential signatures or private local paths. Generated machine files removed from tracking. Historical scan found no credential signatures; historical paths remain without history rewriting. |
+| Dependencies | OSV batch query for 78 locked hosted Pub packages returned no known advisories. This is a database check, not a security guarantee. Unused generator/font dependencies removed; Cupertino font retained after a build warning exposed its implicit use. |
+| Native alignment | Six libraries in the inherited APK passed ELF LOAD alignment inspection. All six new AAB libraries also pass ELF alignment; all three new APKs pass zipalign 16 KB checks. Device testing remains pending. |
+| Devices / UI | No Pixel 8 connected. Interactive automation helpers timed out. An isolated headless browser rendered calculator and About screens without runtime exceptions. Real-device testing remains unverified. |
+| Other platforms | Incomplete pre-existing native runners preserved; Windows/macOS icon assets prepared. Native builds on these platforms are unverified. |
+| Phase 2 | Private source-level screen inventory and component audit in `.local/PHASE2_DESIGN_AUDIT.md`; visual captures and accessibility/performance measurements remain pending. |
 
----
+The ignored local signing-properties file references a missing keystore. The project never substitutes a debug key for production signing. No Google Play upload occurred. Review [release gates](ANDROID_RELEASE.md) before distribution.
 
-## ✅ Verified Complete
+Vulnerability lookup methodology: [OSV API](https://google.github.io/osv.dev/api/). Current Play requirements are linked in the release guide. Do not describe this build as production-ready.
 
-* **Mathematical Core**:
-  * Custom pure-Dart Lexer, AST Parser, and Evaluator pipeline.
-  * Implicit multiplication, trigonometric functions (DEG/RAD/GRAD), logarithmic, exponentiation, and percentage semantics.
-* **Workspaces & Interactive Interfaces**:
-  * Standard Arithmetic Workspace (`/`) with morphing keypad.
-  * Equation Solver Workspace (`/calculator/equation`).
-  * Function Graph Plotter (`/calculator/graph`).
-  * Value Table Generator (`/calculator/table`).
-* **Toolbox Suite**:
-  * **150 Specialized Domain Calculators** covering Calculus, Linear Algebra, 2D/3D Geometry, Discrete Mathematics, Statistics, Physics, Engineering, Chemistry, Quantitative Finance, Everyday, Date/Time, and Developer categories.
-  * **15-Category Unit Converter** with multi-unit reciprocal precision.
-* **Design System & Theming**:
-  * 12-theme matrix (6 custom palettes × Light & Dark modes).
-  * Dynamic `context.kPalette` semantic token propagation.
-  * Full WCAG AA contrast compliance and minimum 48dp touch targets.
-* **Local Persistence**:
-  * Hive binary local storage for user calculation history and favorite pinned tools.
-  * Auto-recovery corrupted box purge fallback.
-  * Synchronous reads for zero startup latency.
-* **Navigation**:
-  * Declarative `go_router` supporting web deep linking and query state serialization.
+## Final artifact sizes (unsigned)
 
----
-
-## 📈 Quality & Testing Metrics
-
-| Verification Category | Status | Metrics / Evidence |
-|:---|:---:|:---|
-| **Automated Test Suite** | 🟢 PASS | **234 / 234 tests passing** (100% pass rate) |
-| **Static Code Analysis** | 🟢 PASS | **0 errors, 0 warnings** (`flutter analyze` clean: No issues found!) |
-| **Codebase Audit & Logic Fixes** | 🟢 PASS | 100% physically accurate formulas (Orbital Mechanics, Projectile Kinematics, Student's t-test, Triangle SSS, Matrix Inversion) |
-| **UI/UX String Rendering** | 🟢 PASS | 0 escaped string variable glitches across all Date & Time and everyday tools |
-| **Security & Attack Surface** | 🟢 PASS | 0 secrets, 0 API keys, 0 network telemetry, 0 dangerous OS permissions |
-| **Real-Device Stress Test** | 🟢 PASS | 10,000 continuous evaluations in 1,180 ms, 50-level nested AST parsed in < 1 ms |
-| **Visual QA & Multi-Viewport** | 🟢 PASS | Validated across Mobile (390×844), Tablet (768×1024), Desktop (1440×900, 1920×1080) |
-
----
-
-## 💻 Cross-Platform Build Status
-
-* **Web (PWA)**: Production tree-shaken build verified (`build/web`). PWA manifest, service workers, and responsive styling configured. Ready for GitHub Pages hosting.
-* **Android**: Standalone release APK built (`build/app/outputs/flutter-apk/app-release.apk`, 60.3 MB). Zero Google Play services dependencies; ready for FOSS sideloading and F-Droid.
-* **Desktop (Windows, macOS, Linux)**: Clean native Flutter desktop runners present in the codebase.
-* **iOS**: Standard Flutter iOS Runner present.
-
----
-
-## 🛑 Decommissioned Legacy Scope
-
-Per open-source publishing direction:
-* ❌ **Google Play Store Submission**: Permanently decommissioned.
-* ❌ **Apple App Store Submission**: Permanently decommissioned.
-* ❌ **Proprietary Signing Keystores**: Removed from requirements.
-* ❌ **Store Marketing Graphics**: Removed in favor of technical GitHub documentation.
-
----
-
-## 🚀 Immediate Open-Source Next Steps
-
-1. Commit and push repository to the public GitHub remote (`https://github.com/rafayshhh/calculator.git`).
-2. Tag release `v1.0.0`.
-3. Enable GitHub Pages to serve the live interactive Web application.
-4. Attach standalone Android APK and Web archive to the GitHub Release.
+- `app-release.aab`: 153,421,262 bytes
+- `app-arm64-v8a-release-unsigned.apk`: 181,348,997 bytes
+- `app-armeabi-v7a-release-unsigned.apk`: 165,017,961 bytes
+- `app-x86_64-release-unsigned.apk`: 178,847,367 bytes

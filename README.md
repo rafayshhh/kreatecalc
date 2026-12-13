@@ -1,156 +1,61 @@
-<p align="center">
-  <img src="assets/images/launcher_icon_transparent.png" alt="Calculator Logo" width="100" height="100" />
-</p>
+<p align="center"><img src="assets/brand/logo.png" width="144" alt="KreateCalc+ logo"></p>
+<h1 align="center">KreateCalc+</h1>
+<p align="center"><strong>More than a calculator.</strong><br>By KreateKode · Created by RafayShhh</p>
 
-<h1 align="center">Calculator</h1>
+[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 
-<p align="center">
-  <b>High-Precision Offline Calculation Engine & 200 Specialized Scientific Tools</b><br />
-  Built with Flutter & Dart for Android, Web, and Desktop.
-</p>
+A free, ad-free mathematical workspace with **200 registered tools**, scientific calculation, graphs, equation solving and function tables. Calculations and preferences live on your device; no account is required.
 
-<p align="center">
-  <a href="https://github.com/rafayshhh/calculator/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-00E5FF.svg?style=for-the-badge" alt="Version 1.0.0" /></a>
-  <a href="https://github.com/rafayshhh/calculator/releases/download/v1.0.0/Calculator-v1.0.0.apk"><img src="https://img.shields.io/badge/Download-APK%20(v1.0.0)-00C853.svg?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" /></a>
-  <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-3.x-02569B.svg?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" /></a>
-  <a href="https://dart.dev"><img src="https://img.shields.io/badge/Dart-3.x-0175C2.svg?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" /></a>
-  <a href="https://kreatekode.website"><img src="https://img.shields.io/badge/Publisher-KreateKode-00E5FF.svg?style=for-the-badge" alt="KreateKode" /></a>
-</p>
+## Capabilities
 
----
+- Scientific expression parser with precedence, degree/radian/gradian modes and fractions.
+- Graphing, equation solving and tabular exploration.
+- Mathematics (101), statistics (14), physics (14), engineering (14), chemistry (8), finance (22), everyday tools (5), date/time (15), developer tools (6), and a universal unit converter (1).
+- Search, favorites, recent tools, local calculation history and optional user-initiated sharing.
+- Light, dark, AMOLED and alternate color palettes.
 
-<p align="center">
-  <img src="docs/screenshots/hero_showcase.png" alt="Calculator Showcase Banner" width="100%" />
-</p>
+Floating-point and numerical methods have limits. See [math implementation and testing](Documentation/MATH_ENGINE.md); the tool count is not a mathematical certification.
 
----
+## Screenshots
 
-## 📱 Visual Showcase & Core Workspaces
+Actual application captures from the existing project, **before the KreateCalc+ rebrand**. These document functionality, not the final Phase 2 design.
 
-### 1. Calculation Workspaces
+<p><img src="docs/screenshots/screen_scientific.png" width="220" alt="Scientific calculator before rebranding"> <img src="docs/screenshots/screen_graphing.png" width="220" alt="Graph workspace before rebranding"> <img src="docs/screenshots/screen_tools_directory.png" width="220" alt="Tool directory before rebranding"></p>
 
-| Standard Arithmetic | Scientific Keypad | 2D Function Grapher | Equation Solver |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/screen_calculator.png" width="100%" alt="Standard Calculator" /> | <img src="docs/screenshots/screen_scientific.png" width="100%" alt="Scientific Keypad" /> | <img src="docs/screenshots/screen_graphing.png" width="100%" alt="2D Function Grapher" /> | <img src="docs/screenshots/screen_equation_solver.png" width="100%" alt="Equation Solver" /> |
-| **Instant Evaluation**<br />Dynamic parentheses, AST evaluation, and real-time history logging. | **Advanced Functions**<br />Trigonometric, logarithmic, radicals, constants ($\pi, e$), and factorials. | **Real-Time Plotting**<br />Cartesian coordinate canvas with pinch-to-zoom and preset functions. | **Step-by-Step Roots**<br />Linear, quadratic, and single-variable root resolution with dedicated keypad. |
+## Platforms and installation
 
----
+Android is the primary target; web is secondary. Apple, Linux and Windows files are preserved, but their existing runners are incomplete and are not claimed as verified release targets.
 
-### 2. Toolbox Hub & 200 Specialized Calculators
+Historical APKs are in [GitHub Releases](https://github.com/rafayshhh/kreatecalc/releases). They predate this foundation. KreateCalc+ is **not yet published on Google Play**. Do not install unsigned validation artifacts as a production release.
 
-| Toolbox Hub | 200 Tools Directory | Tip & Bill Split | Compound Interest |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/screen_toolbox_hub.png" width="100%" alt="Toolbox Hub" /> | <img src="docs/screenshots/screen_tools_directory.png" width="100%" alt="All Tools Directory" /> | <img src="docs/screenshots/screen_tip_calculator.png" width="100%" alt="Tip Calculator" /> | <img src="docs/screenshots/screen_compound_interest.png" width="100%" alt="Compound Interest" /> |
-| **10 Domain Categories**<br />Finance, Math, Physics, Engineering, Chemistry, Developer, Everyday, Date/Time. | **Search & Filter**<br />Instant search across 200 tools with Favorites and Recents tabs. | **Interactive Breakdown**<br />Tip rate chips, split dining checks, and formula breakdown cards. | **Financial Growth**<br />Principal, annual rate, compounding intervals, and final balance projections. |
+## Develop
 
----
+Use Flutter 3.50.0 / Dart 3.14.0, Android SDK 36 and the Java version required by the Android toolchain.
 
-### 3. Themes & Personalization
-
-| Electric Cyan (Dark) | Clean Light Mode | Emerald Mint Palette | Settings & Publisher |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/screenshots/screen_settings.png" width="100%" alt="Dark Mode Settings" /> | <img src="docs/screenshots/screen_calculator_light.png" width="100%" alt="Light Mode Calculator" /> | <img src="docs/screenshots/screen_palette_mint.png" width="100%" alt="Emerald Mint Palette" /> | <img src="docs/screenshots/screen_branding.png" width="100%" alt="Creator & Publisher" /> |
-| **Signature Dark**<br />Deep OLED navy with glowing cyan accents and high readability. | **High-Contrast Light**<br />Edge-to-edge dark system overlay icons with clean pastel accents. | **Dynamic Accents**<br />Switch seamlessly between Electric Cyan, Emerald Mint, and Royal Violet. | **Verified Branding**<br />Version 1.0 badge, publisher credits, developer social links, and zero bloat. |
-
----
-
-## 🌟 Comprehensive Feature Set
-
-* **Advanced Mathematical Parser**: Custom pure-Dart lexer, recursive descent parser, and AST evaluator supporting implicit multiplication, trigonometric modes (DEG, RAD, GRAD), logarithms, powers, and percentages.
-* **4 Core Calculation Workspaces**:
-  * **Arithmetic Calculator**: Fast expressions evaluation with a morphing keypad.
-  * **Equation Solver**: Linear, quadratic, and numerical root finding.
-  * **Function Grapher**: Interactive $y = f(x)$ function plotting with pan and zoom.
-  * **Function Table Generator**: Discrete interval step-evaluation.
-* **200 Specialized Mathematical & Scientific Tools**:
-  * **Calculus & Analysis**: Derivatives, Definite Simpson Integration, Limits, Taylor Series, Root Bisection, Tangent & Normal Equations.
-  * **Linear Algebra**: Eigenvalues & Trace, Matrix Inverse ($A^{-1}$), Gaussian Elimination Linear Systems, Vector Projection, 3D Cross/Dot Products.
-  * **Geometry 2D & 3D**: SSS Triangle Solver, Circle/Sector, Regular Polygons, Spheres, Cylinders, Cones, Pyramids, Prisms, Tori, Conic Sections.
-  * **Discrete Math & Number Theory**: Prime Factorization, Modular Inverses, Collatz $3n+1$, Fibonacci & $\phi$, Diophantine Equations, Euler's Totient, CRT, Boolean Gates.
-  * **Mathematics & Statistics**: Matrices ($4\times4$), 2D/3D Vectors, Complex Numbers, Polynomials, Mean/Median/Mode, Variance, IQR, Z-Score CDF, Regression, Chi-Square.
-  * **Finance**: Compound Interest, Amortized Mortgage, Loans & EMI, Savings Goals, ROI, CAGR, Margin & Markup, Break-Even, Sales Tax & VAT.
-  * **Science & Chemistry**: Molar Mass, Stoichiometry, Molarity, Solution Dilution, Ideal Gas Law, Combined Gas Laws, Concentration, pH / pOH equilibrium.
-  * **Physics & Mechanics**: Newton's Laws ($F=ma$), Kinematics, Momentum, Work & Energy, Density, Hydrostatic Pressure, Wave Speed, Projectile Motion, Gravitational Orbits.
-  * **Electrical & Electronics**: Ohm's Law, Circuit Power, Series/Parallel Resistors, Voltage Dividers, LED Resistors, RC Time Constant, Inductors, Capacitors.
-  * **Mechanical Engineering**: Torque, Gear Ratios, Mechanical Advantage, Hooke's Law, Stress & Strain, Young's Modulus, Efficiency, RPM.
-  * **Everyday Calculators**: Discounts, Fuel Trip Costs, Unit Price Comparison, Percentage Variations.
-  * **Date & Time**: Date Difference, Interval Addition, Age Breakdown, Business Days, Unix Timestamps, Duration Math.
-  * **Developer**: Number Base Conversion (BIN/OCT/DEC/HEX), Bitwise Logic, Data Transfer Rates, Color Format Translation.
-* **15-Category Unit Converter**: High-precision reciprocal unit conversions across Length, Mass, Temperature, Area, Volume, Speed, Time, Digital Storage, Energy, Pressure, Power, Fuel Economy, Angle, Frequency, and Data Rates.
-* **Privacy-First & Offline-First**: 0 trackers, 0 network telemetry, 0 cloud dependencies. Persisted locally via Hive binary storage.
-* **Responsive Multi-Platform**: Adaptive layout engine optimized for Mobile (<600dp), Tablet (600–899dp), and Desktop/Web (≥900dp).
-
----
-
-## 🚀 Installation & Direct Download
-
-### Android APK (Direct Install)
-Download the latest signed release APK directly from GitHub Releases:
-* 📦 **[Download Calculator-v1.0.0.apk](https://github.com/rafayshhh/calculator/releases/download/v1.0.0/Calculator-v1.0.0.apk)**
-
-### Build from Source
-
-#### Prerequisites
-* Flutter SDK `3.13.0` or higher
-* Dart SDK `3.13.0` or higher
-
-```bash
-# Clone the repository
-git clone https://github.com/rafayshhh/calculator.git
-cd calculator/"Calculator With Math Tools"
-
-# Fetch dependencies
+```sh
+git clone https://github.com/rafayshhh/kreatecalc.git
+cd kreatecalc
 flutter pub get
-
-# Run on connected Android device
-flutter run -d android
-
-# Run on Web (Chrome)
-flutter run -d chrome
-
-# Run on Desktop (Windows / macOS / Linux)
-flutter run -d windows
+flutter run
 ```
 
-### Running Test Suite
-```bash
+```sh
+dart format --output=none --set-exit-if-changed .
+flutter analyze
 flutter test
+flutter build web --release --no-web-resources-cdn
+flutter build appbundle --release
+flutter build apk --release --split-per-abi
 ```
-*Current test suite: **234 / 234 passing (100%)** with **0 static analysis warnings**.*
 
----
+See [Android release preparation](Documentation/ANDROID_RELEASE.md) before distributing a build. No signing secrets are included.
 
-## 🏗️ Architecture & Tech Stack
+## Architecture and contribution
 
-* **UI Framework**: Flutter (Material 3 with custom adaptive token system)
-* **Language**: Dart (strict null-safety)
-* **State Management**: Flutter Riverpod (`flutter_riverpod`)
-* **Routing**: GoRouter (`go_router`) with deep linking & state serialization
-* **Local Storage**: Hive (`hive_flutter`) binary storage
-* **Mathematical Engine**: Custom Pure-Dart AST (zero external calculation dependencies)
+`lib/app/` composes navigation and themes. `lib/core/` provides shared tokens and components. `lib/features/` separates domain calculations, state, persistence and presentation. Registry categories and extended tool specs retain stable IDs and routes.
 
----
+Start with [documentation](Documentation/INDEX.md), [contribution guidelines](CONTRIBUTING.md), [agent instructions](AGENTS.md) and the [verified project status](Documentation/PROJECT_STATUS.md). Read the [privacy policy](Documentation/PRIVACY.md) and [security reporting policy](SECURITY.md).
 
-## 📖 Documentation Reference
+## License
 
-Comprehensive architectural blueprints and developer references are maintained in the [`Documentation/`](Documentation/) directory:
-
-* [System Architecture](Documentation/ARCHITECTURE.md)
-* [Tools & Formulas Reference](Documentation/TOOLS_REFERENCE.md)
-* [Development & Contributor Guide](Documentation/DEVELOPMENT_GUIDE.md)
-* [Testing Guide](Documentation/TESTING_GUIDE.md)
-* [Open Source Roadmap](Documentation/OPEN_SOURCE_ROADMAP.md)
-* [Security Policy](Documentation/SECURITY.md)
-* [Project Status & Verification](Documentation/PROJECT_STATUS.md)
-
----
-
-## 👤 Publisher & Creator Credits
-
-* **Publisher**: **KreateKode**
-* **Developer**: **Muhammad Abdul Rafay** ([@rafayshhh](https://github.com/rafayshhh))
-* **Official Website**: [kreatekode.website](https://kreatekode.website)
-* **GitHub Profile**: [github.com/rafayshhh](https://github.com/rafayshhh)
-* **Instagram**: [@kreatekode](https://www.instagram.com/kreatekode/)
-* **Google Play Store**: [KreateKode Apps](https://play.google.com/store/apps/developer?id=KreateKode)
-* **Repository**: [github.com/rafayshhh/calculator](https://github.com/rafayshhh/calculator)
+[MIT](LICENSE). The original enclosing project's license is preserved unchanged, including its copyright notice. KreateCalc+ is developed by **KreateKode**, created by **RafayShhh**.

@@ -1,0 +1,18 @@
+# Phase 1 delivery report
+
+1. **Repository:** renamed in place to `rafayshhh/kreatecalc`; remote updated. Existing history/releases retained. No configured hooks, Actions workflows or Pages deployment depended on the old URL.
+2. **Logo:** both supplied originals preserved as metadata-free PNGs. Clean artwork drives Android adaptive, API 33 monochrome, splash, web, Windows/macOS assets and the 512px Play image. Transparent source with edge remnants is retained but not used for launchers. Small launcher icon visually inspected.
+3. **Architecture:** immutable category registry, exact identity lookup, separate tool routing module, safe history-open boundary, idempotent migration and stable theme preference keys. All 200 routes verified.
+4. **Cleanup:** unused generator/font dependencies removed (42 resolved packages net); Cupertino font retained after build evidence. Obsolete images and duplicate public docs removed; generated Apple/Android/Kotlin machine files untracked. Existing calculators retained. Formatting normalized across the repository.
+5. **Documentation:** authoritative AGENTS.md, rewritten README, contributor/security/changelog files and technical index. Existing enclosing MIT license copied unchanged. Private historical audits and comprehensive screen inventory live in ignored `.local/`.
+6. **Security:** staged content and selected historical text signatures scanned without exposing values. No credential signatures found. Historical machine paths remain; no history rewrite performed. OSV returned no known advisories for 78 locked hosted packages. These checks are not a security guarantee.
+7. **Play preparation:** original application ID retained, version 1.1.0+2, API 36, minimum API 24, shrinking enabled, no debug-signing fallback. Local signing file references a missing keystore. Explicit unsigned Gradle builds succeed. No Play upload.
+8. **Quality:** baseline 268 tests; foundation suite 272 tests. Formatter/analyzer and release web build pass. Headless browser rendered calculator/About with no runtime exceptions. Final verification details are in PROJECT_STATUS.md.
+9. **Artifacts:** unsigned AAB and split APKs generated. Final sizes are recorded in PROJECT_STATUS.md. All final Android and web builds passed. Large native Flutter engines dominate; modern APK packaging stores native libraries uncompressed, so APK byte sizes are not directly comparable with the old compressed universal APK. No size-reduction claim is made.
+10. **Tool count:** 200 unique registered tools, excluding scientific, graph, equation and table workspaces.
+11. **Git:** changes are grouped into implementation and documentation commits after staged security review. Exact hashes and push status are provided in the delivery message.
+12. **Blockers:** missing production upload key; no connected Pixel 8; 16 KB runtime, accessibility and performance/device checks outstanding; pre-existing native desktop/Apple runners incomplete; Gradle/Kotlin deprecations require planned migration.
+13. **Approval decisions:** existing MIT license preserved, so no new licensing decision. Creating/selecting a production upload key remains owner-controlled. Rewriting historical machine paths would require separate approval; it was not done.
+14. **Phase 2:** shared tokens and component inventory ready. Private source-level audit covers existing screens, states and responsive requirements. Complete redesign, device visual QA and haptic-strength mapping remain planned.
+
+This is a verified foundation, not a production-readiness certification. See [Android release gates](ANDROID_RELEASE.md), [project status](PROJECT_STATUS.md), and [documentation index](INDEX.md).

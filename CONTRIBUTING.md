@@ -1,24 +1,5 @@
-# Contributing to Calculator
+# Contributing
 
-We welcome community contributions! Please review these guidelines before submitting issues or pull requests.
+Read [AGENTS.md](AGENTS.md) and the [development guide](Documentation/DEVELOPMENT.md). Keep changes focused. For a calculator change, include a reproducible input, expected mathematical behavior, boundary cases and regression evidence. Keep tool IDs and routes stable.
 
----
-
-## 🛠️ Development Principles
-
-1. **Pure Dart Domain Engines**: All mathematical and scientific formulas must reside in `domain/` and must not depend on Flutter UI libraries or remote APIs.
-2. **Offline-First Guarantee**: No network telemetry, third-party analytics, or cloud dependencies.
-3. **Semantic Theming**: All widgets must access styling via `context.kPalette` and `context.kTheme`. Avoid hardcoded colors.
-4. **Mandatory Testing**: Every new calculation engine must include corresponding unit tests under `test/`.
-
----
-
-## 🌿 Contribution Steps
-
-1. Fork the repository and create a feature branch (`git checkout -b feature/my-new-tool`).
-2. Implement your changes following project conventions.
-3. Run code formatting: `dart format --line-length 80 .`
-4. Run static analysis: `flutter analyze` (must report 0 errors and 0 warnings).
-5. Run test suite: `flutter test` (all tests must pass).
-6. Commit with clear messages (`git commit -m "feat: add optical lens equation calculator"`).
-7. Push to your branch and submit a Pull Request.
+Run formatting, analysis, tests and applicable builds before proposing changes. Describe the problem, resulting behavior and validation. Do not include private data, credentials or generated build artifacts. Report vulnerabilities through [SECURITY.md](SECURITY.md).
