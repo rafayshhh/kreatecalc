@@ -15,18 +15,22 @@ class PrimeFactorizationScreen extends ConsumerStatefulWidget {
   const PrimeFactorizationScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<PrimeFactorizationScreen> createState() => _PrimeFactorizationScreenState();
+  ConsumerState<PrimeFactorizationScreen> createState() =>
+      _PrimeFactorizationScreenState();
 }
 
-class _PrimeFactorizationScreenState extends ConsumerState<PrimeFactorizationScreen> {
+class _PrimeFactorizationScreenState
+    extends ConsumerState<PrimeFactorizationScreen> {
   String _n = '360';
 
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _n = map['n']?.toString() ?? '360';
       } catch (_) {}
     }
@@ -41,7 +45,9 @@ class _PrimeFactorizationScreenState extends ConsumerState<PrimeFactorizationScr
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'n': _n});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/prime_factorization',
@@ -52,7 +58,6 @@ class _PrimeFactorizationScreenState extends ConsumerState<PrimeFactorizationScr
 
   @override
   Widget build(BuildContext context) {
-
     final n = int.tryParse(_n) ?? 1;
     final res = NumberTheoryEngine.primeFactorization(n);
     final canon = res['canonicalString'] as String;
@@ -70,14 +75,15 @@ class _PrimeFactorizationScreenState extends ConsumerState<PrimeFactorizationScr
         ResultDisplayCard(
           title: 'Result',
           value: '$n = $canon',
-          details: 'Prime Status: ${isP ? 'Prime' : 'Composite'}\nDistinct Primes: $distinct\nTotal Prime Factors: $total',
+          details:
+              'Prime Status: ${isP ? 'Prime' : 'Composite'}\nDistinct Primes: $distinct\nTotal Prime Factors: $total',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Integer n',
-            initialValue: _n,
-            onChanged: (val) => setState(() => _n = val),
-          ),
+        PremiumNumericField(
+          label: 'Integer n',
+          initialValue: _n,
+          onChanged: (val) => setState(() => _n = val),
+        ),
       ],
     );
   }

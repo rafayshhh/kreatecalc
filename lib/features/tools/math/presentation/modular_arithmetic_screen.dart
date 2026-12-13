@@ -15,10 +15,12 @@ class ModularArithmeticScreen extends ConsumerStatefulWidget {
   const ModularArithmeticScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<ModularArithmeticScreen> createState() => _ModularArithmeticScreenState();
+  ConsumerState<ModularArithmeticScreen> createState() =>
+      _ModularArithmeticScreenState();
 }
 
-class _ModularArithmeticScreenState extends ConsumerState<ModularArithmeticScreen> {
+class _ModularArithmeticScreenState
+    extends ConsumerState<ModularArithmeticScreen> {
   String _a = '17';
   String _b = '5';
   String _m = '26';
@@ -26,9 +28,11 @@ class _ModularArithmeticScreenState extends ConsumerState<ModularArithmeticScree
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a = map['a']?.toString() ?? '17';
         _b = map['b']?.toString() ?? '5';
         _m = map['m']?.toString() ?? '26';
@@ -47,7 +51,9 @@ class _ModularArithmeticScreenState extends ConsumerState<ModularArithmeticScree
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'a': _a, 'b': _b, 'm': _m});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/modular_arithmetic',
@@ -58,7 +64,6 @@ class _ModularArithmeticScreenState extends ConsumerState<ModularArithmeticScree
 
   @override
   Widget build(BuildContext context) {
-
     final a = int.tryParse(_a) ?? 1;
     final b = int.tryParse(_b) ?? 1;
     final m = int.tryParse(_m) ?? 2;
@@ -78,26 +83,27 @@ class _ModularArithmeticScreenState extends ConsumerState<ModularArithmeticScree
         ResultDisplayCard(
           title: 'Result',
           value: '(a · b) mod m = $mulM',
-          details: 'a + b mod m: $addM\na * b mod m: $mulM\na^b mod m: $expM\nModular Inverse of a (mod m): $invStr',
+          details:
+              'a + b mod m: $addM\na * b mod m: $mulM\na^b mod m: $expM\nModular Inverse of a (mod m): $invStr',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Operand a',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Operand b',
-            initialValue: _b,
-            onChanged: (val) => setState(() => _b = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Modulus m',
-            initialValue: _m,
-            onChanged: (val) => setState(() => _m = val),
-          ),
+        PremiumNumericField(
+          label: 'Operand a',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Operand b',
+          initialValue: _b,
+          onChanged: (val) => setState(() => _b = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Modulus m',
+          initialValue: _m,
+          onChanged: (val) => setState(() => _m = val),
+        ),
       ],
     );
   }

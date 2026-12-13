@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,7 +11,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class BreakEvenScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -46,19 +48,29 @@ class _BreakEvenScreenState extends ConsumerState<BreakEvenScreen> {
     }
 
     try {
-      final res = FinanceEngine.calculateBreakEven(fixedCosts: fc, pricePerUnit: p, variableCostPerUnit: vc);
+      final res = FinanceEngine.calculateBreakEven(
+        fixedCosts: fc,
+        pricePerUnit: p,
+        variableCostPerUnit: vc,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'fixedCosts': _fixedCosts, 'pricePerUnit': _pricePerUnit, 'costPerUnit': _costPerUnit});
-      ref.read(historyProvider.notifier).add(
-        'Break-Even: ${_result!['breakEvenUnits']} units',
-        '\$${_result!['breakEvenRevenue']}',
-        toolRoute: '/tools/finance/break_even',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'fixedCosts': _fixedCosts,
+        'pricePerUnit': _pricePerUnit,
+        'costPerUnit': _costPerUnit,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Break-Even: ${_result!['breakEvenUnits']} units',
+            '\$${_result!['breakEvenRevenue']}',
+            toolRoute: '/tools/finance/break_even',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -131,12 +143,19 @@ class _BreakEvenScreenState extends ConsumerState<BreakEvenScreen> {
             secondaryLabel: 'Required Revenue',
             secondaryValue: '\$${_result!['breakEvenRevenue']}',
             formula: 'Units = Fixed / Contribution Margin',
-            substitution: '$_fixedCosts / ($_pricePerUnit - $_costPerUnit) = ${_result!['breakEvenUnits']} units',
+            substitution:
+                '$_fixedCosts / ($_pricePerUnit - $_costPerUnit) = ${_result!['breakEvenUnits']} units',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(label: 'Unit Contribution Margin', value: '\$${_result!['contributionMarginPerUnit']}'),
+          KStatRow(
+            label: 'Unit Contribution Margin',
+            value: '\$${_result!['contributionMarginPerUnit']}',
+          ),
           const SizedBox(height: KSpacing.xs),
-          KStatRow(label: 'Contribution Margin Ratio', value: '${_result!['contributionMarginRatioPercent']}%'),
+          KStatRow(
+            label: 'Contribution Margin Ratio',
+            value: '${_result!['contributionMarginRatioPercent']}%',
+          ),
         ],
       ],
     );

@@ -41,7 +41,9 @@ class _PremiumNumericFieldState extends State<PremiumNumericField> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: widget.value ?? widget.initialValue ?? '');
+    _controller = TextEditingController(
+      text: widget.value ?? widget.initialValue ?? '',
+    );
   }
 
   @override

@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:calculator/features/tools/unit_converter/domain/unit_converter_engine.dart';
-import 'package:calculator/features/tools/unit_converter/data/unit_registry.dart';
+import 'package:kreatecalc/features/tools/unit_converter/domain/unit_converter_engine.dart';
+import 'package:kreatecalc/features/tools/unit_converter/data/unit_registry.dart';
 
 void main() {
   group('UnitConverterEngine - 15 Category Conversion Precision Tests', () {

@@ -4,10 +4,23 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+def unsignedRelease = providers.gradleProperty('unsignedRelease').orNull == 'true'
+def signingProperties = new Properties()
+def signingFile = rootProject.file('key.properties')
+if (signingFile.exists() && !unsignedRelease) {
+    signingFile.withInputStream { signingProperties.load(it) }
+    ['storeFile', 'storePassword', 'keyAlias', 'keyPassword'].each { key ->
+        if (!signingProperties[key]) throw new GradleException("Missing release signing property: ${key}")
+    }
+}
+
+logger.lifecycle(unsignedRelease ? 'KreateCalc+ unsigned validation build' :
+    (signingFile.exists() ? 'KreateCalc+ configured release signing' : 'KreateCalc+ unsigned validation build'))
+
 android {
     namespace = "com.kreatekode.kreate_calculator"
-    compileSdk = flutter.compileSdkVersion
-    // ndkVersion = flutter.ndkVersion
+    compileSdk = 36
+    ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -21,20 +34,34 @@ android {
     defaultConfig {
         applicationId = "com.kreatekode.kreate_calculator"
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        release {
+            if (signingFile.exists() && !unsignedRelease) {
+                storeFile = rootProject.file(signingProperties['storeFile'])
+                storePassword = signingProperties['storePassword']
+                keyAlias = signingProperties['keyAlias']
+                keyPassword = signingProperties['keyPassword']
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.debug
+            // Without private credentials this deliberately produces an unsigned artifact.
+            signingConfig = signingFile.exists() && !unsignedRelease ? signingConfigs.release : null
+            minifyEnabled = true
+            shrinkResources = true
         }
     }
 
     packaging {
         jniLibs {
-            useLegacyPackaging = true
+            useLegacyPackaging = false
         }
     }
 }

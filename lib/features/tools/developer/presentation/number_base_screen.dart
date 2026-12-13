@@ -12,7 +12,8 @@ import '../../../../core/widgets/k_glass_card.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/developer_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class NumberBaseScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;

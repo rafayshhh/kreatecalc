@@ -1,0 +1,6 @@
+# Copy to key.properties locally. Never commit credentials or keystores.
+# Path is relative to android/; keep the keystore outside the repository.
+storeFile=/absolute/private/path/upload-keystore.jks
+storePassword=REPLACE_LOCALLY
+keyAlias=upload
+keyPassword=REPLACE_LOCALLY

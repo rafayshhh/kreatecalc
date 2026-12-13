@@ -13,7 +13,14 @@ final List<MathToolSpec> geometrySpecs = [
     description: 'Calculates area, perimeter, diagonals, midsegment, and angles across special quadrilaterals.',
     icon: Icons.hexagon_outlined,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['trapezoid', 'rhombus', 'kite', 'parallelogram', 'quadrilateral', 'area'],
+    keywords: [
+      'trapezoid',
+      'rhombus',
+      'kite',
+      'parallelogram',
+      'quadrilateral',
+      'area',
+    ],
     formula: 'Trapezoid A = ½(a + b)h  |  Rhombus/Kite A = ½pq',
     fields: [
       MathFieldSpec.choice(
@@ -63,8 +70,10 @@ final List<MathToolSpec> geometrySpecs = [
         key: 'third',
         label: 'Height h',
         defaultValue: '4',
-        visibleWhen: (v) => v['type'] == 'trapezoid' || v['type'] == 'parallelogram',
-        dynamicLabel: (v) => v['type'] == 'parallelogram' ? 'Angle θ (°)' : 'Height h',
+        visibleWhen: (v) =>
+            v['type'] == 'trapezoid' || v['type'] == 'parallelogram',
+        dynamicLabel: (v) =>
+            v['type'] == 'parallelogram' ? 'Angle θ (°)' : 'Height h',
       ),
     ],
     compute: (v) {
@@ -72,7 +81,11 @@ final List<MathToolSpec> geometrySpecs = [
       final a = MathToolSpec.reqNum(v, 'a', 'First dimension');
       final b = MathToolSpec.reqNum(v, 'b', 'Second dimension');
       final third = (type == 'trapezoid' || type == 'parallelogram')
-          ? MathToolSpec.reqNum(v, 'third', type == 'parallelogram' ? 'Angle θ' : 'Height h')
+          ? MathToolSpec.reqNum(
+              v,
+              'third',
+              type == 'parallelogram' ? 'Angle θ' : 'Height h',
+            )
           : 0.0;
       final res = GeometryExtendedEngine.quadrilateralMetrics(
         type: type,
@@ -86,8 +99,14 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: res['secondaryLabel'] as String,
         secondaryValue: MathToolSpec.fmt(res['secondaryValue'] as double),
         stats: [
-          MathStatItem(res['extra1Label'] as String, MathToolSpec.fmt(res['extra1Value'] as double)),
-          MathStatItem(res['extra2Label'] as String, MathToolSpec.fmt(res['extra2Value'] as double)),
+          MathStatItem(
+            res['extra1Label'] as String,
+            MathToolSpec.fmt(res['extra1Value'] as double),
+          ),
+          MathStatItem(
+            res['extra2Label'] as String,
+            MathToolSpec.fmt(res['extra2Value'] as double),
+          ),
         ],
       );
     },
@@ -103,8 +122,16 @@ final List<MathToolSpec> geometrySpecs = [
     keywords: ['frustum', 'truncated cone', '3d', 'volume', 'surface area'],
     formula: 'V = (πh/3)(R₁² + R₁R₂ + R₂²)',
     fields: [
-      MathFieldSpec.number(key: 'r1', label: 'Bottom Radius R₁', defaultValue: '5'),
-      MathFieldSpec.number(key: 'r2', label: 'Top Radius R₂', defaultValue: '3'),
+      MathFieldSpec.number(
+        key: 'r1',
+        label: 'Bottom Radius R₁',
+        defaultValue: '5',
+      ),
+      MathFieldSpec.number(
+        key: 'r2',
+        label: 'Top Radius R₂',
+        defaultValue: '3',
+      ),
       MathFieldSpec.number(key: 'h', label: 'Height h', defaultValue: '6'),
     ],
     compute: (v) {
@@ -119,8 +146,14 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: 'Total Surface Area',
         secondaryValue: MathToolSpec.fmt(res['totalArea'] as double),
         stats: [
-          MathStatItem('Lateral Surface Area', MathToolSpec.fmt(res['lateralArea'] as double)),
-          MathStatItem('Slant Height s', MathToolSpec.fmt(res['slantHeight'] as double)),
+          MathStatItem(
+            'Lateral Surface Area',
+            MathToolSpec.fmt(res['lateralArea'] as double),
+          ),
+          MathStatItem(
+            'Slant Height s',
+            MathToolSpec.fmt(res['slantHeight'] as double),
+          ),
         ],
       );
     },
@@ -152,7 +185,10 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: 'Surface Area (Thomsen)',
         secondaryValue: MathToolSpec.fmt(res['surfaceArea'] as double),
         stats: [
-          MathStatItem('Max/Min Aspect Ratio', MathToolSpec.fmt(res['aspectRatio'] as double)),
+          MathStatItem(
+            'Max/Min Aspect Ratio',
+            MathToolSpec.fmt(res['aspectRatio'] as double),
+          ),
         ],
       );
     },
@@ -165,7 +201,13 @@ final List<MathToolSpec> geometrySpecs = [
     description: 'Computes volume, surface area, inradius, circumradius, and Euler V-E+F for Platonic solids.',
     icon: Icons.diamond_outlined,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['platonic solids', 'tetrahedron', 'octahedron', 'dodecahedron', 'icosahedron'],
+    keywords: [
+      'platonic solids',
+      'tetrahedron',
+      'octahedron',
+      'dodecahedron',
+      'icosahedron',
+    ],
     formula: 'Euler Characteristic: V - E + F = 2',
     fields: [
       MathFieldSpec.choice(
@@ -180,7 +222,11 @@ final List<MathToolSpec> geometrySpecs = [
           MathFieldChoice('icosahedron', 'Icosahedron (20F)'),
         ],
       ),
-      MathFieldSpec.number(key: 'edge', label: 'Edge Length a', defaultValue: '4'),
+      MathFieldSpec.number(
+        key: 'edge',
+        label: 'Edge Length a',
+        defaultValue: '4',
+      ),
     ],
     compute: (v) {
       final solid = v['solid'] ?? 'icosahedron';
@@ -192,9 +238,18 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: 'Surface Area',
         secondaryValue: MathToolSpec.fmt(res['surfaceArea'] as double),
         stats: [
-          MathStatItem('Faces / Edges / Vertices', '${res['faces']} / ${res['edges']} / ${res['vertices']}'),
-          MathStatItem('Inradius r_in', MathToolSpec.fmt(res['inradius'] as double)),
-          MathStatItem('Circumradius R_out', MathToolSpec.fmt(res['circumradius'] as double)),
+          MathStatItem(
+            'Faces / Edges / Vertices',
+            '${res['faces']} / ${res['edges']} / ${res['vertices']}',
+          ),
+          MathStatItem(
+            'Inradius r_in',
+            MathToolSpec.fmt(res['inradius'] as double),
+          ),
+          MathStatItem(
+            'Circumradius R_out',
+            MathToolSpec.fmt(res['circumradius'] as double),
+          ),
         ],
       );
     },
@@ -210,8 +265,16 @@ final List<MathToolSpec> geometrySpecs = [
     keywords: ['spherical cap', 'dome', 'sphere segment', 'volume'],
     formula: 'V = (πh²/3)(3R - h),  A_curved = 2πRh',
     fields: [
-      MathFieldSpec.number(key: 'r', label: 'Sphere Radius R', defaultValue: '10'),
-      MathFieldSpec.number(key: 'h', label: 'Cap Height h (0 < h ≤ 2R)', defaultValue: '4'),
+      MathFieldSpec.number(
+        key: 'r',
+        label: 'Sphere Radius R',
+        defaultValue: '10',
+      ),
+      MathFieldSpec.number(
+        key: 'h',
+        label: 'Cap Height h (0 < h ≤ 2R)',
+        defaultValue: '4',
+      ),
     ],
     compute: (v) {
       final res = GeometryExtendedEngine.sphericalCap(
@@ -224,9 +287,18 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: 'Curved Surface Area',
         secondaryValue: MathToolSpec.fmt(res['curvedSurfaceArea'] as double),
         stats: [
-          MathStatItem('Total Surface Area (w/ base)', MathToolSpec.fmt(res['totalSurfaceArea'] as double)),
-          MathStatItem('Cap Base Radius a', MathToolSpec.fmt(res['capBaseRadius'] as double)),
-          MathStatItem('Share of Full Sphere', '${MathToolSpec.fmt(res['sphereFractionPercent'] as double, decimals: 2)}%'),
+          MathStatItem(
+            'Total Surface Area (w/ base)',
+            MathToolSpec.fmt(res['totalSurfaceArea'] as double),
+          ),
+          MathStatItem(
+            'Cap Base Radius a',
+            MathToolSpec.fmt(res['capBaseRadius'] as double),
+          ),
+          MathStatItem(
+            'Share of Full Sphere',
+            '${MathToolSpec.fmt(res['sphereFractionPercent'] as double, decimals: 2)}%',
+          ),
         ],
       );
     },
@@ -239,7 +311,14 @@ final List<MathToolSpec> geometrySpecs = [
     description: 'Solves general triangles from Side-Angle-Side (SAS) or Angle-Side-Angle (ASA).',
     icon: Icons.change_history_rounded,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['triangle', 'sas', 'asa', 'law of cosines', 'law of sines', 'oblique'],
+    keywords: [
+      'triangle',
+      'sas',
+      'asa',
+      'law of cosines',
+      'law of sines',
+      'oblique',
+    ],
     formula: 'c² = a² + b² - 2ab·cos(C)  |  a/sin A = b/sin B = c/sin C',
     fields: [
       MathFieldSpec.choice(
@@ -261,7 +340,8 @@ final List<MathToolSpec> geometrySpecs = [
         key: 'v2',
         label: 'Included Angle C (°)',
         defaultValue: '60',
-        dynamicLabel: (v) => v['mode'] == 'ASA' ? 'Included Side c' : 'Included Angle C (°)',
+        dynamicLabel: (v) =>
+            v['mode'] == 'ASA' ? 'Included Side c' : 'Included Angle C (°)',
       ),
       MathFieldSpec.number(
         key: 'v3',
@@ -284,8 +364,14 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: 'Perimeter',
         secondaryValue: MathToolSpec.fmt(res['perimeter'] as double),
         stats: [
-          MathStatItem('Sides (a, b, c)', '${MathToolSpec.fmt(res['a'] as double, decimals: 3)}, ${MathToolSpec.fmt(res['b'] as double, decimals: 3)}, ${MathToolSpec.fmt(res['c'] as double, decimals: 3)}'),
-          MathStatItem('Angles (A, B, C)', '${MathToolSpec.fmt(res['angleA'] as double, decimals: 2)}°, ${MathToolSpec.fmt(res['angleB'] as double, decimals: 2)}°, ${MathToolSpec.fmt(res['angleC'] as double, decimals: 2)}°'),
+          MathStatItem(
+            'Sides (a, b, c)',
+            '${MathToolSpec.fmt(res['a'] as double, decimals: 3)}, ${MathToolSpec.fmt(res['b'] as double, decimals: 3)}, ${MathToolSpec.fmt(res['c'] as double, decimals: 3)}',
+          ),
+          MathStatItem(
+            'Angles (A, B, C)',
+            '${MathToolSpec.fmt(res['angleA'] as double, decimals: 2)}°, ${MathToolSpec.fmt(res['angleB'] as double, decimals: 2)}°, ${MathToolSpec.fmt(res['angleC'] as double, decimals: 2)}°',
+          ),
         ],
       );
     },
@@ -298,12 +384,30 @@ final List<MathToolSpec> geometrySpecs = [
     description: 'Computes 3D Euclidean distance, midpoint, and orthogonal distance from P₁ to plane Ax+By+Cz+D=0.',
     icon: Icons.threed_rotation_rounded,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['3d distance', 'midpoint', 'plane', 'orthogonal distance', 'spatial geometry'],
+    keywords: [
+      '3d distance',
+      'midpoint',
+      'plane',
+      'orthogonal distance',
+      'spatial geometry',
+    ],
     formula: 'd_plane = |Ax₁ + By₁ + Cz₁ + D| / √(A² + B² + C²)',
     fields: [
-      MathFieldSpec.text(key: 'p1', label: 'Point P₁ (x₁, y₁, z₁)', defaultValue: '1, 2, 3'),
-      MathFieldSpec.text(key: 'p2', label: 'Point P₂ (x₂, y₂, z₂)', defaultValue: '4, 6, 3'),
-      MathFieldSpec.text(key: 'plane', label: 'Plane A, B, C, D (Ax+By+Cz+D=0)', defaultValue: '2, -1, 2, -5'),
+      MathFieldSpec.text(
+        key: 'p1',
+        label: 'Point P₁ (x₁, y₁, z₁)',
+        defaultValue: '1, 2, 3',
+      ),
+      MathFieldSpec.text(
+        key: 'p2',
+        label: 'Point P₂ (x₂, y₂, z₂)',
+        defaultValue: '4, 6, 3',
+      ),
+      MathFieldSpec.text(
+        key: 'plane',
+        label: 'Plane A, B, C, D (Ax+By+Cz+D=0)',
+        defaultValue: '2, -1, 2, -5',
+      ),
     ],
     compute: (v) {
       List<double> parseN(String key, int n, String label) {
@@ -340,7 +444,10 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: 'Distance P₁ to Plane',
         secondaryValue: MathToolSpec.fmt(res['pointToPlaneDistance'] as double),
         stats: [
-          MathStatItem('Midpoint M', '(${mid.map((e) => MathToolSpec.fmt(e, decimals: 3)).join(', ')})'),
+          MathStatItem(
+            'Midpoint M',
+            '(${mid.map((e) => MathToolSpec.fmt(e, decimals: 3)).join(', ')})',
+          ),
         ],
       );
     },
@@ -353,7 +460,13 @@ final List<MathToolSpec> geometrySpecs = [
     description: 'Calculates area, perimeter, centroid, and vertex orientation from 2D polygon coordinates.',
     icon: Icons.polyline_outlined,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['shoelace', 'polygon area', 'centroid', 'coordinates', 'surveyor'],
+    keywords: [
+      'shoelace',
+      'polygon area',
+      'centroid',
+      'coordinates',
+      'surveyor',
+    ],
     formula: 'A = ½ |Σ (xᵢyᵢ₊₁ - xᵢ₊₁yᵢ)|',
     fields: [
       MathFieldSpec.text(
@@ -368,9 +481,13 @@ final List<MathToolSpec> geometrySpecs = [
         primaryLabel: 'Polygon Area',
         primaryValue: MathToolSpec.fmt(res['area'] as double),
         secondaryLabel: 'Centroid (Cx, Cy)',
-        secondaryValue: '(${MathToolSpec.fmt(res['centroidX'] as double, decimals: 3)}, ${MathToolSpec.fmt(res['centroidY'] as double, decimals: 3)})',
+        secondaryValue:
+            '(${MathToolSpec.fmt(res['centroidX'] as double, decimals: 3)}, ${MathToolSpec.fmt(res['centroidY'] as double, decimals: 3)})',
         stats: [
-          MathStatItem('Perimeter', MathToolSpec.fmt(res['perimeter'] as double)),
+          MathStatItem(
+            'Perimeter',
+            MathToolSpec.fmt(res['perimeter'] as double),
+          ),
           MathStatItem('Vertex Count', '${res['verticesCount']}'),
           MathStatItem('Winding Order', res['orientation'] as String),
         ],
@@ -385,11 +502,24 @@ final List<MathToolSpec> geometrySpecs = [
     description: 'Finds intersection point and acute angle between lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂.',
     icon: Icons.close_fullscreen_rounded,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['line intersection', 'angle between lines', 'parallel', 'perpendicular'],
+    keywords: [
+      'line intersection',
+      'angle between lines',
+      'parallel',
+      'perpendicular',
+    ],
     formula: 'ax + by = c  |  cos θ = |a₁a₂ + b₁b₂| / (||n₁|| · ||n₂||)',
     fields: [
-      MathFieldSpec.text(key: 'line1', label: 'Line 1 (a₁, b₁, c₁)', defaultValue: '2, 3, 12'),
-      MathFieldSpec.text(key: 'line2', label: 'Line 2 (a₂, b₂, c₂)', defaultValue: '4, -1, 10'),
+      MathFieldSpec.text(
+        key: 'line1',
+        label: 'Line 1 (a₁, b₁, c₁)',
+        defaultValue: '2, 3, 12',
+      ),
+      MathFieldSpec.text(
+        key: 'line2',
+        label: 'Line 2 (a₂, b₂, c₂)',
+        defaultValue: '4, -1, 10',
+      ),
     ],
     compute: (v) {
       List<double> parse3(String key, String label) {
@@ -407,7 +537,12 @@ final List<MathToolSpec> geometrySpecs = [
       final l1 = parse3('line1', 'Line 1');
       final l2 = parse3('line2', 'Line 2');
       final res = GeometryExtendedEngine.lineIntersection2D(
-        l1[0], l1[1], l1[2], l2[0], l2[1], l2[2],
+        l1[0],
+        l1[1],
+        l1[2],
+        l2[0],
+        l2[1],
+        l2[2],
       );
       if (res['intersects'] != true) {
         return MathToolOutput(
@@ -426,7 +561,10 @@ final List<MathToolSpec> geometrySpecs = [
         secondaryLabel: 'Acute Intersection Angle',
         secondaryValue: '${MathToolSpec.fmt(angle, decimals: 3)}°',
         stats: [
-          MathStatItem('Orthogonality', perp ? 'Perpendicular (90°)' : 'Oblique'),
+          MathStatItem(
+            'Orthogonality',
+            perp ? 'Perpendicular (90°)' : 'Oblique',
+          ),
         ],
       );
     },
@@ -439,7 +577,13 @@ final List<MathToolSpec> geometrySpecs = [
     description: 'Converts between 3D Cartesian (x, y, z), Cylindrical (r, θ, z), and Spherical (ρ, θ, φ).',
     icon: Icons.explore_outlined,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['spherical coordinates', 'cylindrical', 'cartesian', 'azimuth', 'coordinate transform'],
+    keywords: [
+      'spherical coordinates',
+      'cylindrical',
+      'cartesian',
+      'azimuth',
+      'coordinate transform',
+    ],
     formula: 'x = ρ sinφ cosθ,  y = ρ sinφ sinθ,  z = ρ cosφ',
     fields: [
       MathFieldSpec.choice(

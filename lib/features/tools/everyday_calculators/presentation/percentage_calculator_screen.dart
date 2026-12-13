@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,18 +9,22 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/everyday_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class PercentageCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const PercentageCalculatorScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<PercentageCalculatorScreen> createState() => _PercentageCalculatorScreenState();
+  ConsumerState<PercentageCalculatorScreen> createState() =>
+      _PercentageCalculatorScreenState();
 }
 
-class _PercentageCalculatorScreenState extends ConsumerState<PercentageCalculatorScreen> {
-  int _modeIndex = 0; // 0: X% of Y, 1: X is what % of Y, 2: % change from X to Y
+class _PercentageCalculatorScreenState
+    extends ConsumerState<PercentageCalculatorScreen> {
+  int _modeIndex =
+      0; // 0: X% of Y, 1: X is what % of Y, 2: % change from X to Y
   String _valX = '25.0';
   String _valY = '200.0';
   double? _result;
@@ -30,7 +35,8 @@ class _PercentageCalculatorScreenState extends ConsumerState<PercentageCalculato
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _modeIndex = data['modeIndex'] ?? 0;
         _valX = data['valX']?.toString() ?? '25.0';
         _valY = data['valY']?.toString() ?? '200.0';
@@ -65,13 +71,23 @@ class _PercentageCalculatorScreenState extends ConsumerState<PercentageCalculato
         _result = r;
       });
 
-      final stateJson = jsonEncode({'modeIndex': _modeIndex, 'valX': _valX, 'valY': _valY});
-      ref.read(historyProvider.notifier).add(
-        'Percentage: ${_modeIndex == 0 ? "$_valX% of $_valY" : _modeIndex == 1 ? "$_valX is what % of $_valY" : "% change from $_valX to $_valY"}',
-        '${r.toStringAsFixed(2)}${_modeIndex != 0 ? "%" : ""}',
-        toolRoute: '/tools/everyday/percentage',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'modeIndex': _modeIndex,
+        'valX': _valX,
+        'valY': _valY,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Percentage: ${_modeIndex == 0
+                ? "$_valX% of $_valY"
+                : _modeIndex == 1
+                ? "$_valX is what % of $_valY"
+                : "% change from $_valX to $_valY"}',
+            '${r.toStringAsFixed(2)}${_modeIndex != 0 ? "%" : ""}',
+            toolRoute: '/tools/everyday/percentage',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -94,8 +110,8 @@ class _PercentageCalculatorScreenState extends ConsumerState<PercentageCalculato
     final label = _modeIndex == 0
         ? '$_valX% of $_valY'
         : _modeIndex == 1
-            ? '$_valX of $_valY'
-            : 'Change from $_valX to $_valY';
+        ? '$_valX of $_valY'
+        : 'Change from $_valX to $_valY';
     final unit = _modeIndex == 0 ? '' : '%';
 
     return ToolPageScaffold(
@@ -145,7 +161,11 @@ class _PercentageCalculatorScreenState extends ConsumerState<PercentageCalculato
           ResultDisplayCard(
             label: label,
             value: '${_result!.toStringAsFixed(2)}$unit',
-            formula: _modeIndex == 0 ? '(X / 100) × Y' : _modeIndex == 1 ? '(X / Y) × 100' : '((Y - X) / X) × 100',
+            formula: _modeIndex == 0
+                ? '(X / 100) × Y'
+                : _modeIndex == 1
+                ? '(X / Y) × 100'
+                : '((Y - X) / X) × 100',
             substitution: 'Result = ${_result!.toStringAsFixed(2)}$unit',
           ),
         ],

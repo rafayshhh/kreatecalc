@@ -5,7 +5,8 @@ import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/simple_interest_provider.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SimpleInterestScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,14 +11,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class ConcentrationScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const ConcentrationScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<ConcentrationScreen> createState() => _ConcentrationScreenState();
+  ConsumerState<ConcentrationScreen> createState() =>
+      _ConcentrationScreenState();
 }
 
 class _ConcentrationScreenState extends ConsumerState<ConcentrationScreen> {
@@ -32,7 +35,8 @@ class _ConcentrationScreenState extends ConsumerState<ConcentrationScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _soluteMass = data['soluteMass']?.toString() ?? '15.0';
         _totalMass = data['totalMass']?.toString() ?? '100.0';
       } catch (_) {}
@@ -64,12 +68,14 @@ class _ConcentrationScreenState extends ConsumerState<ConcentrationScreen> {
         'totalMass': _totalMass,
       });
 
-      ref.read(historyProvider.notifier).add(
-        'Concentration: $_soluteMass g / $_totalMass g',
-        '${_formatNum(res)}%',
-        toolRoute: '/tools/chemistry/concentration',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Concentration: $_soluteMass g / $_totalMass g',
+            '${_formatNum(res)}%',
+            toolRoute: '/tools/chemistry/concentration',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _massPercent = null;
@@ -96,7 +102,8 @@ class _ConcentrationScreenState extends ConsumerState<ConcentrationScreen> {
     return ToolPageScaffold(
       toolId: 'concentration',
       title: 'Concentration Calculator',
-      description: 'Compute mass concentration percentage (% w/w) and ppm solutions.',
+      description:
+          'Compute mass concentration percentage (% w/w) and ppm solutions.',
       icon: Icons.opacity_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -141,7 +148,8 @@ class _ConcentrationScreenState extends ConsumerState<ConcentrationScreen> {
           const SizedBox(height: KSpacing.md),
           KStatRow(
             label: 'Solvent Mass',
-            value: '${_formatNum(double.parse(_totalMass) - double.parse(_soluteMass))} g',
+            value:
+                '${_formatNum(double.parse(_totalMass) - double.parse(_soluteMass))} g',
           ),
         ],
       ],

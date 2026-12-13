@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,17 +9,20 @@ import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import '../../domain/advanced_math_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SequenceCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const SequenceCalculatorScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<SequenceCalculatorScreen> createState() => _SequenceCalculatorScreenState();
+  ConsumerState<SequenceCalculatorScreen> createState() =>
+      _SequenceCalculatorScreenState();
 }
 
-class _SequenceCalculatorScreenState extends ConsumerState<SequenceCalculatorScreen> {
+class _SequenceCalculatorScreenState
+    extends ConsumerState<SequenceCalculatorScreen> {
   bool _isGeometric = false;
   String _firstTerm = '2.0';
   String _diffRatio = '3.0';
@@ -45,19 +49,31 @@ class _SequenceCalculatorScreenState extends ConsumerState<SequenceCalculatorScr
     }
 
     try {
-      final res = AdvancedMathEngine.calculateSequence(a1: a1, diffOrRatio: d, n: n, isGeometric: _isGeometric);
+      final res = AdvancedMathEngine.calculateSequence(
+        a1: a1,
+        diffOrRatio: d,
+        n: n,
+        isGeometric: _isGeometric,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'isGeometric': _isGeometric, 'a1': _firstTerm, 'd': _diffRatio, 'n': _termN});
-      ref.read(historyProvider.notifier).add(
-        'Sequence: ${_isGeometric ? "Geometric" : "Arithmetic"} a₁=$_firstTerm, n=$_termN',
-        'a_n=${(res['nthTerm'] as double).toStringAsFixed(2)}',
-        toolRoute: '/tools/math/advanced/sequence',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'isGeometric': _isGeometric,
+        'a1': _firstTerm,
+        'd': _diffRatio,
+        'n': _termN,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Sequence: ${_isGeometric ? "Geometric" : "Arithmetic"} a₁=$_firstTerm, n=$_termN',
+            'a_n=${(res['nthTerm'] as double).toStringAsFixed(2)}',
+            toolRoute: '/tools/math/advanced/sequence',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -131,11 +147,16 @@ class _SequenceCalculatorScreenState extends ConsumerState<SequenceCalculatorScr
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Nth Term (a_n)',
-            value: (_result!['nthTerm'] as double).toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
+            value: (_result!['nthTerm'] as double)
+                .toStringAsFixed(4)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             secondaryLabel: 'Sum of n Terms (S_n)',
-            secondaryValue: (_result!['sum'] as double).toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
+            secondaryValue: (_result!['sum'] as double)
+                .toStringAsFixed(4)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: _isGeometric ? 'a_n = a₁ × r^(n-1)' : 'a_n = a₁ + (n-1)d',
-            substitution: 'S_n = ${(_result!['sum'] as double).toStringAsFixed(4)}',
+            substitution:
+                'S_n = ${(_result!['sum'] as double).toStringAsFixed(4)}',
           ),
         ],
       ],

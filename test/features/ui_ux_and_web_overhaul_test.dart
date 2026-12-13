@@ -1,20 +1,20 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:calculator/app/router/app_router.dart';
-import 'package:calculator/core/providers/platform_layout_provider.dart';
-import 'package:calculator/core/widgets/result_display_card.dart';
-import 'package:calculator/features/calculator/domain/math_engine.dart';
-import 'package:calculator/features/calculator/presentation/graphing_screen.dart';
-import 'package:calculator/features/calculator/presentation/table_screen.dart';
-import 'package:calculator/features/calculator/providers/calculator_provider.dart';
-import 'package:calculator/features/history/data/history_repository.dart';
-import 'package:calculator/features/history/domain/history_entry.dart';
-import 'package:calculator/features/history/providers/history_provider.dart';
-import 'package:calculator/features/settings/presentation/settings_screen.dart';
-import 'package:calculator/features/tools/data/tools_registry.dart';
-import 'package:calculator/features/tools/presentation/all_tools_screen.dart';
-import 'package:calculator/features/tools/unit_converter/presentation/unit_converter_screen.dart';
+import 'package:kreatecalc/app/router/app_router.dart';
+import 'package:kreatecalc/core/providers/platform_layout_provider.dart';
+import 'package:kreatecalc/core/widgets/result_display_card.dart';
+import 'package:kreatecalc/features/calculator/domain/math_engine.dart';
+import 'package:kreatecalc/features/calculator/presentation/graphing_screen.dart';
+import 'package:kreatecalc/features/calculator/presentation/table_screen.dart';
+import 'package:kreatecalc/features/calculator/providers/calculator_provider.dart';
+import 'package:kreatecalc/features/history/data/history_repository.dart';
+import 'package:kreatecalc/features/history/domain/history_entry.dart';
+import 'package:kreatecalc/features/history/providers/history_provider.dart';
+import 'package:kreatecalc/features/settings/presentation/settings_screen.dart';
+import 'package:kreatecalc/features/tools/data/tools_registry.dart';
+import 'package:kreatecalc/features/tools/presentation/all_tools_screen.dart';
+import 'package:kreatecalc/features/tools/unit_converter/presentation/unit_converter_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -130,241 +130,259 @@ void main() {
       expect(titles['young_modulus'], "Young's Modulus");
     });
 
-    testWidgets('TableExplorerView evaluates exp(x) properly without string corruption', (tester) async {
-      final repo = _InMemoryHistoryRepo();
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [historyRepositoryProvider.overrideWithValue(repo)],
-          child: MaterialApp(
-            home: Scaffold(
-              body: TableExplorerView(
-                initialStateJson: jsonEncode({
-                  'func': 'exp(x)',
-                  'start': 0,
-                  'end': 1,
-                  'step': 1,
-                }),
+    testWidgets(
+      'TableExplorerView evaluates exp(x) properly without string corruption',
+      (tester) async {
+        final repo = _InMemoryHistoryRepo();
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [historyRepositoryProvider.overrideWithValue(repo)],
+            child: MaterialApp(
+              home: Scaffold(
+                body: TableExplorerView(
+                  initialStateJson: jsonEncode({
+                    'func': 'exp(x)',
+                    'start': 0,
+                    'end': 1,
+                    'step': 1,
+                  }),
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Error'), findsNothing);
-      expect(find.text('1'), findsWidgets);
-      expect(find.textContaining('2.71828'), findsOneWidget);
-    });
+        expect(find.text('Error'), findsNothing);
+        expect(find.text('1'), findsWidgets);
+        expect(find.textContaining('2.71828'), findsOneWidget);
+      },
+    );
 
-    testWidgets('GraphExplorerView parses initialStateJson and paints without error', (tester) async {
-      final repo = _InMemoryHistoryRepo();
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [historyRepositoryProvider.overrideWithValue(repo)],
-          child: MaterialApp(
-            home: Scaffold(
-              body: GraphExplorerView(
-                initialStateJson: jsonEncode({'expression': 'exp(x/4) + 1'}),
+    testWidgets(
+      'GraphExplorerView parses initialStateJson and paints without error',
+      (tester) async {
+        final repo = _InMemoryHistoryRepo();
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [historyRepositoryProvider.overrideWithValue(repo)],
+            child: MaterialApp(
+              home: Scaffold(
+                body: GraphExplorerView(
+                  initialStateJson: jsonEncode({'expression': 'exp(x/4) + 1'}),
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('exp(x/4) + 1'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
+        expect(find.text('exp(x/4) + 1'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
-    testWidgets('ResultDisplayCard provides working Share button even when onShare omitted', (tester) async {
-      await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(
-            home: Scaffold(
-              body: ResultDisplayCard(
-                label: 'Result',
-                value: '42',
-                formula: '6 × 7',
+    testWidgets(
+      'ResultDisplayCard provides working Share button even when onShare omitted',
+      (tester) async {
+        await tester.pumpWidget(
+          const ProviderScope(
+            child: MaterialApp(
+              home: Scaffold(
+                body: ResultDisplayCard(
+                  label: 'Result',
+                  value: '42',
+                  formula: '6 × 7',
+                ),
               ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Share'), findsOneWidget);
-      expect(find.byIcon(Icons.share_rounded), findsWidgets);
-    });
+        expect(find.text('Share'), findsOneWidget);
+        expect(find.byIcon(Icons.share_rounded), findsWidgets);
+      },
+    );
   });
 
   group('Distinct Mobile vs Web UI/UX & Safe Routing', () {
-    testWidgets('Router handles unknown routes cleanly and safePop avoids GoError on deep link', (tester) async {
-      tester.view.physicalSize = const Size(1280, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets(
+      'Router handles unknown routes cleanly and safePop avoids GoError on deep link',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
 
-      final repo = _InMemoryHistoryRepo();
-      final container = ProviderContainer(
-        overrides: [
-          historyRepositoryProvider.overrideWithValue(repo),
-          isWebPlatformProvider.overrideWithValue(true),
-        ],
-      );
-      addTearDown(container.dispose);
+        final repo = _InMemoryHistoryRepo();
+        final container = ProviderContainer(
+          overrides: [
+            historyRepositoryProvider.overrideWithValue(repo),
+            isWebPlatformProvider.overrideWithValue(true),
+          ],
+        );
+        addTearDown(container.dispose);
 
-      final router = container.read(appRouterProvider);
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: MaterialApp.router(routerConfig: router),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      router.go('/unknown-route-404');
-      await tester.pumpAndSettle();
-      expect(find.text('Page Not Found'), findsOneWidget);
-      expect(find.text('Open Calculator'), findsOneWidget);
-
-      router.go('/tools/math/quadratic_solver');
-      await tester.pumpAndSettle();
-      expect(find.text('Quadratic Equation Solver'), findsOneWidget);
-
-      await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
-      await tester.pumpAndSettle();
-      expect(find.text('Tools / Mathematics'), findsOneWidget);
-
-      await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
-      await tester.pumpAndSettle();
-      expect(find.text('Tools / Toolbox Hub'), findsOneWidget);
-      expect(find.text('200 Specialized Calculators'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('Mobile vs Web layout renders distinct shells and Web live tape instead of placeholder', (tester) async {
-      final repo = _InMemoryHistoryRepo();
-      await repo.addEntry(
-        HistoryEntryV2(
-          id: '1',
-          expression: '8 * 9',
-          result: '72',
-          timestamp: DateTime(2026, 1, 1, 12, 0),
-        ),
-      );
-
-      // 1. Mobile layout on phone size
-      tester.view.physicalSize = const Size(390, 844);
-      tester.view.devicePixelRatio = 1.0;
-
-      final mobileContainer = ProviderContainer(
-        overrides: [
-          historyRepositoryProvider.overrideWithValue(repo),
-          isWebPlatformProvider.overrideWithValue(false),
-        ],
-      );
-      addTearDown(mobileContainer.dispose);
-
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: mobileContainer,
-          child: MaterialApp.router(
-            routerConfig: mobileContainer.read(appRouterProvider),
+        final router = container.read(appRouterProvider);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp.router(routerConfig: router),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.text('WORKBENCH STUDIO'), findsNothing);
-      expect(find.text('Graph'), findsOneWidget);
-      expect(find.text('Solve'), findsOneWidget);
-      expect(find.text('Table'), findsOneWidget);
+        router.go('/unknown-route-404');
+        await tester.pumpAndSettle();
+        expect(find.text('Page Not Found'), findsOneWidget);
+        expect(find.text('Open Calculator'), findsOneWidget);
 
-      // 2. Web layout even on narrow browser window still uses Web shell (no bottom bar)
-      tester.view.physicalSize = const Size(700, 800);
-      final narrowWebContainer = ProviderContainer(
-        overrides: [
-          historyRepositoryProvider.overrideWithValue(repo),
-          isWebPlatformProvider.overrideWithValue(true),
-        ],
-      );
-      addTearDown(narrowWebContainer.dispose);
+        router.go('/tools/math/quadratic_solver');
+        await tester.pumpAndSettle();
+        expect(find.text('Quadratic Equation Solver'), findsOneWidget);
 
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: narrowWebContainer,
-          child: MaterialApp.router(
-            routerConfig: narrowWebContainer.read(appRouterProvider),
+        await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
+        await tester.pumpAndSettle();
+        expect(find.text('Tools / Mathematics'), findsOneWidget);
+
+        await tester.tap(find.byIcon(Icons.arrow_back_rounded).first);
+        await tester.pumpAndSettle();
+        expect(find.text('Tools / Toolbox Hub'), findsOneWidget);
+        expect(find.text('200 Specialized Calculators'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'Mobile vs Web layout renders distinct shells and Web live tape instead of placeholder',
+      (tester) async {
+        final repo = _InMemoryHistoryRepo();
+        await repo.addEntry(
+          HistoryEntryV2(
+            id: '1',
+            expression: '8 * 9',
+            result: '72',
+            timestamp: DateTime(2026, 1, 1, 12, 0),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
 
-      expect(find.byType(NavigationBar), findsNothing);
-      expect(find.text('Search tools & formulas...'), findsOneWidget);
-      expect(find.text('WORKBENCH STUDIO'), findsOneWidget);
+        // 1. Mobile layout on phone size
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
 
-      // 3. Full Web layout shows live tape instead of static placeholder
-      tester.view.physicalSize = const Size(1280, 800);
-      await tester.pumpAndSettle();
+        final mobileContainer = ProviderContainer(
+          overrides: [
+            historyRepositoryProvider.overrideWithValue(repo),
+            isWebPlatformProvider.overrideWithValue(false),
+          ],
+        );
+        addTearDown(mobileContainer.dispose);
 
-      expect(find.text('History will appear here.'), findsNothing);
-      expect(find.textContaining('Tape (1)'), findsOneWidget);
-      expect(find.text('8 * 9'), findsOneWidget);
-      expect(find.text('= 72'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: mobileContainer,
+            child: MaterialApp.router(
+              routerConfig: mobileContainer.read(appRouterProvider),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+        expect(find.byType(NavigationBar), findsOneWidget);
+        expect(find.text('WORKBENCH STUDIO'), findsNothing);
+        expect(find.text('Graph'), findsOneWidget);
+        expect(find.text('Solve'), findsOneWidget);
+        expect(find.text('Table'), findsOneWidget);
 
-    testWidgets('Web UnitConverter, AllToolsScreen, and SettingsScreen adapt cleanly without overflow', (tester) async {
-      tester.view.physicalSize = const Size(1280, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-
-      final repo = _InMemoryHistoryRepo();
-      await tester.pumpWidget(
-        ProviderScope(
+        // 2. Web layout even on narrow browser window still uses Web shell (no bottom bar)
+        tester.view.physicalSize = const Size(700, 800);
+        final narrowWebContainer = ProviderContainer(
           overrides: [
             historyRepositoryProvider.overrideWithValue(repo),
             isWebPlatformProvider.overrideWithValue(true),
           ],
-          child: const MaterialApp(home: UnitConverterScreen()),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('ALL LENGTH UNITS (TAP TO SELECT)'), findsOneWidget);
-      expect(tester.takeException(), isNull);
+        );
+        addTearDown(narrowWebContainer.dispose);
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            historyRepositoryProvider.overrideWithValue(repo),
-            isWebPlatformProvider.overrideWithValue(true),
-          ],
-          child: const MaterialApp(home: AllToolsScreen()),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Mathematics'), findsWidgets);
-      expect(tester.takeException(), isNull);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: narrowWebContainer,
+            child: MaterialApp.router(
+              routerConfig: narrowWebContainer.read(appRouterProvider),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            historyRepositoryProvider.overrideWithValue(repo),
-            isWebPlatformProvider.overrideWithValue(true),
-          ],
-          child: const MaterialApp(home: SettingsScreen()),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('KreateKode'), findsOneWidget);
-      expect(find.text('Calculator Version 1.0'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.text('Search tools & formulas...'), findsOneWidget);
+        expect(find.text('WORKBENCH STUDIO'), findsOneWidget);
+
+        // 3. Full Web layout shows live tape instead of static placeholder
+        tester.view.physicalSize = const Size(1280, 800);
+        await tester.pumpAndSettle();
+
+        expect(find.text('History will appear here.'), findsNothing);
+        expect(find.textContaining('Tape (1)'), findsOneWidget);
+        expect(find.text('8 * 9'), findsOneWidget);
+        expect(find.text('= 72'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      },
+    );
+
+    testWidgets(
+      'Web UnitConverter, AllToolsScreen, and SettingsScreen adapt cleanly without overflow',
+      (tester) async {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final repo = _InMemoryHistoryRepo();
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              historyRepositoryProvider.overrideWithValue(repo),
+              isWebPlatformProvider.overrideWithValue(true),
+            ],
+            child: const MaterialApp(home: UnitConverterScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('ALL LENGTH UNITS (TAP TO SELECT)'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              historyRepositoryProvider.overrideWithValue(repo),
+              isWebPlatformProvider.overrideWithValue(true),
+            ],
+            child: const MaterialApp(home: AllToolsScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Mathematics'), findsWidgets);
+        expect(tester.takeException(), isNull);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              historyRepositoryProvider.overrideWithValue(repo),
+              isWebPlatformProvider.overrideWithValue(true),
+            ],
+            child: const MaterialApp(home: SettingsScreen()),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('KreateKode'), findsOneWidget);
+        expect(find.text('KreateCalc+ Version 1.1.0'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }

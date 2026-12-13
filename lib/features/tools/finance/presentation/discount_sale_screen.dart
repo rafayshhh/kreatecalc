@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class DiscountSaleScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -44,19 +46,29 @@ class _DiscountSaleScreenState extends ConsumerState<DiscountSaleScreen> {
     }
 
     try {
-      final res = FinanceEngine.calculateDiscountAndSale(originalPrice: p, discountPercent: d, taxPercent: t);
+      final res = FinanceEngine.calculateDiscountAndSale(
+        originalPrice: p,
+        discountPercent: d,
+        taxPercent: t,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'origPrice': _origPrice, 'discPercent': _discPercent, 'taxPercent': _taxPercent});
-      ref.read(historyProvider.notifier).add(
-        'Sale Price: \$$_origPrice - $_discPercent%',
-        '\$${(res['finalPriceWithTax'] as double).toStringAsFixed(2)}',
-        toolRoute: '/tools/finance/discount',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'origPrice': _origPrice,
+        'discPercent': _discPercent,
+        'taxPercent': _taxPercent,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Sale Price: \$$_origPrice - $_discPercent%',
+            '\$${(res['finalPriceWithTax'] as double).toStringAsFixed(2)}',
+            toolRoute: '/tools/finance/discount',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -120,11 +132,14 @@ class _DiscountSaleScreenState extends ConsumerState<DiscountSaleScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Final Total with Tax',
-            value: '\$${(_result!['finalPriceWithTax'] as double).toStringAsFixed(2)}',
+            value:
+                '\$${(_result!['finalPriceWithTax'] as double).toStringAsFixed(2)}',
             secondaryLabel: 'You Saved',
-            secondaryValue: '\$${(_result!['savedAmount'] as double).toStringAsFixed(2)}',
+            secondaryValue:
+                '\$${(_result!['savedAmount'] as double).toStringAsFixed(2)}',
             formula: 'Price = (Original - Discount) × (1 + Tax)',
-            substitution: '\$$_origPrice - $_discPercent% + $_taxPercent% tax = \$${(_result!['finalPriceWithTax'] as double).toStringAsFixed(2)}',
+            substitution:
+                '\$$_origPrice - $_discPercent% + $_taxPercent% tax = \$${(_result!['finalPriceWithTax'] as double).toStringAsFixed(2)}',
           ),
         ],
       ],

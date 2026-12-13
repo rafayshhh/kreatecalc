@@ -12,7 +12,8 @@ import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../../history/providers/history_provider.dart';
 import 'math_tool_spec.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 /// Shared declarative UI runner for extended mathematics tools.
 class GenericMathToolScreen extends ConsumerStatefulWidget {
@@ -30,8 +31,7 @@ class GenericMathToolScreen extends ConsumerStatefulWidget {
       _GenericMathToolScreenState();
 }
 
-class _GenericMathToolScreenState
-    extends ConsumerState<GenericMathToolScreen> {
+class _GenericMathToolScreenState extends ConsumerState<GenericMathToolScreen> {
   late Map<String, String> _values;
 
   @override
@@ -50,9 +50,7 @@ class _GenericMathToolScreenState
   }
 
   void _initDefaults(String? stateJson) {
-    _values = {
-      for (final f in widget.spec.fields) f.key: f.defaultValue,
-    };
+    _values = {for (final f in widget.spec.fields) f.key: f.defaultValue};
     if (stateJson != null && stateJson.isNotEmpty) {
       try {
         final decoded = jsonDecode(stateJson) as Map<String, dynamic>;
@@ -67,9 +65,7 @@ class _GenericMathToolScreenState
 
   void _reset() {
     setState(() {
-      _values = {
-        for (final f in widget.spec.fields) f.key: f.defaultValue,
-      };
+      _values = {for (final f in widget.spec.fields) f.key: f.defaultValue};
     });
   }
 
@@ -85,7 +81,9 @@ class _GenericMathToolScreenState
     if (output == null) return;
     try {
       final stateJson = jsonEncode(_values);
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             output.historyExpression ?? widget.spec.title,
             output.historyResult ?? output.primaryValue,
             toolRoute: widget.spec.route,
@@ -140,7 +138,13 @@ class _GenericMathToolScreenState
         const SizedBox(height: KSpacing.md),
       ],
       for (int i = 0; i < visibleFields.length; i++) ...[
-        _buildField(context, visibleFields[i], primaryColor, textSecondary, isDark),
+        _buildField(
+          context,
+          visibleFields[i],
+          primaryColor,
+          textSecondary,
+          isDark,
+        ),
         if (i < visibleFields.length - 1) const SizedBox(height: KSpacing.md),
       ],
     ];
@@ -213,7 +217,8 @@ class _GenericMathToolScreenState
         : field.label;
 
     if (field.type == MathFieldType.choice) {
-      final useSegmented = field.choices.length <= 3 &&
+      final useSegmented =
+          field.choices.length <= 3 &&
           field.choices.every((c) => c.label.length <= 12);
 
       return Column(

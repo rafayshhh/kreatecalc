@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SpringForceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _SpringForceScreenState extends ConsumerState<SpringForceScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _k = data['k']?.toString() ?? '250.0';
         _displacement = data['displacement']?.toString() ?? '0.04';
       } catch (_) {}
@@ -57,12 +60,14 @@ class _SpringForceScreenState extends ConsumerState<SpringForceScreen> {
       });
 
       final stateJson = jsonEncode({'k': _k, 'displacement': _displacement});
-      ref.read(historyProvider.notifier).add(
-        'Spring Force: $_k N/m × $_displacement m',
-        '${f.toStringAsFixed(2)} N',
-        toolRoute: '/tools/engineering/spring_force',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Spring Force: $_k N/m × $_displacement m',
+            '${f.toStringAsFixed(2)} N',
+            toolRoute: '/tools/engineering/spring_force',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _force = null;
@@ -84,7 +89,8 @@ class _SpringForceScreenState extends ConsumerState<SpringForceScreen> {
     return ToolPageScaffold(
       toolId: 'spring_force',
       title: "Spring Force (Hooke's Law)",
-      description: "Calculate restoring elastic force (F = -kx) from Hooke's Law.",
+      description:
+          "Calculate restoring elastic force (F = -kx) from Hooke's Law.",
       icon: Icons.all_inclusive_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -122,9 +128,11 @@ class _SpringForceScreenState extends ConsumerState<SpringForceScreen> {
             label: 'Spring Restoring Force (F)',
             value: '${_force!.toStringAsFixed(2)} N',
             secondaryLabel: 'Stored Elastic Energy',
-            secondaryValue: '${(0.5 * double.parse(_k) * double.parse(_displacement) * double.parse(_displacement)).toStringAsFixed(3)} J',
+            secondaryValue:
+                '${(0.5 * double.parse(_k) * double.parse(_displacement) * double.parse(_displacement)).toStringAsFixed(3)} J',
             formula: 'F = k × x',
-            substitution: 'F = $_k N/m × $_displacement m = ${_force!.toStringAsFixed(2)} N',
+            substitution:
+                'F = $_k N/m × $_displacement m = ${_force!.toStringAsFixed(2)} N',
           ),
         ],
       ],

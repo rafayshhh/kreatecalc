@@ -82,10 +82,7 @@ class EngineeringEngine {
   }
 
   /// Strain: ε = ΔL / L0
-  static double calculateStrain(
-    double changeInLength,
-    double originalLength,
-  ) {
+  static double calculateStrain(double changeInLength, double originalLength) {
     if (originalLength <= 0) {
       throw ArgumentError('Original length must be positive');
     }
@@ -143,23 +140,32 @@ class EngineeringEngine {
 
   /// Electrical Energy & Cost
   static double calculateEnergyKWh(double powerWatts, double hours) {
-    if (powerWatts < 0 || hours < 0) throw ArgumentError('Values cannot be negative');
+    if (powerWatts < 0 || hours < 0)
+      throw ArgumentError('Values cannot be negative');
     return (powerWatts * hours) / 1000.0;
   }
 
   static double calculateEnergyWattHours(double powerWatts, double hours) {
-    if (powerWatts < 0 || hours < 0) throw ArgumentError('Values cannot be negative');
+    if (powerWatts < 0 || hours < 0)
+      throw ArgumentError('Values cannot be negative');
     return powerWatts * hours;
   }
 
-  static double calculateEnergyCost(double powerWatts, double hours, double costPerKWh) {
+  static double calculateEnergyCost(
+    double powerWatts,
+    double hours,
+    double costPerKWh,
+  ) {
     return calculateEnergyKWh(powerWatts, hours) * costPerKWh;
   }
 
   /// LED Resistor & Power
   static double calculateLedResistor(double vs, double vf, double currentAmps) {
     if (currentAmps <= 0) throw ArgumentError('Current must be positive');
-    if (vs <= vf) throw ArgumentError('Supply voltage must be greater than forward voltage');
+    if (vs <= vf)
+      throw ArgumentError(
+        'Supply voltage must be greater than forward voltage',
+      );
     return (vs - vf) / currentAmps;
   }
 
@@ -174,12 +180,19 @@ class EngineeringEngine {
     return (usefulOutput / totalInput) * 100.0;
   }
 
-  static double calculateUsefulOutput(double totalInput, double efficiencyPercent) {
+  static double calculateUsefulOutput(
+    double totalInput,
+    double efficiencyPercent,
+  ) {
     return totalInput * (efficiencyPercent / 100.0);
   }
 
-  static double calculateTotalInput(double usefulOutput, double efficiencyPercent) {
-    if (efficiencyPercent <= 0) throw ArgumentError('Efficiency must be positive');
+  static double calculateTotalInput(
+    double usefulOutput,
+    double efficiencyPercent,
+  ) {
+    if (efficiencyPercent <= 0)
+      throw ArgumentError('Efficiency must be positive');
     return (usefulOutput * 100.0) / efficiencyPercent;
   }
 
@@ -191,7 +204,8 @@ class EngineeringEngine {
   }
 
   static double calculateVoltageDividerR2(double vin, double vout, double r1) {
-    if (vin <= vout) throw ArgumentError('Input voltage must be greater than output voltage');
+    if (vin <= vout)
+      throw ArgumentError('Input voltage must be greater than output voltage');
     return (vout * r1) / (vin - vout);
   }
 }

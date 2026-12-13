@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class FractionScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -50,12 +52,14 @@ class _FractionScreenState extends ConsumerState<FractionScreen> {
       });
 
       final stateJson = jsonEncode({'num': _num, 'denom': _denom});
-      ref.read(historyProvider.notifier).add(
-        'Fraction: $_num / $_denom',
-        '${res.numerator}/${res.denominator}',
-        toolRoute: '/tools/math/fraction',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Fraction: $_num / $_denom',
+            '${res.numerator}/${res.denominator}',
+            toolRoute: '/tools/math/fraction',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -116,16 +120,26 @@ class _FractionScreenState extends ConsumerState<FractionScreen> {
             label: 'Simplified Fraction',
             value: '${_result!.numerator} / ${_result!.denominator}',
             secondaryLabel: 'Decimal Value',
-            secondaryValue: _result!.decimalValue.toStringAsFixed(6).replaceAll(RegExp(r'\.?0+\$'), ''),
+            secondaryValue: _result!.decimalValue
+                .toStringAsFixed(6)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'Reduced by GCD',
-            substitution: '$_num / $_denom = ${_result!.numerator} / ${_result!.denominator}',
+            substitution:
+                '$_num / $_denom = ${_result!.numerator} / ${_result!.denominator}',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(label: 'Proper Fraction', value: _result!.isProper ? 'Yes' : 'No (Improper)'),
+          KStatRow(
+            label: 'Proper Fraction',
+            value: _result!.isProper ? 'Yes' : 'No (Improper)',
+          ),
           ...[
-          const SizedBox(height: KSpacing.xs),
-          KStatRow(label: 'Mixed Number Representation', value: '${_result!.wholeNumber} ${_result!.numerator % _result!.denominator}/${_result!.denominator}'),
-        ],
+            const SizedBox(height: KSpacing.xs),
+            KStatRow(
+              label: 'Mixed Number Representation',
+              value:
+                  '${_result!.wholeNumber} ${_result!.numerator % _result!.denominator}/${_result!.denominator}',
+            ),
+          ],
         ],
       ],
     );

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class LoanPaymentScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -44,19 +46,29 @@ class _LoanPaymentScreenState extends ConsumerState<LoanPaymentScreen> {
     }
 
     try {
-      final res = FinanceEngine.calculateLoan(principal: p, annualRatePercent: r, timeYears: t);
+      final res = FinanceEngine.calculateLoan(
+        principal: p,
+        annualRatePercent: r,
+        timeYears: t,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'principal': _principal, 'rate': _rate, 'years': _years});
-      ref.read(historyProvider.notifier).add(
-        'Loan Payment: \$$_principal @ $_rate% for $_years yrs',
-        '\$${(res['monthlyPayment'] as double).toStringAsFixed(2)}/mo',
-        toolRoute: '/tools/finance/loan_payment',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'principal': _principal,
+        'rate': _rate,
+        'years': _years,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Loan Payment: \$$_principal @ $_rate% for $_years yrs',
+            '\$${(res['monthlyPayment'] as double).toStringAsFixed(2)}/mo',
+            toolRoute: '/tools/finance/loan_payment',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -120,11 +132,14 @@ class _LoanPaymentScreenState extends ConsumerState<LoanPaymentScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Monthly Payment (EMI)',
-            value: '\$${(_result!['monthlyPayment'] as double).toStringAsFixed(2)}',
+            value:
+                '\$${(_result!['monthlyPayment'] as double).toStringAsFixed(2)}',
             secondaryLabel: 'Total Interest',
-            secondaryValue: '\$${(_result!['totalInterest'] as double).toStringAsFixed(2)}',
+            secondaryValue:
+                '\$${(_result!['totalInterest'] as double).toStringAsFixed(2)}',
             formula: 'EMI = [P × r × (1+r)^n] / [(1+r)^n - 1]',
-            substitution: '\$$_principal @ $_rate% for $_years yrs = \$${(_result!['monthlyPayment'] as double).toStringAsFixed(2)}/mo',
+            substitution:
+                '\$$_principal @ $_rate% for $_years yrs = \$${(_result!['monthlyPayment'] as double).toStringAsFixed(2)}/mo',
           ),
         ],
       ],

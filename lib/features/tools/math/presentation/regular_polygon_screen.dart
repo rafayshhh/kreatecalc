@@ -15,7 +15,8 @@ class RegularPolygonScreen extends ConsumerStatefulWidget {
   const RegularPolygonScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<RegularPolygonScreen> createState() => _RegularPolygonScreenState();
+  ConsumerState<RegularPolygonScreen> createState() =>
+      _RegularPolygonScreenState();
 }
 
 class _RegularPolygonScreenState extends ConsumerState<RegularPolygonScreen> {
@@ -25,9 +26,11 @@ class _RegularPolygonScreenState extends ConsumerState<RegularPolygonScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _n = map['n']?.toString() ?? '6';
         _s = map['s']?.toString() ?? '4.0';
       } catch (_) {}
@@ -44,7 +47,9 @@ class _RegularPolygonScreenState extends ConsumerState<RegularPolygonScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'n': _n, 's': _s});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/regular_polygon',
@@ -55,7 +60,6 @@ class _RegularPolygonScreenState extends ConsumerState<RegularPolygonScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final n = int.tryParse(_n) ?? 3;
     final s = double.tryParse(_s) ?? 0.0;
     final res = Geometry3DEngine.regularPolygon(n, s);
@@ -69,25 +73,27 @@ class _RegularPolygonScreenState extends ConsumerState<RegularPolygonScreen> {
       description: 'Calculates interior angles, apothem, perimeter, and area of regular n-gon',
       formula: 'Area = (n * s * a) / 2,  a = s / [2 tan(π/n)],  Angle = (n-2)*180°/n',
       onReset: _reset,
-      onSave: () => _logHistory('$n-gon side=$s', 'Area=${area.toStringAsFixed(2)}'),
+      onSave: () =>
+          _logHistory('$n-gon side=$s', 'Area=${area.toStringAsFixed(2)}'),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'Area = ${area.toStringAsFixed(3)}',
-          details: 'Perimeter: ${p.toStringAsFixed(2)}\nApothem: ${ap.toStringAsFixed(3)}\nInterior Angle: ${intAngle.toStringAsFixed(1)}°\nExterior Angle: ${(360.0 / n).toStringAsFixed(1)}°',
+          details:
+              'Perimeter: ${p.toStringAsFixed(2)}\nApothem: ${ap.toStringAsFixed(3)}\nInterior Angle: ${intAngle.toStringAsFixed(1)}°\nExterior Angle: ${(360.0 / n).toStringAsFixed(1)}°',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Number of Sides n',
-            initialValue: _n,
-            onChanged: (val) => setState(() => _n = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Side Length s',
-            initialValue: _s,
-            onChanged: (val) => setState(() => _s = val),
-          ),
+        PremiumNumericField(
+          label: 'Number of Sides n',
+          initialValue: _n,
+          onChanged: (val) => setState(() => _n = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Side Length s',
+          initialValue: _s,
+          onChanged: (val) => setState(() => _s = val),
+        ),
       ],
     );
   }

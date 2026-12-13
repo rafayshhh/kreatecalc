@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/financial_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class VatScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -43,19 +45,29 @@ class _VatScreenState extends ConsumerState<VatScreen> {
     }
 
     try {
-      final res = FinancialEngine.calculateTax(amount: a, taxRatePercent: r, isInclusive: _isInclusive);
+      final res = FinancialEngine.calculateTax(
+        amount: a,
+        taxRatePercent: r,
+        isInclusive: _isInclusive,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'amount': _amount, 'rate': _rate, 'isInclusive': _isInclusive});
-      ref.read(historyProvider.notifier).add(
-        'VAT: \$$_amount @ $_rate% ${_isInclusive ? "inclusive" : "exclusive"}',
-        '\$${res['total']!.toStringAsFixed(2)}',
-        toolRoute: '/tools/financial/vat',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'amount': _amount,
+        'rate': _rate,
+        'isInclusive': _isInclusive,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'VAT: \$$_amount @ $_rate% ${_isInclusive ? "inclusive" : "exclusive"}',
+            '\$${res['total']!.toStringAsFixed(2)}',
+            toolRoute: '/tools/financial/vat',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -96,7 +108,9 @@ class _VatScreenState extends ConsumerState<VatScreen> {
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
-          label: _isInclusive ? 'Gross Amount (with VAT)' : 'Net Amount (excluding VAT)',
+          label: _isInclusive
+              ? 'Gross Amount (with VAT)'
+              : 'Net Amount (excluding VAT)',
           prefix: '\$',
           value: _amount,
           onChanged: (v) {
@@ -120,11 +134,15 @@ class _VatScreenState extends ConsumerState<VatScreen> {
           Text(_error!, style: const TextStyle(color: Colors.redAccent))
         else if (_result != null) ...[
           ResultDisplayCard(
-            label: _isInclusive ? 'Net Amount (Excl. VAT)' : 'Gross Amount (Incl. VAT)',
+            label: _isInclusive
+                ? 'Net Amount (Excl. VAT)'
+                : 'Gross Amount (Incl. VAT)',
             value: '\$${_result!['total']!.toStringAsFixed(2)}',
             secondaryLabel: 'VAT Element',
             secondaryValue: '\$${_result!['taxAmount']!.toStringAsFixed(2)}',
-            formula: _isInclusive ? 'Net = Gross / (1 + Rate)' : 'Gross = Net × (1 + Rate)',
+            formula: _isInclusive
+                ? 'Net = Gross / (1 + Rate)'
+                : 'Gross = Net × (1 + Rate)',
             substitution: 'Total = \$${_result!['total']!.toStringAsFixed(2)}',
           ),
         ],

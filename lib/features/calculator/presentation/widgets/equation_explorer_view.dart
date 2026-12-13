@@ -60,7 +60,9 @@ class _EquationExplorerViewState extends ConsumerState<EquationExplorerView> {
   void _saveHistory(EquationSolution sol) {
     try {
       final stateJson = jsonEncode({'equation': _equation});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             _equation,
             sol.solutions.join(', '),
             toolRoute: '/calculator/equation',

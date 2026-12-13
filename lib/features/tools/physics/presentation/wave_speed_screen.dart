@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class WaveSpeedScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _WaveSpeedScreenState extends ConsumerState<WaveSpeedScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _frequency = data['frequency']?.toString() ?? '440.0';
         _wavelength = data['wavelength']?.toString() ?? '0.78';
       } catch (_) {}
@@ -56,13 +59,18 @@ class _WaveSpeedScreenState extends ConsumerState<WaveSpeedScreen> {
         _speed = v;
       });
 
-      final stateJson = jsonEncode({'frequency': _frequency, 'wavelength': _wavelength});
-      ref.read(historyProvider.notifier).add(
-        'Wave Speed: $_frequency Hz × $_wavelength m',
-        '${v.toStringAsFixed(2)} m/s',
-        toolRoute: '/tools/physics/wave_speed',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'frequency': _frequency,
+        'wavelength': _wavelength,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Wave Speed: $_frequency Hz × $_wavelength m',
+            '${v.toStringAsFixed(2)} m/s',
+            toolRoute: '/tools/physics/wave_speed',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _speed = null;
@@ -124,7 +132,8 @@ class _WaveSpeedScreenState extends ConsumerState<WaveSpeedScreen> {
             secondaryLabel: 'km/h',
             secondaryValue: '${(_speed! * 3.6).toStringAsFixed(2)} km/h',
             formula: 'v = f × λ',
-            substitution: 'v = $_frequency Hz × $_wavelength m = ${_speed!.toStringAsFixed(2)} m/s',
+            substitution:
+                'v = $_frequency Hz × $_wavelength m = ${_speed!.toStringAsFixed(2)} m/s',
           ),
         ],
       ],

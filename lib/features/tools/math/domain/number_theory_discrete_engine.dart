@@ -8,7 +8,9 @@ class NumberTheoryDiscreteEngine {
   /// Divisors list, τ(n), σ(n), aliquot sum s(n), and Perfect/Abundant/Deficient check.
   static Map<String, dynamic> analyzeDivisors(int n) {
     if (n <= 0 || n > 1000000000) {
-      throw ArgumentError('Enter a positive integer n between 1 and 1,000,000,000');
+      throw ArgumentError(
+        'Enter a positive integer n between 1 and 1,000,000,000',
+      );
     }
     final small = <int>[];
     final large = <int>[];
@@ -24,7 +26,9 @@ class NumberTheoryDiscreteEngine {
     final aliquot = sigma - n;
     final classification = n == 1
         ? 'Unit'
-        : (aliquot == n ? 'Perfect Number' : (aliquot > n ? 'Abundant Number' : 'Deficient Number'));
+        : (aliquot == n
+              ? 'Perfect Number'
+              : (aliquot > n ? 'Abundant Number' : 'Deficient Number'));
 
     return {
       'divisors': divisors,
@@ -77,7 +81,9 @@ class NumberTheoryDiscreteEngine {
       'piEnd': piUpToEnd,
       'twinPairsCount': twinPairs,
       'pntEstimate': pntEstimate,
-      'preview': primesInRange.take(25).join(', ') + (primesInRange.length > 25 ? ', ...' : ''),
+      'preview':
+          primesInRange.take(25).join(', ') +
+          (primesInRange.length > 25 ? ', ...' : ''),
     };
   }
 
@@ -133,7 +139,9 @@ class NumberTheoryDiscreteEngine {
       'nthTerm': nthTerm.toString(),
       'partialSum': sum.toString(),
       'ratio': ratio,
-      'preview': terms.take(14).map((e) => e.toString()).join(', ') + (terms.length > 14 ? ', ...' : ''),
+      'preview':
+          terms.take(14).map((e) => e.toString()).join(', ') +
+          (terms.length > 14 ? ', ...' : ''),
     };
   }
 
@@ -376,8 +384,10 @@ class NumberTheoryDiscreteEngine {
       'interpretation': symbol == 0
           ? 'Divisible by factor (symbol = 0)'
           : (symbol == 1
-              ? (isOddPrime ? 'Quadratic Residue mod $n' : 'Jacobi +1 (congruence may/may not hold)')
-              : 'Quadratic Non-Residue mod $n'),
+                ? (isOddPrime
+                      ? 'Quadratic Residue mod $n'
+                      : 'Jacobi +1 (congruence may/may not hold)')
+                : 'Quadratic Non-Residue mod $n'),
     };
   }
 
@@ -398,7 +408,9 @@ class NumberTheoryDiscreteEngine {
     required int n,
   }) {
     if (n < 0 || n > 15) {
-      throw ArgumentError('Exponent n must be between 0 and 15 for full expansion');
+      throw ArgumentError(
+        'Exponent n must be between 0 and 15 for full expansion',
+      );
     }
 
     final row = <BigInt>[];
@@ -418,7 +430,10 @@ class NumberTheoryDiscreteEngine {
 
       final coeffStr = (coeffVal - coeffVal.roundToDouble()).abs() < 1e-9
           ? coeffVal.round().toString()
-          : coeffVal.toStringAsFixed(3).replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
+          : coeffVal
+                .toStringAsFixed(3)
+                .replaceAll(RegExp(r'0+$'), '')
+                .replaceAll(RegExp(r'\.$'), '');
       final xPart = pX == 0 ? '' : (pX == 1 ? 'x' : 'x^$pX');
       final yPart = pY == 0 ? '' : (pY == 1 ? 'y' : 'y^$pY');
       terms.add('$coeffStr$xPart$yPart');

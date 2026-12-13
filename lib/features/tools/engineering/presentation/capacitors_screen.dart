@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class CapacitorsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -34,8 +36,11 @@ class _CapacitorsScreenState extends ConsumerState<CapacitorsScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
-        final list = (data['values'] as List?)?.map((e) => e.toString()).toList();
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final list = (data['values'] as List?)
+            ?.map((e) => e.toString())
+            .toList();
         if (list != null && list.isNotEmpty) {
           _controllers.clear();
           for (final val in list) {
@@ -80,12 +85,14 @@ class _CapacitorsScreenState extends ConsumerState<CapacitorsScreen> {
       });
 
       final stateJson = jsonEncode({'values': values});
-      ref.read(historyProvider.notifier).add(
-        'Capacitors: Series=${s.toStringAsFixed(2)}µF, Parallel=${p.toStringAsFixed(2)}µF',
-        '${s.toStringAsFixed(2)} µF',
-        toolRoute: '/tools/engineering/capacitors',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Capacitors: Series=${s.toStringAsFixed(2)}µF, Parallel=${p.toStringAsFixed(2)}µF',
+            '${s.toStringAsFixed(2)} µF',
+            toolRoute: '/tools/engineering/capacitors',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _seriesC = null;
@@ -146,7 +153,9 @@ class _CapacitorsScreenState extends ConsumerState<CapacitorsScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: ctrl,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: InputDecoration(
                       labelText: 'Capacitor C${idx + 1}',
                       suffixText: 'µF',
@@ -157,7 +166,10 @@ class _CapacitorsScreenState extends ConsumerState<CapacitorsScreen> {
                 ),
                 if (_controllers.length > 2)
                   IconButton(
-                    icon: const Icon(Icons.remove_circle_outline, color: Colors.redAccent),
+                    icon: const Icon(
+                      Icons.remove_circle_outline,
+                      color: Colors.redAccent,
+                    ),
                     onPressed: () => _removeCapacitor(idx),
                   ),
               ],
@@ -183,7 +195,8 @@ class _CapacitorsScreenState extends ConsumerState<CapacitorsScreen> {
             secondaryLabel: 'Parallel Equivalent (C_parallel)',
             secondaryValue: '${_parallelC!.toStringAsFixed(2)} µF',
             formula: '1/C_series = Σ(1/Cᵢ) | C_parallel = ΣCᵢ',
-            substitution: 'Series: ${_seriesC!.toStringAsFixed(2)} µF | Parallel: ${_parallelC!.toStringAsFixed(2)} µF',
+            substitution:
+                'Series: ${_seriesC!.toStringAsFixed(2)} µF | Parallel: ${_parallelC!.toStringAsFixed(2)} µF',
           ),
         ],
       ],

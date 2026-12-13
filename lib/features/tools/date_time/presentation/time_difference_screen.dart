@@ -5,14 +5,16 @@ import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TimeDifferenceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const TimeDifferenceScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<TimeDifferenceScreen> createState() => _TimeDifferenceScreenState();
+  ConsumerState<TimeDifferenceScreen> createState() =>
+      _TimeDifferenceScreenState();
 }
 
 class _TimeDifferenceScreenState extends ConsumerState<TimeDifferenceScreen> {
@@ -35,7 +37,8 @@ class _TimeDifferenceScreenState extends ConsumerState<TimeDifferenceScreen> {
     }
   }
 
-  String _formatTod(TimeOfDay t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  String _formatTod(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
@@ -61,9 +64,21 @@ class _TimeDifferenceScreenState extends ConsumerState<TimeDifferenceScreen> {
           children: [
             Expanded(
               child: ListTile(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Colors.white24)),
-                title: const Text('Start Time', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                subtitle: Text(_formatTod(_t1), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Colors.white24),
+                ),
+                title: const Text(
+                  'Start Time',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+                subtitle: Text(
+                  _formatTod(_t1),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
                 trailing: const Icon(Icons.access_time_rounded),
                 onTap: () => _selectTime(true),
               ),
@@ -71,9 +86,21 @@ class _TimeDifferenceScreenState extends ConsumerState<TimeDifferenceScreen> {
             const SizedBox(width: KSpacing.md),
             Expanded(
               child: ListTile(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Colors.white24)),
-                title: const Text('End Time', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                subtitle: Text(_formatTod(_t2), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Colors.white24),
+                ),
+                title: const Text(
+                  'End Time',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+                subtitle: Text(
+                  _formatTod(_t2),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
                 trailing: const Icon(Icons.access_time_filled_rounded),
                 onTap: () => _selectTime(false),
               ),
@@ -88,7 +115,8 @@ class _TimeDifferenceScreenState extends ConsumerState<TimeDifferenceScreen> {
           secondaryLabel: 'Decimal Hours',
           secondaryValue: '${(diffMin / 60.0).toStringAsFixed(2)} hrs',
           formula: 'Duration = Time₂ - Time₁',
-          substitution: '${_formatTod(_t1)} to ${_formatTod(_t2)} = $hours h $minutes m',
+          substitution:
+              '${_formatTod(_t1)} to ${_formatTod(_t2)} = $hours h $minutes m',
         ),
         const SizedBox(height: KSpacing.md),
         KStatRow(label: 'Total Minutes', value: '$diffMin minutes'),

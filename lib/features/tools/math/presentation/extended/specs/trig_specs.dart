@@ -17,7 +17,11 @@ final List<MathToolSpec> trigSpecs = [
     keywords: ['hyperbolic', 'sinh', 'cosh', 'tanh', 'asinh', 'acosh', 'atanh'],
     formula: 'sinh x = (eˣ - e⁻ˣ)/2,  cosh²x - sinh²x = 1',
     fields: [
-      MathFieldSpec.number(key: 'x', label: 'Input Value x', defaultValue: '0.5'),
+      MathFieldSpec.number(
+        key: 'x',
+        label: 'Input Value x',
+        defaultValue: '0.5',
+      ),
     ],
     compute: (v) {
       final x = MathToolSpec.reqNum(v, 'x', 'x');
@@ -31,17 +35,32 @@ final List<MathToolSpec> trigSpecs = [
         primaryValue:
             '${MathToolSpec.fmt(res['sinh'] as double, decimals: 5)}, ${MathToolSpec.fmt(res['cosh'] as double, decimals: 5)}, ${MathToolSpec.fmt(res['tanh'] as double, decimals: 5)}',
         secondaryLabel: 'Identity cosh²x - sinh²x',
-        secondaryValue: MathToolSpec.fmt(res['identityCheck'] as double, decimals: 6),
+        secondaryValue: MathToolSpec.fmt(
+          res['identityCheck'] as double,
+          decimals: 6,
+        ),
         stats: [
           MathStatItem('sinh($x)', MathToolSpec.fmt(res['sinh'] as double)),
           MathStatItem('cosh($x)', MathToolSpec.fmt(res['cosh'] as double)),
           MathStatItem('tanh($x)', MathToolSpec.fmt(res['tanh'] as double)),
           MathStatItem('sech($x)', MathToolSpec.fmt(res['sech'] as double)),
-          MathStatItem('csch($x)', csch != null ? MathToolSpec.fmt(csch) : 'Undefined (x = 0)'),
-          MathStatItem('coth($x)', coth != null ? MathToolSpec.fmt(coth) : 'Undefined (x = 0)'),
+          MathStatItem(
+            'csch($x)',
+            csch != null ? MathToolSpec.fmt(csch) : 'Undefined (x = 0)',
+          ),
+          MathStatItem(
+            'coth($x)',
+            coth != null ? MathToolSpec.fmt(coth) : 'Undefined (x = 0)',
+          ),
           MathStatItem('asinh($x)', MathToolSpec.fmt(res['asinh'] as double)),
-          MathStatItem('acosh($x)', acosh != null ? MathToolSpec.fmt(acosh) : 'Domain x ≥ 1'),
-          MathStatItem('atanh($x)', atanh != null ? MathToolSpec.fmt(atanh) : 'Domain |x| < 1'),
+          MathStatItem(
+            'acosh($x)',
+            acosh != null ? MathToolSpec.fmt(acosh) : 'Domain x ≥ 1',
+          ),
+          MathStatItem(
+            'atanh($x)',
+            atanh != null ? MathToolSpec.fmt(atanh) : 'Domain |x| < 1',
+          ),
         ],
       );
     },
@@ -54,7 +73,14 @@ final List<MathToolSpec> trigSpecs = [
     description: 'Converts Degrees-Minutes-Seconds (D° M′ S″) ↔ Decimal Degrees, Radians, Gradians, and Turns.',
     icon: Icons.explore_rounded,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['dms', 'degrees minutes seconds', 'radians', 'gradians', 'turns', 'angle'],
+    keywords: [
+      'dms',
+      'degrees minutes seconds',
+      'radians',
+      'gradians',
+      'turns',
+      'angle',
+    ],
     formula: 'Decimal° = D + M/60 + S/3600',
     fields: [
       MathFieldSpec.choice(
@@ -103,18 +129,35 @@ final List<MathToolSpec> trigSpecs = [
       final res = TrigSpecialFunctionsEngine.convertAngle(
         mode: mode,
         value1: MathToolSpec.reqNum(v, 'v1', 'Primary angle'),
-        minutes: mode == 'dmsToAll' ? MathToolSpec.reqNum(v, 'min', 'Minutes') : 0.0,
-        seconds: mode == 'dmsToAll' ? MathToolSpec.reqNum(v, 'sec', 'Seconds') : 0.0,
+        minutes: mode == 'dmsToAll'
+            ? MathToolSpec.reqNum(v, 'min', 'Minutes')
+            : 0.0,
+        seconds: mode == 'dmsToAll'
+            ? MathToolSpec.reqNum(v, 'sec', 'Seconds')
+            : 0.0,
       );
       return MathToolOutput(
         primaryLabel: 'Decimal Degrees',
-        primaryValue: '${MathToolSpec.fmt(res['decimalDegrees'] as double, decimals: 6)}°',
+        primaryValue:
+            '${MathToolSpec.fmt(res['decimalDegrees'] as double, decimals: 6)}°',
         secondaryLabel: 'DMS Representation',
         secondaryValue: res['dmsString'] as String,
         stats: [
-          MathStatItem('Radians', MathToolSpec.fmt(res['radians'] as double, decimals: 6), unit: 'rad'),
-          MathStatItem('Gradians', MathToolSpec.fmt(res['gradians'] as double, decimals: 5), unit: 'grad'),
-          MathStatItem('Full Turns', MathToolSpec.fmt(res['turns'] as double, decimals: 6), unit: 'rev'),
+          MathStatItem(
+            'Radians',
+            MathToolSpec.fmt(res['radians'] as double, decimals: 6),
+            unit: 'rad',
+          ),
+          MathStatItem(
+            'Gradians',
+            MathToolSpec.fmt(res['gradians'] as double, decimals: 5),
+            unit: 'grad',
+          ),
+          MathStatItem(
+            'Full Turns',
+            MathToolSpec.fmt(res['turns'] as double, decimals: 6),
+            unit: 'rev',
+          ),
         ],
       );
     },
@@ -127,7 +170,15 @@ final List<MathToolSpec> trigSpecs = [
     description: 'Evaluates sec(x), csc(x), cot(x), and inverse arcsec, arccsc, arccot across DEG/RAD/GRAD.',
     icon: Icons.architecture_rounded,
     subcategory: ToolSubcategory.analysis,
-    keywords: ['secant', 'cosecant', 'cotangent', 'arcsec', 'arccsc', 'arccot', 'trigonometry'],
+    keywords: [
+      'secant',
+      'cosecant',
+      'cotangent',
+      'arcsec',
+      'arccsc',
+      'arccot',
+      'trigonometry',
+    ],
     formula: 'sec θ = 1/cos θ,  csc θ = 1/sin θ,  cot θ = 1/tan θ',
     fields: [
       MathFieldSpec.choice(
@@ -140,7 +191,11 @@ final List<MathToolSpec> trigSpecs = [
           MathFieldChoice('gradians', 'GRAD'),
         ],
       ),
-      MathFieldSpec.number(key: 'x', label: 'Input Value x', defaultValue: '30'),
+      MathFieldSpec.number(
+        key: 'x',
+        label: 'Input Value x',
+        defaultValue: '30',
+      ),
     ],
     compute: (v) {
       final modeStr = v['angleMode'] ?? 'degrees';
@@ -154,11 +209,26 @@ final List<MathToolSpec> trigSpecs = [
         primaryValue:
             'sec = ${fmtOpt(res['sec'] as double?, 'Undef')} | csc = ${fmtOpt(res['csc'] as double?, 'Undef')}',
         stats: [
-          MathStatItem('sec($x)', fmtOpt(res['sec'] as double?, 'Asymptote (cos=0)')),
-          MathStatItem('csc($x)', fmtOpt(res['csc'] as double?, 'Asymptote (sin=0)')),
-          MathStatItem('cot($x)', fmtOpt(res['cot'] as double?, 'Asymptote (sin=0)')),
-          MathStatItem('arcsec($x)', fmtOpt(res['arcsec'] as double?, 'Domain |x| ≥ 1')),
-          MathStatItem('arccsc($x)', fmtOpt(res['arccsc'] as double?, 'Domain |x| ≥ 1')),
+          MathStatItem(
+            'sec($x)',
+            fmtOpt(res['sec'] as double?, 'Asymptote (cos=0)'),
+          ),
+          MathStatItem(
+            'csc($x)',
+            fmtOpt(res['csc'] as double?, 'Asymptote (sin=0)'),
+          ),
+          MathStatItem(
+            'cot($x)',
+            fmtOpt(res['cot'] as double?, 'Asymptote (sin=0)'),
+          ),
+          MathStatItem(
+            'arcsec($x)',
+            fmtOpt(res['arcsec'] as double?, 'Domain |x| ≥ 1'),
+          ),
+          MathStatItem(
+            'arccsc($x)',
+            fmtOpt(res['arccsc'] as double?, 'Domain |x| ≥ 1'),
+          ),
           MathStatItem('arccot($x)', MathToolSpec.fmt(res['arccot'] as double)),
         ],
       );
@@ -172,7 +242,13 @@ final List<MathToolSpec> trigSpecs = [
     description: 'Finds coterminal angle in [0°, 360°), quadrant I–IV, reference angle, and unit circle point.',
     icon: Icons.trip_origin_rounded,
     subcategory: ToolSubcategory.geometry,
-    keywords: ['unit circle', 'coterminal', 'reference angle', 'quadrant', 'trigonometry'],
+    keywords: [
+      'unit circle',
+      'coterminal',
+      'reference angle',
+      'quadrant',
+      'trigonometry',
+    ],
     formula: 'P(θ) = (cos θ, sin θ) on x² + y² = 1',
     fields: [
       MathFieldSpec.choice(
@@ -189,15 +265,25 @@ final List<MathToolSpec> trigSpecs = [
     compute: (v) {
       final isRad = v['unit'] == 'rad';
       final angle = MathToolSpec.reqNum(v, 'angle', 'Angle θ');
-      final res = TrigSpecialFunctionsEngine.analyzeUnitCircle(angle, isRadians: isRad);
+      final res = TrigSpecialFunctionsEngine.analyzeUnitCircle(
+        angle,
+        isRadians: isRad,
+      );
       return MathToolOutput(
         primaryLabel: 'Coterminal Angle [0°, 360°)',
         primaryValue: '${MathToolSpec.fmt(res['coterminalDeg'] as double)}°',
         secondaryLabel: 'Location & Signs',
         secondaryValue: res['quadrant'] as String,
         stats: [
-          MathStatItem('Reference Angle', '${MathToolSpec.fmt(res['referenceAngleDeg'] as double)}°', highlighted: true),
-          MathStatItem('Unit Point (cos θ, sin θ)', '(${MathToolSpec.fmt(res['cosX'] as double, decimals: 4)}, ${MathToolSpec.fmt(res['sinY'] as double, decimals: 4)})'),
+          MathStatItem(
+            'Reference Angle',
+            '${MathToolSpec.fmt(res['referenceAngleDeg'] as double)}°',
+            highlighted: true,
+          ),
+          MathStatItem(
+            'Unit Point (cos θ, sin θ)',
+            '(${MathToolSpec.fmt(res['cosX'] as double, decimals: 4)}, ${MathToolSpec.fmt(res['sinY'] as double, decimals: 4)})',
+          ),
         ],
       );
     },
@@ -210,13 +296,28 @@ final List<MathToolSpec> trigSpecs = [
     description: 'Superposes A₁sin(ωt + φ₁) + A₂sin(ωt + φ₂) into resultant R·sin(ωt + Φ).',
     icon: Icons.graphic_eq_rounded,
     subcategory: ToolSubcategory.analysis,
-    keywords: ['phasor', 'sinusoid', 'superposition', 'wave interference', 'amplitude', 'phase'],
+    keywords: [
+      'phasor',
+      'sinusoid',
+      'superposition',
+      'wave interference',
+      'amplitude',
+      'phase',
+    ],
     formula: 'R = √(A₁² + A₂² + 2A₁A₂cos(φ₂ - φ₁))',
     fields: [
       MathFieldSpec.number(key: 'a1', label: 'Amplitude A₁', defaultValue: '5'),
-      MathFieldSpec.number(key: 'p1', label: 'Phase φ₁ (°)', defaultValue: '30'),
+      MathFieldSpec.number(
+        key: 'p1',
+        label: 'Phase φ₁ (°)',
+        defaultValue: '30',
+      ),
       MathFieldSpec.number(key: 'a2', label: 'Amplitude A₂', defaultValue: '8'),
-      MathFieldSpec.number(key: 'p2', label: 'Phase φ₂ (°)', defaultValue: '90'),
+      MathFieldSpec.number(
+        key: 'p2',
+        label: 'Phase φ₂ (°)',
+        defaultValue: '90',
+      ),
     ],
     compute: (v) {
       final res = TrigSpecialFunctionsEngine.addSinusoidsPhasor(
@@ -229,12 +330,27 @@ final List<MathToolSpec> trigSpecs = [
       final phi = res['resultantPhaseDeg'] as double;
       return MathToolOutput(
         primaryLabel: 'Resultant Wave R·sin(ωt + Φ)',
-        primaryValue: '${MathToolSpec.fmt(r, decimals: 4)} · sin(ωt + ${MathToolSpec.fmt(phi, decimals: 2)}°)',
+        primaryValue:
+            '${MathToolSpec.fmt(r, decimals: 4)} · sin(ωt + ${MathToolSpec.fmt(phi, decimals: 2)}°)',
         stats: [
-          MathStatItem('Resultant Amplitude R', MathToolSpec.fmt(r), highlighted: true),
-          MathStatItem('Resultant Phase Φ', '${MathToolSpec.fmt(phi, decimals: 3)}°', highlighted: true),
-          MathStatItem('In-Phase ΣAcosφ', MathToolSpec.fmt(res['inPhaseComponent'] as double)),
-          MathStatItem('Quadrature ΣAsinφ', MathToolSpec.fmt(res['quadratureComponent'] as double)),
+          MathStatItem(
+            'Resultant Amplitude R',
+            MathToolSpec.fmt(r),
+            highlighted: true,
+          ),
+          MathStatItem(
+            'Resultant Phase Φ',
+            '${MathToolSpec.fmt(phi, decimals: 3)}°',
+            highlighted: true,
+          ),
+          MathStatItem(
+            'In-Phase ΣAcosφ',
+            MathToolSpec.fmt(res['inPhaseComponent'] as double),
+          ),
+          MathStatItem(
+            'Quadrature ΣAsinφ',
+            MathToolSpec.fmt(res['quadratureComponent'] as double),
+          ),
         ],
       );
     },
@@ -247,11 +363,26 @@ final List<MathToolSpec> trigSpecs = [
     description: 'High-precision evaluation of erf(x), complementary erfc(x), and inverse erf⁻¹(y).',
     icon: Icons.area_chart_rounded,
     subcategory: ToolSubcategory.analysis,
-    keywords: ['error function', 'erf', 'erfc', 'inverse erf', 'gaussian', 'special function'],
+    keywords: [
+      'error function',
+      'erf',
+      'erfc',
+      'inverse erf',
+      'gaussian',
+      'special function',
+    ],
     formula: 'erf(x) = (2/√π) ∫₀ˣ e^(-t²) dt',
     fields: [
-      MathFieldSpec.number(key: 'x', label: 'Forward Input x', defaultValue: '1.0'),
-      MathFieldSpec.number(key: 'y', label: 'Inverse Input y ∈ (-1, 1)', defaultValue: '0.8427'),
+      MathFieldSpec.number(
+        key: 'x',
+        label: 'Forward Input x',
+        defaultValue: '1.0',
+      ),
+      MathFieldSpec.number(
+        key: 'y',
+        label: 'Inverse Input y ∈ (-1, 1)',
+        defaultValue: '0.8427',
+      ),
     ],
     compute: (v) {
       final res = TrigSpecialFunctionsEngine.errorFunctionAnalysis(
@@ -264,8 +395,15 @@ final List<MathToolSpec> trigSpecs = [
         secondaryLabel: 'erfc(${v['x']}) = 1 - erf(x)',
         secondaryValue: MathToolSpec.fmt(res['erfc'] as double, decimals: 7),
         stats: [
-          MathStatItem('erf⁻¹(${v['y']})', MathToolSpec.fmt(res['invErf'] as double, decimals: 7), highlighted: true),
-          MathStatItem('Standard Normal Φ(${v['x']})', MathToolSpec.fmt(res['normalCdf'] as double, decimals: 7)),
+          MathStatItem(
+            'erf⁻¹(${v['y']})',
+            MathToolSpec.fmt(res['invErf'] as double, decimals: 7),
+            highlighted: true,
+          ),
+          MathStatItem(
+            'Standard Normal Φ(${v['x']})',
+            MathToolSpec.fmt(res['normalCdf'] as double, decimals: 7),
+          ),
         ],
       );
     },
@@ -278,7 +416,13 @@ final List<MathToolSpec> trigSpecs = [
     description: 'Computes Arithmetic, Geometric, Harmonic, and Root-Mean-Square means and checks AM ≥ GM ≥ HM.',
     icon: Icons.bar_chart_rounded,
     subcategory: ToolSubcategory.arithmetic,
-    keywords: ['harmonic mean', 'geometric mean', 'rms', 'quadratic mean', 'pythagorean means'],
+    keywords: [
+      'harmonic mean',
+      'geometric mean',
+      'rms',
+      'quadratic mean',
+      'pythagorean means',
+    ],
     formula: 'AM ≥ GM ≥ HM for positive real numbers',
     fields: [
       MathFieldSpec.text(
@@ -296,7 +440,9 @@ final List<MathToolSpec> trigSpecs = [
       if (parts.isEmpty || parts.any((e) => e == null)) {
         throw ArgumentError('Enter valid comma-separated numbers');
       }
-      final res = TrigSpecialFunctionsEngine.pythagoreanMeans(parts.cast<double>());
+      final res = TrigSpecialFunctionsEngine.pythagoreanMeans(
+        parts.cast<double>(),
+      );
       final gm = res['geometricMean'] as double?;
       final hm = res['harmonicMean'] as double?;
       return MathToolOutput(
@@ -305,10 +451,24 @@ final List<MathToolSpec> trigSpecs = [
             ? 'GM=${MathToolSpec.fmt(gm, decimals: 4)} | HM=${MathToolSpec.fmt(hm!, decimals: 4)}'
             : 'AM=${MathToolSpec.fmt(res['arithmeticMean'] as double, decimals: 4)}',
         stats: [
-          MathStatItem('Arithmetic Mean (AM)', MathToolSpec.fmt(res['arithmeticMean'] as double), highlighted: true),
-          MathStatItem('Geometric Mean (GM)', gm != null ? MathToolSpec.fmt(gm) : 'Requires all > 0'),
-          MathStatItem('Harmonic Mean (HM)', hm != null ? MathToolSpec.fmt(hm) : 'Requires all > 0'),
-          MathStatItem('Root Mean Square (RMS)', MathToolSpec.fmt(res['rms'] as double), highlighted: true),
+          MathStatItem(
+            'Arithmetic Mean (AM)',
+            MathToolSpec.fmt(res['arithmeticMean'] as double),
+            highlighted: true,
+          ),
+          MathStatItem(
+            'Geometric Mean (GM)',
+            gm != null ? MathToolSpec.fmt(gm) : 'Requires all > 0',
+          ),
+          MathStatItem(
+            'Harmonic Mean (HM)',
+            hm != null ? MathToolSpec.fmt(hm) : 'Requires all > 0',
+          ),
+          MathStatItem(
+            'Root Mean Square (RMS)',
+            MathToolSpec.fmt(res['rms'] as double),
+            highlighted: true,
+          ),
         ],
       );
     },

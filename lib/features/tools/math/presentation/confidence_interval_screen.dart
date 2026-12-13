@@ -15,10 +15,12 @@ class ConfidenceIntervalScreen extends ConsumerStatefulWidget {
   const ConfidenceIntervalScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<ConfidenceIntervalScreen> createState() => _ConfidenceIntervalScreenState();
+  ConsumerState<ConfidenceIntervalScreen> createState() =>
+      _ConfidenceIntervalScreenState();
 }
 
-class _ConfidenceIntervalScreenState extends ConsumerState<ConfidenceIntervalScreen> {
+class _ConfidenceIntervalScreenState
+    extends ConsumerState<ConfidenceIntervalScreen> {
   String _mean = '50.0';
   String _stdDev = '8.0';
   String _n = '36';
@@ -27,9 +29,11 @@ class _ConfidenceIntervalScreenState extends ConsumerState<ConfidenceIntervalScr
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _mean = map['mean']?.toString() ?? '50.0';
         _stdDev = map['stdDev']?.toString() ?? '8.0';
         _n = map['n']?.toString() ?? '36';
@@ -49,8 +53,15 @@ class _ConfidenceIntervalScreenState extends ConsumerState<ConfidenceIntervalScr
 
   void _logHistory(String expression, String result) {
     try {
-      final stateJson = jsonEncode({'mean': _mean, 'stdDev': _stdDev, 'n': _n, 'level': _level});
-      ref.read(historyProvider.notifier).add(
+      final stateJson = jsonEncode({
+        'mean': _mean,
+        'stdDev': _stdDev,
+        'n': _n,
+        'level': _level,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/confidence_interval',
@@ -61,7 +72,6 @@ class _ConfidenceIntervalScreenState extends ConsumerState<ConfidenceIntervalScr
 
   @override
   Widget build(BuildContext context) {
-
     final mean = double.tryParse(_mean) ?? 0.0;
     final stdDev = double.tryParse(_stdDev) ?? 1.0;
     final n = int.tryParse(_n) ?? 30;
@@ -81,37 +91,41 @@ class _ConfidenceIntervalScreenState extends ConsumerState<ConfidenceIntervalScr
       description: 'Computes standard error, margin of error, and confidence bounds [Lower, Upper]',
       formula: 'CI = x̄ ± Z* · (s / √n)',
       onReset: _reset,
-      onSave: () => _logHistory('$level% CI for mean=$mean, n=$n', '$intStr (ME: ±${me.toStringAsFixed(2)})'),
+      onSave: () => _logHistory(
+        '$level% CI for mean=$mean, n=$n',
+        '$intStr (ME: ±${me.toStringAsFixed(2)})',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: '$intStr',
-          details: 'Confidence Level: $level%\nMargin of Error: ±${me.toStringAsFixed(4)}\nStandard Error: ${se.toStringAsFixed(4)}\nCritical Value Z*: ${res['zCritical'] ?? 1.96}',
+          details:
+              'Confidence Level: $level%\nMargin of Error: ±${me.toStringAsFixed(4)}\nStandard Error: ${se.toStringAsFixed(4)}\nCritical Value Z*: ${res['zCritical'] ?? 1.96}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Sample Mean x̄',
-            initialValue: _mean,
-            onChanged: (val) => setState(() => _mean = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Sample Std Dev s',
-            initialValue: _stdDev,
-            onChanged: (val) => setState(() => _stdDev = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Sample Size n',
-            initialValue: _n,
-            onChanged: (val) => setState(() => _n = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Confidence Level %',
-            initialValue: _level,
-            onChanged: (val) => setState(() => _level = val),
-          ),
+        PremiumNumericField(
+          label: 'Sample Mean x̄',
+          initialValue: _mean,
+          onChanged: (val) => setState(() => _mean = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Sample Std Dev s',
+          initialValue: _stdDev,
+          onChanged: (val) => setState(() => _stdDev = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Sample Size n',
+          initialValue: _n,
+          onChanged: (val) => setState(() => _n = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Confidence Level %',
+          initialValue: _level,
+          onChanged: (val) => setState(() => _level = val),
+        ),
       ],
     );
   }

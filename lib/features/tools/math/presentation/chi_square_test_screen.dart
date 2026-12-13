@@ -15,7 +15,8 @@ class ChiSquareTestScreen extends ConsumerStatefulWidget {
   const ChiSquareTestScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<ChiSquareTestScreen> createState() => _ChiSquareTestScreenState();
+  ConsumerState<ChiSquareTestScreen> createState() =>
+      _ChiSquareTestScreenState();
 }
 
 class _ChiSquareTestScreenState extends ConsumerState<ChiSquareTestScreen> {
@@ -25,9 +26,11 @@ class _ChiSquareTestScreenState extends ConsumerState<ChiSquareTestScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _observed = map['observed']?.toString() ?? '22, 18, 20, 25, 15';
         _expected = map['expected']?.toString() ?? '20, 20, 20, 20, 20';
       } catch (_) {}
@@ -43,8 +46,13 @@ class _ChiSquareTestScreenState extends ConsumerState<ChiSquareTestScreen> {
 
   void _logHistory(String expression, String result) {
     try {
-      final stateJson = jsonEncode({'observed': _observed, 'expected': _expected});
-      ref.read(historyProvider.notifier).add(
+      final stateJson = jsonEncode({
+        'observed': _observed,
+        'expected': _expected,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/chi_square_test',
@@ -55,37 +63,45 @@ class _ChiSquareTestScreenState extends ConsumerState<ChiSquareTestScreen> {
 
   @override
   Widget build(BuildContext context) {
-
-    final obs = _observed.split(',').map((e) => double.tryParse(e.trim()) ?? 0.0).toList();
-    final exp = _expected.split(',').map((e) => double.tryParse(e.trim()) ?? 1.0).toList();
+    final obs = _observed
+        .split(',')
+        .map((e) => double.tryParse(e.trim()) ?? 0.0)
+        .toList();
+    final exp = _expected
+        .split(',')
+        .map((e) => double.tryParse(e.trim()) ?? 1.0)
+        .toList();
     final res = AdvancedStatisticsEngine.chiSquareTest(obs, exp);
     final chi = res['chiSquare'] as double? ?? 0.0;
     final df = res['degreesOfFreedom'] as int? ?? 0;
 
     return ToolPageScaffold(
       title: 'Chi-Square (χ²) Goodness of Fit',
-      description: 'Tests observed frequencies against theoretical expected values',
+      description:
+          'Tests observed frequencies against theoretical expected values',
       formula: 'χ² = ∑ [(O_i - E_i)² / E_i],  df = k - 1',
       onReset: _reset,
-      onSave: () => _logHistory('χ² test df=$df', 'χ²=${chi.toStringAsFixed(2)}'),
+      onSave: () =>
+          _logHistory('χ² test df=$df', 'χ²=${chi.toStringAsFixed(2)}'),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'χ² = ${chi.toStringAsFixed(3)}',
-          details: 'Chi-Square Test Statistic: ${chi.toStringAsFixed(4)}\nDegrees of Freedom (df): $df\nNumber of Bins: ${res['categoriesCount'] ?? 0}',
+          details:
+              'Chi-Square Test Statistic: ${chi.toStringAsFixed(4)}\nDegrees of Freedom (df): $df\nNumber of Bins: ${res['categoriesCount'] ?? 0}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Observed values (comma-separated)',
-            initialValue: _observed,
-            onChanged: (val) => setState(() => _observed = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Expected values (comma-separated)',
-            initialValue: _expected,
-            onChanged: (val) => setState(() => _expected = val),
-          ),
+        PremiumNumericField(
+          label: 'Observed values (comma-separated)',
+          initialValue: _observed,
+          onChanged: (val) => setState(() => _observed = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Expected values (comma-separated)',
+          initialValue: _expected,
+          onChanged: (val) => setState(() => _expected = val),
+        ),
       ],
     );
   }

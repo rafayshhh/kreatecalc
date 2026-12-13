@@ -5,17 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:calculator/features/history/data/history_repository.dart';
-import 'package:calculator/features/history/providers/history_provider.dart';
-import 'package:calculator/features/history/domain/history_entry.dart';
-import 'package:calculator/features/tools/chemistry/presentation/molar_mass_screen.dart';
-import 'package:calculator/features/tools/chemistry/presentation/stoichiometry_screen.dart';
-import 'package:calculator/features/tools/chemistry/presentation/molarity_screen.dart';
-import 'package:calculator/features/tools/chemistry/presentation/dilution_screen.dart';
-import 'package:calculator/features/tools/chemistry/presentation/ideal_gas_screen.dart';
-import 'package:calculator/features/tools/chemistry/presentation/gas_law_screen.dart';
-import 'package:calculator/features/tools/chemistry/presentation/concentration_screen.dart';
-import 'package:calculator/features/tools/chemistry/presentation/ph_screen.dart';
+import 'package:kreatecalc/features/history/data/history_repository.dart';
+import 'package:kreatecalc/features/history/providers/history_provider.dart';
+import 'package:kreatecalc/features/history/domain/history_entry.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/molar_mass_screen.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/stoichiometry_screen.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/molarity_screen.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/dilution_screen.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/ideal_gas_screen.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/gas_law_screen.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/concentration_screen.dart';
+import 'package:kreatecalc/features/tools/chemistry/presentation/ph_screen.dart';
 
 class InMemoryHistoryRepository implements HistoryRepository {
   final List<HistoryEntryV2> _entries = [];

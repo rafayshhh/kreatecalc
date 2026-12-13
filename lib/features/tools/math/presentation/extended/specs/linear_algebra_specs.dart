@@ -14,7 +14,15 @@ final List<MathToolSpec> linearAlgebraSpecs = [
     description: 'Computes exact 3×3 determinant, trace, Frobenius norm, and matrix rank.',
     icon: Icons.grid_on_rounded,
     subcategory: ToolSubcategory.linearAlgebra,
-    keywords: ['matrix', '3x3', 'determinant', 'trace', 'rank', 'frobenius', 'linear algebra'],
+    keywords: [
+      'matrix',
+      '3x3',
+      'determinant',
+      'trace',
+      'rank',
+      'frobenius',
+      'linear algebra',
+    ],
     formula: 'det(A) = Σ (-1)^(1+j) a₁ⱼ M₁ⱼ | tr(A) = a₁₁ + a₂₂ + a₃₃',
     fields: [
       MathFieldSpec.text(
@@ -44,7 +52,10 @@ final List<MathToolSpec> linearAlgebraSpecs = [
         stats: [
           MathStatItem('Trace tr(A)', MathToolSpec.fmt(trace)),
           MathStatItem('Frobenius Norm ||A||_F', MathToolSpec.fmt(norm)),
-          MathStatItem('Invertibility', inv ? 'Non-Singular (det ≠ 0)' : 'Singular (det = 0)'),
+          MathStatItem(
+            'Invertibility',
+            inv ? 'Non-Singular (det ≠ 0)' : 'Singular (det = 0)',
+          ),
         ],
       );
     },
@@ -57,7 +68,14 @@ final List<MathToolSpec> linearAlgebraSpecs = [
     description: 'Computes cofactor matrix, adjugate A^adj, and full inverse A⁻¹ for 3×3 matrices.',
     icon: Icons.grid_4x4_rounded,
     subcategory: ToolSubcategory.linearAlgebra,
-    keywords: ['matrix', 'inverse', '3x3', 'adjugate', 'cofactor', 'linear algebra'],
+    keywords: [
+      'matrix',
+      'inverse',
+      '3x3',
+      'adjugate',
+      'cofactor',
+      'linear algebra',
+    ],
     formula: 'A⁻¹ = (1 / det(A)) · adj(A)',
     fields: [
       MathFieldSpec.text(
@@ -90,12 +108,30 @@ final List<MathToolSpec> linearAlgebraSpecs = [
     description: 'Solves 3 equations aᵢx + bᵢy + cᵢz = dᵢ using partial-pivoted Gaussian elimination.',
     icon: Icons.view_column_rounded,
     subcategory: ToolSubcategory.linearAlgebra,
-    keywords: ['linear system', '3x3', 'gaussian elimination', 'equations', 'solver'],
+    keywords: [
+      'linear system',
+      '3x3',
+      'gaussian elimination',
+      'equations',
+      'solver',
+    ],
     formula: 'A · [x, y, z]ᵀ = B',
     fields: [
-      MathFieldSpec.text(key: 'row1', label: 'Eq 1: a₁, b₁, c₁, d₁', defaultValue: '2, 1, -1, 8'),
-      MathFieldSpec.text(key: 'row2', label: 'Eq 2: a₂, b₂, c₂, d₂', defaultValue: '-3, -1, 2, -11'),
-      MathFieldSpec.text(key: 'row3', label: 'Eq 3: a₃, b₃, c₃, d₃', defaultValue: '-2, 1, 2, -3'),
+      MathFieldSpec.text(
+        key: 'row1',
+        label: 'Eq 1: a₁, b₁, c₁, d₁',
+        defaultValue: '2, 1, -1, 8',
+      ),
+      MathFieldSpec.text(
+        key: 'row2',
+        label: 'Eq 2: a₂, b₂, c₂, d₂',
+        defaultValue: '-3, -1, 2, -11',
+      ),
+      MathFieldSpec.text(
+        key: 'row3',
+        label: 'Eq 3: a₃, b₃, c₃, d₃',
+        defaultValue: '-2, 1, 2, -3',
+      ),
     ],
     compute: (v) {
       List<double> parseRow4(String key, String label) {
@@ -125,7 +161,8 @@ final List<MathToolSpec> linearAlgebraSpecs = [
       final z = res['z'] as double;
       return MathToolOutput(
         primaryLabel: 'Unique Solution (x, y, z)',
-        primaryValue: '(${MathToolSpec.fmt(x)}, ${MathToolSpec.fmt(y)}, ${MathToolSpec.fmt(z)})',
+        primaryValue:
+            '(${MathToolSpec.fmt(x)}, ${MathToolSpec.fmt(y)}, ${MathToolSpec.fmt(z)})',
         stats: [
           MathStatItem('x', MathToolSpec.fmt(x), highlighted: true),
           MathStatItem('y', MathToolSpec.fmt(y), highlighted: true),
@@ -145,8 +182,16 @@ final List<MathToolSpec> linearAlgebraSpecs = [
     keywords: ['matrix', 'multiply', 'addition', 'transpose', '2x2'],
     formula: '(AB)ᵢⱼ = Σ Aᵢₖ · Bₖⱼ',
     fields: [
-      MathFieldSpec.text(key: 'matA', label: 'Matrix A (a₁₁, a₁₂, a₂₁, a₂₂)', defaultValue: '1, 2, 3, 4'),
-      MathFieldSpec.text(key: 'matB', label: 'Matrix B (b₁₁, b₁₂, b₂₁, b₂₂)', defaultValue: '5, 6, 7, 8'),
+      MathFieldSpec.text(
+        key: 'matA',
+        label: 'Matrix A (a₁₁, a₁₂, a₂₁, a₂₂)',
+        defaultValue: '1, 2, 3, 4',
+      ),
+      MathFieldSpec.text(
+        key: 'matB',
+        label: 'Matrix B (b₁₁, b₁₂, b₂₁, b₂₂)',
+        defaultValue: '5, 6, 7, 8',
+      ),
     ],
     compute: (v) {
       List<double> parse4(String key, String label) {
@@ -176,7 +221,8 @@ final List<MathToolSpec> linearAlgebraSpecs = [
       return MathToolOutput(
         primaryLabel: 'Product A × B',
         primaryValue: res['abString'] as String,
-        details: 'Product B × A:\n${res['baString']}\n\nA + B:\n${res['sumString']}\n\nA - B:\n${res['diffString']}\n\nTranspose Aᵀ:\n${res['transposeAString']}',
+        details:
+            'Product B × A:\n${res['baString']}\n\nA + B:\n${res['sumString']}\n\nA - B:\n${res['diffString']}\n\nTranspose Aᵀ:\n${res['transposeAString']}',
       );
     },
   ),
@@ -204,34 +250,60 @@ final List<MathToolSpec> linearAlgebraSpecs = [
         key: 'first',
         label: 'X Component',
         defaultValue: '3',
-        dynamicLabel: (v) => v['mode'] == 'toCartesian' ? 'Magnitude r' : 'X Component',
+        dynamicLabel: (v) =>
+            v['mode'] == 'toCartesian' ? 'Magnitude r' : 'X Component',
       ),
       MathFieldSpec.number(
         key: 'second',
         label: 'Y Component',
         defaultValue: '4',
-        dynamicLabel: (v) => v['mode'] == 'toCartesian' ? 'Angle θ (degrees)' : 'Y Component',
+        dynamicLabel: (v) =>
+            v['mode'] == 'toCartesian' ? 'Angle θ (degrees)' : 'Y Component',
       ),
     ],
     compute: (v) {
       final mode = v['mode'] ?? 'toPolar';
-      final f1 = MathToolSpec.reqNum(v, 'first', mode == 'toCartesian' ? 'Magnitude' : 'X');
-      final f2 = MathToolSpec.reqNum(v, 'second', mode == 'toCartesian' ? 'Angle θ' : 'Y');
-      final res = LinearAlgebraExtendedEngine.vector2DPolar(mode: mode, first: f1, second: f2);
+      final f1 = MathToolSpec.reqNum(
+        v,
+        'first',
+        mode == 'toCartesian' ? 'Magnitude' : 'X',
+      );
+      final f2 = MathToolSpec.reqNum(
+        v,
+        'second',
+        mode == 'toCartesian' ? 'Angle θ' : 'Y',
+      );
+      final res = LinearAlgebraExtendedEngine.vector2DPolar(
+        mode: mode,
+        first: f1,
+        second: f2,
+      );
       final x = res['x'] as double;
       final y = res['y'] as double;
       final r = res['magnitude'] as double;
       final deg = res['angleDeg'] as double;
       return MathToolOutput(
-        primaryLabel: mode == 'toPolar' ? 'Polar Form (r, θ)' : 'Cartesian Form (x, y)',
+        primaryLabel: mode == 'toPolar'
+            ? 'Polar Form (r, θ)'
+            : 'Cartesian Form (x, y)',
         primaryValue: mode == 'toPolar'
             ? 'r = ${MathToolSpec.fmt(r)}, θ = ${MathToolSpec.fmt(deg)}°'
             : '(${MathToolSpec.fmt(x)}, ${MathToolSpec.fmt(y)})',
         stats: [
           MathStatItem('Magnitude ||v||', MathToolSpec.fmt(r)),
-          MathStatItem('Angle θ (rad)', MathToolSpec.fmt(res['angleRad'] as double), unit: 'rad'),
-          MathStatItem('Unit Vector û', '(${MathToolSpec.fmt(res['unitX'] as double, decimals: 4)}, ${MathToolSpec.fmt(res['unitY'] as double, decimals: 4)})'),
-          MathStatItem('Left Normal (-y, x)', '(${MathToolSpec.fmt(res['normalX'] as double)}, ${MathToolSpec.fmt(res['normalY'] as double)})'),
+          MathStatItem(
+            'Angle θ (rad)',
+            MathToolSpec.fmt(res['angleRad'] as double),
+            unit: 'rad',
+          ),
+          MathStatItem(
+            'Unit Vector û',
+            '(${MathToolSpec.fmt(res['unitX'] as double, decimals: 4)}, ${MathToolSpec.fmt(res['unitY'] as double, decimals: 4)})',
+          ),
+          MathStatItem(
+            'Left Normal (-y, x)',
+            '(${MathToolSpec.fmt(res['normalX'] as double)}, ${MathToolSpec.fmt(res['normalY'] as double)})',
+          ),
         ],
       );
     },
@@ -244,17 +316,44 @@ final List<MathToolSpec> linearAlgebraSpecs = [
     description: 'Computes u · (v × w), parallelepiped/tetrahedron volume, and tests coplanarity.',
     icon: Icons.view_in_ar_outlined,
     subcategory: ToolSubcategory.linearAlgebra,
-    keywords: ['scalar triple product', 'coplanar', 'volume', 'parallelepiped', '3d vectors'],
+    keywords: [
+      'scalar triple product',
+      'coplanar',
+      'volume',
+      'parallelepiped',
+      '3d vectors',
+    ],
     formula: 'V = |u · (v × w)|  |  Coplanar ⟺ V = 0',
     fields: [
-      MathFieldSpec.text(key: 'u', label: 'Vector u (x, y, z)', defaultValue: '1, 2, 3'),
-      MathFieldSpec.text(key: 'v', label: 'Vector v (x, y, z)', defaultValue: '4, 5, 6'),
-      MathFieldSpec.text(key: 'w', label: 'Vector w (x, y, z)', defaultValue: '7, 8, 10'),
+      MathFieldSpec.text(
+        key: 'u',
+        label: 'Vector u (x, y, z)',
+        defaultValue: '1, 2, 3',
+      ),
+      MathFieldSpec.text(
+        key: 'v',
+        label: 'Vector v (x, y, z)',
+        defaultValue: '4, 5, 6',
+      ),
+      MathFieldSpec.text(
+        key: 'w',
+        label: 'Vector w (x, y, z)',
+        defaultValue: '7, 8, 10',
+      ),
     ],
     compute: (v) {
-      final u = LinearAlgebraExtendedEngine.parseVector3(v['u'] ?? '', name: 'Vector u');
-      final vecV = LinearAlgebraExtendedEngine.parseVector3(v['v'] ?? '', name: 'Vector v');
-      final w = LinearAlgebraExtendedEngine.parseVector3(v['w'] ?? '', name: 'Vector w');
+      final u = LinearAlgebraExtendedEngine.parseVector3(
+        v['u'] ?? '',
+        name: 'Vector u',
+      );
+      final vecV = LinearAlgebraExtendedEngine.parseVector3(
+        v['v'] ?? '',
+        name: 'Vector v',
+      );
+      final w = LinearAlgebraExtendedEngine.parseVector3(
+        v['w'] ?? '',
+        name: 'Vector w',
+      );
       final res = LinearAlgebraExtendedEngine.scalarTripleProduct(u, vecV, w);
       final triple = res['tripleProduct'] as double;
       final isCop = res['isCoplanar'] as bool;
@@ -263,11 +362,22 @@ final List<MathToolSpec> linearAlgebraSpecs = [
         primaryLabel: 'Scalar Triple Product',
         primaryValue: MathToolSpec.fmt(triple),
         secondaryLabel: 'Coplanarity',
-        secondaryValue: isCop ? 'Coplanar (Linearly Dependent)' : 'Non-Coplanar (3D Span)',
+        secondaryValue: isCop
+            ? 'Coplanar (Linearly Dependent)'
+            : 'Non-Coplanar (3D Span)',
         stats: [
-          MathStatItem('Parallelepiped Volume', MathToolSpec.fmt(res['parallelepipedVolume'] as double)),
-          MathStatItem('Tetrahedron Volume', MathToolSpec.fmt(res['tetrahedronVolume'] as double)),
-          MathStatItem('Cross (v × w)', '(${c.map(MathToolSpec.fmt).join(', ')})'),
+          MathStatItem(
+            'Parallelepiped Volume',
+            MathToolSpec.fmt(res['parallelepipedVolume'] as double),
+          ),
+          MathStatItem(
+            'Tetrahedron Volume',
+            MathToolSpec.fmt(res['tetrahedronVolume'] as double),
+          ),
+          MathStatItem(
+            'Cross (v × w)',
+            '(${c.map(MathToolSpec.fmt).join(', ')})',
+          ),
         ],
       );
     },
@@ -280,7 +390,13 @@ final List<MathToolSpec> linearAlgebraSpecs = [
     description: 'Computes Doolittle lower/upper triangular matrices L and U for A = LU.',
     icon: Icons.account_tree_outlined,
     subcategory: ToolSubcategory.linearAlgebra,
-    keywords: ['lu decomposition', 'triangular', 'doolittle', 'factorization', 'matrix'],
+    keywords: [
+      'lu decomposition',
+      'triangular',
+      'doolittle',
+      'factorization',
+      'matrix',
+    ],
     formula: 'A = L · U  (l₁₁ = l₂₂ = 1)',
     fields: [
       MathFieldSpec.number(key: 'a00', label: 'a₁₁', defaultValue: '4'),
@@ -312,7 +428,13 @@ final List<MathToolSpec> linearAlgebraSpecs = [
     description: 'Computes singular values σ₁, σ₂, spectral norm, and condition number κ(A) = σ₁/σ₂.',
     icon: Icons.stacked_line_chart_rounded,
     subcategory: ToolSubcategory.linearAlgebra,
-    keywords: ['svd', 'singular values', 'condition number', 'spectral norm', 'stability'],
+    keywords: [
+      'svd',
+      'singular values',
+      'condition number',
+      'spectral norm',
+      'stability',
+    ],
     formula: 'σᵢ = √λᵢ(AᵀA),  κ₂(A) = σ₁ / σ₂',
     fields: [
       MathFieldSpec.number(key: 'a', label: 'a₁₁', defaultValue: '3'),
@@ -332,11 +454,23 @@ final List<MathToolSpec> linearAlgebraSpecs = [
         primaryLabel: 'Condition Number κ(A)',
         primaryValue: cond.isFinite ? MathToolSpec.fmt(cond) : '∞ (Singular)',
         secondaryLabel: 'Numerical Conditioning',
-        secondaryValue: (res['isWellConditioned'] as bool) ? 'Well-Conditioned (< 100)' : 'Ill-Conditioned / Sensitive',
+        secondaryValue: (res['isWellConditioned'] as bool)
+            ? 'Well-Conditioned (< 100)'
+            : 'Ill-Conditioned / Sensitive',
         stats: [
-          MathStatItem('Largest Singular Value σ₁', MathToolSpec.fmt(res['sigma1'] as double), highlighted: true),
-          MathStatItem('Smallest Singular Value σ₂', MathToolSpec.fmt(res['sigma2'] as double)),
-          MathStatItem('Frobenius Norm ||A||_F', MathToolSpec.fmt(res['frobeniusNorm'] as double)),
+          MathStatItem(
+            'Largest Singular Value σ₁',
+            MathToolSpec.fmt(res['sigma1'] as double),
+            highlighted: true,
+          ),
+          MathStatItem(
+            'Smallest Singular Value σ₂',
+            MathToolSpec.fmt(res['sigma2'] as double),
+          ),
+          MathStatItem(
+            'Frobenius Norm ||A||_F',
+            MathToolSpec.fmt(res['frobeniusNorm'] as double),
+          ),
         ],
       );
     },

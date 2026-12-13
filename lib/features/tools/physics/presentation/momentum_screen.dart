@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class MomentumScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _MomentumScreenState extends ConsumerState<MomentumScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _mass = data['mass']?.toString() ?? '1500.0';
         _velocity = data['velocity']?.toString() ?? '20.0';
       } catch (_) {}
@@ -57,12 +60,14 @@ class _MomentumScreenState extends ConsumerState<MomentumScreen> {
       });
 
       final stateJson = jsonEncode({'mass': _mass, 'velocity': _velocity});
-      ref.read(historyProvider.notifier).add(
-        'Momentum: $_mass kg × $_velocity m/s',
-        '${p.toStringAsFixed(2)} kg·m/s',
-        toolRoute: '/tools/physics/momentum',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Momentum: $_mass kg × $_velocity m/s',
+            '${p.toStringAsFixed(2)} kg·m/s',
+            toolRoute: '/tools/physics/momentum',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _momentum = null;
@@ -124,7 +129,8 @@ class _MomentumScreenState extends ConsumerState<MomentumScreen> {
             secondaryLabel: 'Newton-seconds',
             secondaryValue: '${_momentum!.toStringAsFixed(2)} N·s',
             formula: 'p = m × v',
-            substitution: 'p = $_mass kg × $_velocity m/s = ${_momentum!.toStringAsFixed(2)} kg·m/s',
+            substitution:
+                'p = $_mass kg × $_velocity m/s = ${_momentum!.toStringAsFixed(2)} kg·m/s',
           ),
         ],
       ],

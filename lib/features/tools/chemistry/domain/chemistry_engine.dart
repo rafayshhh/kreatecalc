@@ -108,8 +108,16 @@ class ChemistryEngine {
   /// Normalizes unicode subscripts (e.g. H₂O -> H2O)
   static String normalizeSubscripts(String input) {
     const subscripts = {
-      '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4',
-      '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9',
+      '₀': '0',
+      '₁': '1',
+      '₂': '2',
+      '₃': '3',
+      '₄': '4',
+      '₅': '5',
+      '₆': '6',
+      '₇': '7',
+      '₈': '8',
+      '₉': '9',
     };
     var result = input;
     subscripts.forEach((sub, digit) {
@@ -179,7 +187,8 @@ class ChemistryEngine {
           final sub = parseGroup(expectedClosingBracket: closingBracket);
           int multiplier = 1;
           final numStart = index;
-          while (index < formula.length && RegExp(r'[0-9]').hasMatch(formula[index])) {
+          while (index < formula.length &&
+              RegExp(r'[0-9]').hasMatch(formula[index])) {
             index++;
           }
           if (index > numStart) {
@@ -190,20 +199,24 @@ class ChemistryEngine {
           });
         } else if (ch == ')' || ch == ']' || ch == '}') {
           if (expectedClosingBracket == null || ch != expectedClosingBracket) {
-            throw ArgumentError('Unmatched closing bracket "$ch" in formula: $rawFormula');
+            throw ArgumentError(
+              'Unmatched closing bracket "$ch" in formula: $rawFormula',
+            );
           }
           index++;
           return groupCounts;
         } else if (RegExp(r'[A-Z]').hasMatch(ch)) {
           final symStart = index;
           index++;
-          while (index < formula.length && RegExp(r'[a-z]').hasMatch(formula[index])) {
+          while (index < formula.length &&
+              RegExp(r'[a-z]').hasMatch(formula[index])) {
             index++;
           }
           final symbol = formula.substring(symStart, index);
           int count = 1;
           final numStart = index;
-          while (index < formula.length && RegExp(r'[0-9]').hasMatch(formula[index])) {
+          while (index < formula.length &&
+              RegExp(r'[0-9]').hasMatch(formula[index])) {
             index++;
           }
           if (index > numStart) {
@@ -213,12 +226,16 @@ class ChemistryEngine {
         } else if (ch == ' ' || ch == '\t') {
           index++;
         } else {
-          throw ArgumentError('Unexpected character "$ch" in formula: $rawFormula');
+          throw ArgumentError(
+            'Unexpected character "$ch" in formula: $rawFormula',
+          );
         }
       }
 
       if (expectedClosingBracket != null) {
-        throw ArgumentError('Unclosed bracket "$expectedClosingBracket" in formula: $rawFormula');
+        throw ArgumentError(
+          'Unclosed bracket "$expectedClosingBracket" in formula: $rawFormula',
+        );
       }
 
       return groupCounts;
@@ -230,37 +247,57 @@ class ChemistryEngine {
   /// Dilution: M1 * V1 = M2 * V2
   static double calculateDilutionV1(double m1, double m2, double v2) {
     if (m1 <= 0) throw ArgumentError('Stock concentration M1 must be positive');
-    if (m2 <= 0) throw ArgumentError('Target concentration M2 must be positive');
+    if (m2 <= 0)
+      throw ArgumentError('Target concentration M2 must be positive');
     if (v2 <= 0) throw ArgumentError('Target volume V2 must be positive');
     return (m2 * v2) / m1;
   }
 
   /// Ideal Gas Volume (L) given pressure (kPa), moles (mol), and temperature (K)
-  static double calculateIdealGasVolume(double pKpa, double nMol, double tKelvin) {
+  static double calculateIdealGasVolume(
+    double pKpa,
+    double nMol,
+    double tKelvin,
+  ) {
     if (pKpa <= 0) throw ArgumentError('Pressure must be positive');
     if (nMol <= 0) throw ArgumentError('Moles must be positive');
-    if (tKelvin <= 0) throw ArgumentError('Temperature in Kelvin must be positive');
+    if (tKelvin <= 0)
+      throw ArgumentError('Temperature in Kelvin must be positive');
     return (nMol * rGasConstant * tKelvin) / pKpa;
   }
 
   /// Ideal Gas Pressure (kPa)
-  static double calculateIdealGasPressure(double vLiters, double nMol, double tKelvin) {
+  static double calculateIdealGasPressure(
+    double vLiters,
+    double nMol,
+    double tKelvin,
+  ) {
     if (vLiters <= 0) throw ArgumentError('Volume must be positive');
     if (nMol <= 0) throw ArgumentError('Moles must be positive');
-    if (tKelvin <= 0) throw ArgumentError('Temperature in Kelvin must be positive');
+    if (tKelvin <= 0)
+      throw ArgumentError('Temperature in Kelvin must be positive');
     return (nMol * rGasConstant * tKelvin) / vLiters;
   }
 
   /// Ideal Gas Moles (mol)
-  static double calculateIdealGasMoles(double pKpa, double vLiters, double tKelvin) {
+  static double calculateIdealGasMoles(
+    double pKpa,
+    double vLiters,
+    double tKelvin,
+  ) {
     if (pKpa <= 0) throw ArgumentError('Pressure must be positive');
     if (vLiters <= 0) throw ArgumentError('Volume must be positive');
-    if (tKelvin <= 0) throw ArgumentError('Temperature in Kelvin must be positive');
+    if (tKelvin <= 0)
+      throw ArgumentError('Temperature in Kelvin must be positive');
     return (pKpa * vLiters) / (rGasConstant * tKelvin);
   }
 
   /// Ideal Gas Temperature (K)
-  static double calculateIdealGasTemperature(double pKpa, double vLiters, double nMol) {
+  static double calculateIdealGasTemperature(
+    double pKpa,
+    double vLiters,
+    double nMol,
+  ) {
     if (pKpa <= 0) throw ArgumentError('Pressure must be positive');
     if (vLiters <= 0) throw ArgumentError('Volume must be positive');
     if (nMol <= 0) throw ArgumentError('Moles must be positive');
@@ -278,8 +315,12 @@ class ChemistryEngine {
   }
 
   /// Molarity & Concentrations
-  static double calculateMolesFromMolarity(double molarity, double volumeLiters) {
-    if (molarity < 0 || volumeLiters < 0) throw ArgumentError('Values cannot be negative');
+  static double calculateMolesFromMolarity(
+    double molarity,
+    double volumeLiters,
+  ) {
+    if (molarity < 0 || volumeLiters < 0)
+      throw ArgumentError('Values cannot be negative');
     return molarity * volumeLiters;
   }
 
@@ -295,8 +336,12 @@ class ChemistryEngine {
     return moles / volumeLiters;
   }
 
-  static double calculateMassPercentage(double soluteMass, double totalSolutionMass) {
-    if (totalSolutionMass <= 0) throw ArgumentError('Total mass must be positive');
+  static double calculateMassPercentage(
+    double soluteMass,
+    double totalSolutionMass,
+  ) {
+    if (totalSolutionMass <= 0)
+      throw ArgumentError('Total mass must be positive');
     if (soluteMass < 0) throw ArgumentError('Solute mass cannot be negative');
     return (soluteMass / totalSolutionMass) * 100.0;
   }

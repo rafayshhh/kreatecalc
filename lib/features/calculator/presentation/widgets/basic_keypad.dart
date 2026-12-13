@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_calculator_button.dart';
 import '../../providers/calculator_provider.dart';
@@ -7,11 +8,7 @@ class BasicKeypad extends StatelessWidget {
   final CalculatorState state;
   final CalculatorNotifier notifier;
 
-  const BasicKeypad({
-    super.key,
-    required this.state,
-    required this.notifier,
-  });
+  const BasicKeypad({super.key, required this.state, required this.notifier});
 
   @override
   Widget build(BuildContext context) {

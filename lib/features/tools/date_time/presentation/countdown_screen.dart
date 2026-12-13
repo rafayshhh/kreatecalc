@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,7 +7,8 @@ import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class CountdownScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -24,8 +26,10 @@ class _CountdownScreenState extends ConsumerState<CountdownScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
-        if (data['targetDate'] != null) _targetDate = DateTime.parse(data['targetDate']);
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        if (data['targetDate'] != null)
+          _targetDate = DateTime.parse(data['targetDate']);
       } catch (_) {}
     }
   }
@@ -53,15 +57,27 @@ class _CountdownScreenState extends ConsumerState<CountdownScreen> {
     return ToolPageScaffold(
       toolId: 'countdown',
       title: 'Event Countdown',
-      description: 'Compute precise remaining time until target events or deadlines.',
+      description:
+          'Compute precise remaining time until target events or deadlines.',
       icon: Icons.hourglass_bottom_rounded,
       onBack: () => context.safeBackFromUri(),
-      onRefresh: () => setState(() => _targetDate = DateTime.now().add(const Duration(days: 100))),
+      onRefresh: () => setState(
+        () => _targetDate = DateTime.now().add(const Duration(days: 100)),
+      ),
       inputs: [
         ListTile(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Colors.white24)),
-          title: const Text('Target Event Date', style: TextStyle(fontSize: 12, color: Colors.grey)),
-          subtitle: Text('${_targetDate.year}-${_targetDate.month.toString().padLeft(2, '0')}-${_targetDate.day.toString().padLeft(2, '0')}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Colors.white24),
+          ),
+          title: const Text(
+            'Target Event Date',
+            style: TextStyle(fontSize: 12, color: Colors.grey),
+          ),
+          subtitle: Text(
+            '${_targetDate.year}-${_targetDate.month.toString().padLeft(2, '0')}-${_targetDate.day.toString().padLeft(2, '0')}',
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          ),
           trailing: const Icon(Icons.event_repeat_rounded),
           onTap: _selectTargetDate,
         ),
@@ -76,9 +92,15 @@ class _CountdownScreenState extends ConsumerState<CountdownScreen> {
           substitution: '$days days, $hours hours remaining',
         ),
         const SizedBox(height: KSpacing.md),
-        KStatRow(label: 'Total Hours Remaining', value: '${diff.inHours} hours'),
+        KStatRow(
+          label: 'Total Hours Remaining',
+          value: '${diff.inHours} hours',
+        ),
         const SizedBox(height: KSpacing.xs),
-        KStatRow(label: 'Total Minutes Remaining', value: '${diff.inMinutes} minutes'),
+        KStatRow(
+          label: 'Total Minutes Remaining',
+          value: '${diff.inMinutes} minutes',
+        ),
       ],
     );
   }

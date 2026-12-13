@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 enum GasLawMode { boyle, charles, gayLussac, avogadro }
 
@@ -40,9 +42,13 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         if (data['mode'] != null) {
-          _mode = GasLawMode.values.firstWhere((e) => e.name == data['mode'], orElse: () => GasLawMode.boyle);
+          _mode = GasLawMode.values.firstWhere(
+            (e) => e.name == data['mode'],
+            orElse: () => GasLawMode.boyle,
+          );
         }
         _p1 = data['p1']?.toString() ?? '101.325';
         _v1 = data['v1']?.toString() ?? '2.0';
@@ -70,7 +76,8 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
         final v1 = double.parse(_v1);
         final t1 = double.parse(_t1);
         final t2 = double.parse(_t2);
-        if (t1 <= 0 || t2 <= 0) throw ArgumentError('Temperatures must be positive Kelvin');
+        if (t1 <= 0 || t2 <= 0)
+          throw ArgumentError('Temperatures must be positive Kelvin');
         final v2 = (v1 * t2) / t1;
         setState(() {
           _error = null;
@@ -80,7 +87,8 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
         final p1 = double.parse(_p1);
         final t1 = double.parse(_t1);
         final t2 = double.parse(_t2);
-        if (t1 <= 0 || t2 <= 0) throw ArgumentError('Temperatures must be positive Kelvin');
+        if (t1 <= 0 || t2 <= 0)
+          throw ArgumentError('Temperatures must be positive Kelvin');
         final p2 = (p1 * t2) / t1;
         setState(() {
           _error = null;
@@ -105,12 +113,14 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
         't2': _t2,
       });
 
-      ref.read(historyProvider.notifier).add(
-        'Gas Law: ${_mode.name.toUpperCase()}',
-        '${_result!.toStringAsFixed(2)}',
-        toolRoute: '/tools/chemistry/gas_laws',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Gas Law: ${_mode.name.toUpperCase()}',
+            '${_result!.toStringAsFixed(2)}',
+            toolRoute: '/tools/chemistry/gas_laws',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -133,15 +143,20 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final resultLabel = _mode == GasLawMode.boyle || _mode == GasLawMode.gayLussac
+    final resultLabel =
+        _mode == GasLawMode.boyle || _mode == GasLawMode.gayLussac
         ? 'Final Pressure (P₂)'
         : 'Final Volume (V₂)';
-    final resultUnit = _mode == GasLawMode.boyle || _mode == GasLawMode.gayLussac ? 'kPa' : 'L';
+    final resultUnit =
+        _mode == GasLawMode.boyle || _mode == GasLawMode.gayLussac
+        ? 'kPa'
+        : 'L';
 
     return ToolPageScaffold(
       toolId: 'gas_laws',
       title: 'Gas Laws Calculator',
-      description: 'Compute isobaric, isochoric, and isothermal gas state transitions.',
+      description:
+          'Compute isobaric, isochoric, and isothermal gas state transitions.',
       icon: Icons.compress_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -150,7 +165,10 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
           segments: const [
             ButtonSegment(value: GasLawMode.boyle, label: Text('Boyle')),
             ButtonSegment(value: GasLawMode.charles, label: Text('Charles')),
-            ButtonSegment(value: GasLawMode.gayLussac, label: Text('Gay-Lussac')),
+            ButtonSegment(
+              value: GasLawMode.gayLussac,
+              label: Text('Gay-Lussac'),
+            ),
           ],
           selected: {_mode},
           onSelectionChanged: (s) {
@@ -273,8 +291,11 @@ class _GasLawScreenState extends ConsumerState<GasLawScreen> {
           ResultDisplayCard(
             label: resultLabel,
             value: '${_result!.toStringAsFixed(2)} $resultUnit',
-            formula: _mode == GasLawMode.boyle ? 'P₂ = (P₁ × V₁) / V₂' : 'V₂ = (V₁ × T₂) / T₁',
-            substitution: '$resultLabel = ${_result!.toStringAsFixed(2)} $resultUnit',
+            formula: _mode == GasLawMode.boyle
+                ? 'P₂ = (P₁ × V₁) / V₂'
+                : 'V₂ = (V₁ × T₂) / T₁',
+            substitution:
+                '$resultLabel = ${_result!.toStringAsFixed(2)} $resultUnit',
           ),
         ],
       ],

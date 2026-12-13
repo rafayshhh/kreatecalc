@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,17 +10,20 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class CompoundInterestScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const CompoundInterestScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<CompoundInterestScreen> createState() => _CompoundInterestScreenState();
+  ConsumerState<CompoundInterestScreen> createState() =>
+      _CompoundInterestScreenState();
 }
 
-class _CompoundInterestScreenState extends ConsumerState<CompoundInterestScreen> {
+class _CompoundInterestScreenState
+    extends ConsumerState<CompoundInterestScreen> {
   String _principal = '10000.0';
   String _rate = '7.0';
   String _years = '10.0';
@@ -57,13 +61,20 @@ class _CompoundInterestScreenState extends ConsumerState<CompoundInterestScreen>
         _result = res;
       });
 
-      final stateJson = jsonEncode({'principal': _principal, 'rate': _rate, 'years': _years, 'freq': _compoundsPerYear});
-      ref.read(historyProvider.notifier).add(
-        'Compound Interest: \$$_principal @ $_rate% for $_years yrs',
-        '\$${(res['futureValue'] as double).toStringAsFixed(2)}',
-        toolRoute: '/tools/finance/compound_interest',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'principal': _principal,
+        'rate': _rate,
+        'years': _years,
+        'freq': _compoundsPerYear,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Compound Interest: \$$_principal @ $_rate% for $_years yrs',
+            '\$${(res['futureValue'] as double).toStringAsFixed(2)}',
+            toolRoute: '/tools/finance/compound_interest',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -87,14 +98,16 @@ class _CompoundInterestScreenState extends ConsumerState<CompoundInterestScreen>
     return ToolPageScaffold(
       toolId: 'compound_interest',
       title: 'Compound Interest',
-      description: 'Compute compound interest accrual and future investment balances.',
+      description:
+          'Compute compound interest accrual and future investment balances.',
       icon: Icons.trending_up_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
           formula: 'A = P × (1 + r/n)^(nt)',
-          description: 'Future balance with interest compounded n times per year.',
+          description:
+              'Future balance with interest compounded n times per year.',
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
@@ -133,11 +146,14 @@ class _CompoundInterestScreenState extends ConsumerState<CompoundInterestScreen>
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Future Value (A)',
-            value: '\$${(_result!['futureValue'] as double).toStringAsFixed(2)}',
+            value:
+                '\$${(_result!['futureValue'] as double).toStringAsFixed(2)}',
             secondaryLabel: 'Total Interest Earned',
-            secondaryValue: '\$${(_result!['totalInterest'] as double).toStringAsFixed(2)}',
+            secondaryValue:
+                '\$${(_result!['totalInterest'] as double).toStringAsFixed(2)}',
             formula: 'A = P × (1 + r/n)^(nt)',
-            substitution: '\$$_principal @ $_rate% for $_years yrs = \$${(_result!['futureValue'] as double).toStringAsFixed(2)}',
+            substitution:
+                '\$$_principal @ $_rate% for $_years yrs = \$${(_result!['futureValue'] as double).toStringAsFixed(2)}',
           ),
         ],
       ],

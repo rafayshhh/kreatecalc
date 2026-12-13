@@ -54,11 +54,12 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
 
   String _breadcrumbForPath(String uriPath) {
     if (uriPath == '/' || uriPath.isEmpty) {
-      return 'Calculator / Scientific Studio';
+      return 'KreateCalc+ / Scientific Studio';
     }
-    if (uriPath == '/calculator/graph') return 'Calculator / 2D Grapher';
-    if (uriPath == '/calculator/equation') return 'Calculator / Equation Solver';
-    if (uriPath == '/calculator/table') return 'Calculator / Function Table';
+    if (uriPath == '/calculator/graph') return 'KreateCalc+ / 2D Grapher';
+    if (uriPath == '/calculator/equation')
+      return 'KreateCalc+ / Equation Solver';
+    if (uriPath == '/calculator/table') return 'KreateCalc+ / Function Table';
     if (uriPath == '/tools') return 'Tools / Toolbox Hub';
     if (uriPath == '/tools/directory' || uriPath == '/tools/all') {
       return 'Tools / All ${ToolsRegistry.allTools.length} Tools';
@@ -88,8 +89,9 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
       return 'Tools / Unit Matrix';
     }
     if (uriPath.startsWith('/tools/')) {
-      final match =
-          ToolsRegistry.allTools.where((t) => t.route == uriPath).firstOrNull;
+      final match = ToolsRegistry.allTools
+          .where((t) => t.route == uriPath)
+          .firstOrNull;
       if (match != null) {
         return '${match.category.displayName} / ${match.title}';
       }
@@ -99,7 +101,7 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
     if (uriPath == '/settings/about') return 'System / About';
     if (uriPath == '/settings/support') return 'System / Support';
     if (uriPath.startsWith('/settings')) return 'System / Preferences';
-    return 'Calculator';
+    return 'KreateCalc+';
   }
 
   @override
@@ -108,18 +110,19 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
     final currentUri = widget.currentPath.isNotEmpty
         ? widget.currentPath
         : (GoRouter.maybeOf(context)
-                ?.routerDelegate
-                .currentConfiguration
-                .uri
-                .path ??
-            '/');
+                  ?.routerDelegate
+                  .currentConfiguration
+                  .uri
+                  .path ??
+              '/');
     final calcState = ref.watch(calculatorProvider);
     final activeColorTheme = ref.watch(colorThemeProvider);
     final history = ref.watch(historyProvider);
     final favorites = ref.watch(favoritesProvider);
 
-    final sidebarWidth =
-        widget.isCompactViewport ? 268.0 : (_sidebarCollapsed ? 76.0 : 252.0);
+    final sidebarWidth = widget.isCompactViewport
+        ? 268.0
+        : (_sidebarCollapsed ? 76.0 : 252.0);
     final collapsed = !widget.isCompactViewport && _sidebarCollapsed;
 
     final sidebarContent = Container(
@@ -163,7 +166,7 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'CALCULATOR',
+                                  'KREATECALC+',
                                   style: TextStyle(
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w900,
@@ -191,8 +194,7 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                   ),
                 if (!widget.isCompactViewport)
                   IconButton(
-                    tooltip:
-                        collapsed ? 'Expand sidebar' : 'Collapse sidebar',
+                    tooltip: collapsed ? 'Expand sidebar' : 'Collapse sidebar',
                     icon: Icon(
                       collapsed
                           ? Icons.keyboard_double_arrow_right_rounded
@@ -221,7 +223,8 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                   selectedIcon: Icons.calculate_rounded,
                   label: 'Scientific Studio',
                   collapsed: collapsed,
-                  isSelected: currentUri == '/' ||
+                  isSelected:
+                      currentUri == '/' ||
                       currentUri.startsWith('/calculator/'),
                   onTap: () {
                     _navigateBranch(0, initialLocation: true);
@@ -257,9 +260,11 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                   selectedIcon: Icons.swap_horiz_rounded,
                   label: 'Unit Converter',
                   collapsed: collapsed,
-                  isSelected:
-                      currentUri.startsWith('/tools/conversion/unit_converter'),
-                  onTap: () => _navigatePath('/tools/conversion/unit_converter'),
+                  isSelected: currentUri.startsWith(
+                    '/tools/conversion/unit_converter',
+                  ),
+                  onTap: () =>
+                      _navigatePath('/tools/conversion/unit_converter'),
                 ),
                 const SizedBox(height: 4),
                 _SidebarNavTile(
@@ -279,7 +284,10 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
 
                 if (!collapsed && favorites.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  const _SectionLabel(label: 'PINNED FAVORITES', collapsed: false),
+                  const _SectionLabel(
+                    label: 'PINNED FAVORITES',
+                    collapsed: false,
+                  ),
                   ...favorites.take(5).map((toolId) {
                     final tool = ToolsRegistry.getToolById(toolId);
                     if (tool == null) return const SizedBox.shrink();
@@ -300,23 +308,26 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                 const SizedBox(height: 16),
                 _SectionLabel(label: 'CATEGORIES', collapsed: collapsed),
                 ...ToolCategory.values
-                    .where((c) => ToolsRegistry.getToolsByCategory(c).isNotEmpty)
+                    .where(
+                      (c) => ToolsRegistry.getToolsByCategory(c).isNotEmpty,
+                    )
                     .map((cat) {
-                  final count = ToolsRegistry.getToolsByCategory(cat).length;
-                  final path = '/tools/category/${cat.name}';
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 3),
-                    child: _SidebarNavTile(
-                      icon: cat.icon,
-                      selectedIcon: cat.icon,
-                      label: cat.displayName,
-                      badge: '$count',
-                      collapsed: collapsed,
-                      isSelected: currentUri == path,
-                      onTap: () => _navigatePath(path),
-                    ),
-                  );
-                }),
+                      final count = ToolsRegistry.getToolsByCategory(cat)
+                          .length;
+                      final path = '/tools/category/${cat.name}';
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 3),
+                        child: _SidebarNavTile(
+                          icon: cat.icon,
+                          selectedIcon: cat.icon,
+                          label: cat.displayName,
+                          badge: '$count',
+                          collapsed: collapsed,
+                          isSelected: currentUri == path,
+                          onTap: () => _navigatePath(path),
+                        ),
+                      );
+                    }),
               ],
             ),
           ),
@@ -451,7 +462,9 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                                 decoration: BoxDecoration(
                                   color: palette.inputBg,
                                   borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: palette.glassBorder),
+                                  border: Border.all(
+                                    color: palette.glassBorder,
+                                  ),
                                 ),
                                 child: Row(
                                   children: [
@@ -509,8 +522,8 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                               calcState.angleMode == AngleMode.degrees
                                   ? 'DEG'
                                   : calcState.angleMode == AngleMode.radians
-                                      ? 'RAD'
-                                      : 'GRAD',
+                                  ? 'RAD'
+                                  : 'GRAD',
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
@@ -527,39 +540,52 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                       if (!widget.isCompactViewport)
                         Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: [
-                            (KColorTheme.kreateBlue, const Color(0xFF00E5FF), 'Electric Cyan'),
-                            (KColorTheme.emeraldGreen, const Color(0xFF00E676), 'Emerald Mint'),
-                            (KColorTheme.royalPurple, const Color(0xFFB388FF), 'Royal Violet'),
-                          ].map((item) {
-                            final selected = activeColorTheme == item.$1;
-                            return Padding(
-                              padding: const EdgeInsets.only(right: 6),
-                              child: Tooltip(
-                                message: item.$3,
-                                child: InkWell(
-                                  onTap: () => ref
-                                      .read(colorThemeProvider.notifier)
-                                      .setColorTheme(item.$1),
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: Container(
-                                    width: 18,
-                                    height: 18,
-                                    decoration: BoxDecoration(
-                                      color: item.$2,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: selected
-                                            ? palette.textPrimary
-                                            : Colors.transparent,
-                                        width: 2,
+                          children:
+                              [
+                                (
+                                  KColorTheme.kreateBlue,
+                                  const Color(0xFF00E5FF),
+                                  'Electric Cyan',
+                                ),
+                                (
+                                  KColorTheme.emeraldGreen,
+                                  const Color(0xFF00E676),
+                                  'Emerald Mint',
+                                ),
+                                (
+                                  KColorTheme.royalPurple,
+                                  const Color(0xFFB388FF),
+                                  'Royal Violet',
+                                ),
+                              ].map((item) {
+                                final selected = activeColorTheme == item.$1;
+                                return Padding(
+                                  padding: const EdgeInsets.only(right: 6),
+                                  child: Tooltip(
+                                    message: item.$3,
+                                    child: InkWell(
+                                      onTap: () => ref
+                                          .read(colorThemeProvider.notifier)
+                                          .setColorTheme(item.$1),
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Container(
+                                        width: 18,
+                                        height: 18,
+                                        decoration: BoxDecoration(
+                                          color: item.$2,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: selected
+                                                ? palette.textPrimary
+                                                : Colors.transparent,
+                                            width: 2,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ),
-                            );
-                          }).toList(),
+                                );
+                              }).toList(),
                         ),
 
                       // Brightness Toggle
@@ -574,8 +600,8 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                         onPressed: () {
                           final currentMode =
                               Theme.of(context).brightness == Brightness.dark
-                                  ? ThemeMode.light
-                                  : ThemeMode.dark;
+                              ? ThemeMode.light
+                              : ThemeMode.dark;
                           ref
                               .read(themeProvider.notifier)
                               .setThemeMode(currentMode);
@@ -640,7 +666,9 @@ class _WebDesktopShellState extends ConsumerState<WebDesktopShell> {
                                 _navigatePath(entry.toolRoute!);
                               }
                             } else {
-                              final calc = ref.read(calculatorProvider.notifier);
+                              final calc = ref.read(
+                                calculatorProvider.notifier,
+                              );
                               calc.setExpression(entry.expression);
                               calc.calculate();
                               _navigateBranch(0, initialLocation: true);
@@ -698,10 +726,7 @@ class _DockedHistoryPanel extends StatelessWidget {
                     ),
                   ),
                 ),
-                TextButton(
-                  onPressed: onOpenFull,
-                  child: const Text('All'),
-                ),
+                TextButton(onPressed: onOpenFull, child: const Text('All')),
                 IconButton(
                   tooltip: 'Close panel',
                   icon: const Icon(Icons.close_rounded, size: 18),
@@ -719,7 +744,10 @@ class _DockedHistoryPanel extends StatelessWidget {
                       child: Text(
                         'No calculations recorded yet.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: palette.textMuted, fontSize: 13),
+                        style: TextStyle(
+                          color: palette.textMuted,
+                          fontSize: 13,
+                        ),
                       ),
                     ),
                   )
@@ -735,7 +763,9 @@ class _DockedHistoryPanel extends StatelessWidget {
                         child: Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: palette.surfaceElevated.withValues(alpha: 0.7),
+                            color: palette.surfaceElevated.withValues(
+                              alpha: 0.7,
+                            ),
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: palette.glassBorder),
                           ),
@@ -842,8 +872,9 @@ class _SidebarNavTile extends StatelessWidget {
                 : null,
           ),
           child: Row(
-            mainAxisAlignment:
-                collapsed ? MainAxisAlignment.center : MainAxisAlignment.start,
+            mainAxisAlignment: collapsed
+                ? MainAxisAlignment.center
+                : MainAxisAlignment.start,
             children: [
               Icon(
                 isSelected ? selectedIcon : icon,
@@ -859,9 +890,12 @@ class _SidebarNavTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                      color:
-                          isSelected ? palette.primary : palette.textSecondary,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.w500,
+                      color: isSelected
+                          ? palette.primary
+                          : palette.textSecondary,
                     ),
                   ),
                 ),
@@ -880,9 +914,7 @@ class _SidebarNavTile extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.bold,
-                        color: isSelected
-                            ? palette.primary
-                            : palette.textMuted,
+                        color: isSelected ? palette.primary : palette.textMuted,
                       ),
                     ),
                   ),

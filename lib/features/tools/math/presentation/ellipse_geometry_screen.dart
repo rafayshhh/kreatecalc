@@ -15,7 +15,8 @@ class EllipseGeometryScreen extends ConsumerStatefulWidget {
   const EllipseGeometryScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<EllipseGeometryScreen> createState() => _EllipseGeometryScreenState();
+  ConsumerState<EllipseGeometryScreen> createState() =>
+      _EllipseGeometryScreenState();
 }
 
 class _EllipseGeometryScreenState extends ConsumerState<EllipseGeometryScreen> {
@@ -25,9 +26,11 @@ class _EllipseGeometryScreenState extends ConsumerState<EllipseGeometryScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a = map['a']?.toString() ?? '6.0';
         _b = map['b']?.toString() ?? '4.0';
       } catch (_) {}
@@ -44,7 +47,9 @@ class _EllipseGeometryScreenState extends ConsumerState<EllipseGeometryScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'a': _a, 'b': _b});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/ellipse_geometry',
@@ -55,7 +60,6 @@ class _EllipseGeometryScreenState extends ConsumerState<EllipseGeometryScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final a = double.tryParse(_a) ?? 0.0;
     final b = double.tryParse(_b) ?? 0.0;
     final res = Geometry3DEngine.ellipse(a, b);
@@ -66,28 +70,33 @@ class _EllipseGeometryScreenState extends ConsumerState<EllipseGeometryScreen> {
 
     return ToolPageScaffold(
       title: 'Ellipse Area, Perimeter & Foci',
-      description: 'Calculates area, Ramanujan perimeter, foci, and eccentricity',
+      description:
+          'Calculates area, Ramanujan perimeter, foci, and eccentricity',
       formula: 'A = πab,  c = √(a² - b²),  e = c / a',
       onReset: _reset,
-      onSave: () => _logHistory('Ellipse a=$a, b=$b', 'A=${area.toStringAsFixed(2)}, P=${perim.toStringAsFixed(2)}'),
+      onSave: () => _logHistory(
+        'Ellipse a=$a, b=$b',
+        'A=${area.toStringAsFixed(2)}, P=${perim.toStringAsFixed(2)}',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'Area = ${area.toStringAsFixed(3)}',
-          details: 'Perimeter (Ramanujan): ${perim.toStringAsFixed(3)}\nFocal Distance c: ${c.toStringAsFixed(3)}\nEccentricity e: ${e.toStringAsFixed(4)}\nFoci: ${res['foci']}',
+          details:
+              'Perimeter (Ramanujan): ${perim.toStringAsFixed(3)}\nFocal Distance c: ${c.toStringAsFixed(3)}\nEccentricity e: ${e.toStringAsFixed(4)}\nFoci: ${res['foci']}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Semi-major Axis a',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Semi-minor Axis b',
-            initialValue: _b,
-            onChanged: (val) => setState(() => _b = val),
-          ),
+        PremiumNumericField(
+          label: 'Semi-major Axis a',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Semi-minor Axis b',
+          initialValue: _b,
+          onChanged: (val) => setState(() => _b = val),
+        ),
       ],
     );
   }

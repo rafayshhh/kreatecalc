@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,7 +11,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class PhScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -33,7 +35,8 @@ class _PhScreenState extends ConsumerState<PhScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _hConcentration = data['hConcentration']?.toString() ?? '0.001';
       } catch (_) {}
     }
@@ -74,12 +77,14 @@ class _PhScreenState extends ConsumerState<PhScreen> {
 
       final stateJson = jsonEncode({'hConcentration': _hConcentration});
 
-      ref.read(historyProvider.notifier).add(
-        'pH: [H⁺] = $_hConcentration M',
-        phVal.toStringAsFixed(2),
-        toolRoute: '/tools/chemistry/ph',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'pH: [H⁺] = $_hConcentration M',
+            phVal.toStringAsFixed(2),
+            toolRoute: '/tools/chemistry/ph',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _ph = null;
@@ -109,7 +114,8 @@ class _PhScreenState extends ConsumerState<PhScreen> {
       inputs: [
         const KFormulaCard(
           formula: 'pH = -log₁₀[H⁺]  |  pH + pOH = 14',
-          description: 'Aqueous hydronium ion concentration and equilibrium acidity.',
+          description:
+              'Aqueous hydronium ion concentration and equilibrium acidity.',
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
@@ -132,7 +138,8 @@ class _PhScreenState extends ConsumerState<PhScreen> {
             secondaryLabel: 'Hydroxide Potential (pOH)',
             secondaryValue: _poh!.toStringAsFixed(2),
             formula: 'pH = -log₁₀($_hConcentration)',
-            substitution: 'pH = ${_ph!.toStringAsFixed(2)} | pOH = ${_poh!.toStringAsFixed(2)}',
+            substitution:
+                'pH = ${_ph!.toStringAsFixed(2)} | pOH = ${_poh!.toStringAsFixed(2)}',
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(
@@ -140,10 +147,7 @@ class _PhScreenState extends ConsumerState<PhScreen> {
             value: _poh!.toStringAsFixed(2),
           ),
           const SizedBox(height: KSpacing.sm),
-          KStatRow(
-            label: 'Acidity Classification',
-            value: _status ?? '',
-          ),
+          KStatRow(label: 'Acidity Classification', value: _status ?? ''),
         ],
       ],
     );

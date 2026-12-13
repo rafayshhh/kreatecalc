@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class StressStrainScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -34,7 +36,8 @@ class _StressStrainScreenState extends ConsumerState<StressStrainScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _force = data['force']?.toString() ?? '50000.0';
         _area = data['area']?.toString() ?? '0.002';
         _deltaL = data['deltaL']?.toString() ?? '0.005';
@@ -68,13 +71,20 @@ class _StressStrainScreenState extends ConsumerState<StressStrainScreen> {
         _strain = e;
       });
 
-      final stateJson = jsonEncode({'force': _force, 'area': _area, 'deltaL': _deltaL, 'origL': _origL});
-      ref.read(historyProvider.notifier).add(
-        'Stress/Strain: ${(s / 1e6).toStringAsFixed(2)} MPa, strain=$e',
-        '${(s / 1e6).toStringAsFixed(2)} MPa',
-        toolRoute: '/tools/engineering/stress_strain',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'force': _force,
+        'area': _area,
+        'deltaL': _deltaL,
+        'origL': _origL,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Stress/Strain: ${(s / 1e6).toStringAsFixed(2)} MPa, strain=$e',
+            '${(s / 1e6).toStringAsFixed(2)} MPa',
+            toolRoute: '/tools/engineering/stress_strain',
+            toolStateJson: stateJson,
+          );
     } catch (err) {
       setState(() {
         _stress = null;
@@ -101,7 +111,8 @@ class _StressStrainScreenState extends ConsumerState<StressStrainScreen> {
     return ToolPageScaffold(
       toolId: 'stress_strain',
       title: 'Stress & Strain Calculator',
-      description: 'Compute normal stress (σ = F/A) and engineering strain (ε = ΔL/L).',
+      description:
+          'Compute normal stress (σ = F/A) and engineering strain (ε = ΔL/L).',
       icon: Icons.square_foot_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -161,7 +172,8 @@ class _StressStrainScreenState extends ConsumerState<StressStrainScreen> {
             secondaryLabel: 'Engineering Strain (ε)',
             secondaryValue: '${(_strain! * 100).toStringAsFixed(3)}%',
             formula: 'σ = F / A | ε = ΔL / L',
-            substitution: 'σ = ${_stress!.toStringAsFixed(0)} Pa | ε = ${_strain!.toStringAsFixed(4)}',
+            substitution:
+                'σ = ${_stress!.toStringAsFixed(0)} Pa | ε = ${_strain!.toStringAsFixed(4)}',
           ),
         ],
       ],

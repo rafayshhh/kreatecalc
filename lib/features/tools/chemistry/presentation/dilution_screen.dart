@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,7 +11,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class DilutionScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -33,7 +35,8 @@ class _DilutionScreenState extends ConsumerState<DilutionScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _m1 = data['m1']?.toString() ?? '2.0';
         _m2 = data['m2']?.toString() ?? '0.5';
         _v2 = data['v2']?.toString() ?? '100';
@@ -63,12 +66,14 @@ class _DilutionScreenState extends ConsumerState<DilutionScreen> {
       });
 
       final stateJson = jsonEncode({'m1': _m1, 'm2': _m2, 'v2': _v2});
-      ref.read(historyProvider.notifier).add(
-        'Dilution: $_m1 M -> $_m2 M',
-        '${_formatNum(res)} mL',
-        toolRoute: '/tools/chemistry/dilution',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Dilution: $_m1 M -> $_m2 M',
+            '${_formatNum(res)} mL',
+            toolRoute: '/tools/chemistry/dilution',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _v1Result = null;
@@ -149,10 +154,7 @@ class _DilutionScreenState extends ConsumerState<DilutionScreen> {
             substitution: 'V₁ = ($_m2 × $_v2) / $_m1',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(
-            label: 'Total Final Volume',
-            value: '$_v2 mL',
-          ),
+          KStatRow(label: 'Total Final Volume', value: '$_v2 mL'),
         ],
       ],
     );

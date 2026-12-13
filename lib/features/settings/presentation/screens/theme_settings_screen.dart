@@ -53,7 +53,7 @@ class ThemeSettingsScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: KSpacing.xs),
                 Text(
-                  'Select whether Calculator follows your system theme or stays in Light or Dark mode.',
+                  'Select whether KreateCalc+ follows your system theme or stays in Light or Dark mode.',
                   style: TextStyle(fontSize: 12, color: textSecondaryColor),
                 ),
                 const SizedBox(height: KSpacing.md),
@@ -131,7 +131,7 @@ class ThemeSettingsScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: KSpacing.xs),
                 Text(
-                  'Choose from 6 meticulously crafted color palettes with full Light & Dark variants.',
+                  'Choose a color palette with Light, Dark and AMOLED options.',
                   style: TextStyle(fontSize: 12, color: textSecondaryColor),
                 ),
                 const SizedBox(height: KSpacing.md),

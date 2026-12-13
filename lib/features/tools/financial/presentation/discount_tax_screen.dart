@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/financial_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class DiscountTaxScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -46,9 +48,15 @@ class _DiscountTaxScreenState extends ConsumerState<DiscountTaxScreen> {
     }
 
     try {
-      final discRes = FinancialEngine.calculateDiscount(originalPrice: p, discountPercent: d);
+      final discRes = FinancialEngine.calculateDiscount(
+        originalPrice: p,
+        discountPercent: d,
+      );
       final discounted = discRes['finalPrice']!;
-      final taxRes = FinancialEngine.calculateTax(amount: discounted, taxRatePercent: t);
+      final taxRes = FinancialEngine.calculateTax(
+        amount: discounted,
+        taxRatePercent: t,
+      );
       final fin = taxRes['total']!;
 
       setState(() {
@@ -57,13 +65,19 @@ class _DiscountTaxScreenState extends ConsumerState<DiscountTaxScreen> {
         _savings = discRes['discountAmount'];
       });
 
-      final stateJson = jsonEncode({'price': _price, 'discount': _discount, 'tax': _tax});
-      ref.read(historyProvider.notifier).add(
-        'Discount & Tax: \$$_price - $_discount% + $_tax% tax',
-        '\$${fin.toStringAsFixed(2)}',
-        toolRoute: '/tools/financial/discount_tax',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'price': _price,
+        'discount': _discount,
+        'tax': _tax,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Discount & Tax: \$$_price - $_discount% + $_tax% tax',
+            '\$${fin.toStringAsFixed(2)}',
+            toolRoute: '/tools/financial/discount_tax',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _finalPrice = null;

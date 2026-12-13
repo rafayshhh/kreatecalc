@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class PercentileScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -19,7 +21,9 @@ class PercentileScreen extends ConsumerStatefulWidget {
 }
 
 class _PercentileScreenState extends ConsumerState<PercentileScreen> {
-  final TextEditingController _ctrl = TextEditingController(text: '15, 20, 35, 40, 50');
+  final TextEditingController _ctrl = TextEditingController(
+    text: '15, 20, 35, 40, 50',
+  );
   String _pPercent = '75';
   double? _result;
   String? _error;
@@ -55,12 +59,14 @@ class _PercentileScreenState extends ConsumerState<PercentileScreen> {
       });
 
       final stateJson = jsonEncode({'input': _ctrl.text, 'p': _pPercent});
-      ref.read(historyProvider.notifier).add(
-        'Percentile: ${_pPercent}th percentile of dataset',
-        res.toStringAsFixed(2),
-        toolRoute: '/tools/math/percentile',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Percentile: ${_pPercent}th percentile of dataset',
+            res.toStringAsFixed(2),
+            toolRoute: '/tools/math/percentile',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -86,7 +92,10 @@ class _PercentileScreenState extends ConsumerState<PercentileScreen> {
         TextField(
           controller: _ctrl,
           maxLines: 2,
-          decoration: const InputDecoration(labelText: 'Dataset Values', border: OutlineInputBorder()),
+          decoration: const InputDecoration(
+            labelText: 'Dataset Values',
+            border: OutlineInputBorder(),
+          ),
           onChanged: (_) => _calculate(),
         ),
         const SizedBox(height: KSpacing.md),
@@ -106,7 +115,9 @@ class _PercentileScreenState extends ConsumerState<PercentileScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: '${_pPercent}th Percentile Value',
-            value: _result!.toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
+            value: _result!
+                .toStringAsFixed(4)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'Percentile Rank Interpolation',
             substitution: 'Rank = (P / 100) × (N - 1)',
           ),

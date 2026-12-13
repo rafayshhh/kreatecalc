@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../history/providers/history_provider.dart';
@@ -117,12 +118,14 @@ class FuelCostNotifier extends StateNotifier<FuelCostState> {
         'fuelPrice': state.fuelPrice,
       });
 
-      ref.read(historyProvider.notifier).add(
-        'Fuel Cost: ${state.distance} km @ \$${state.fuelPrice}/L',
-        '\$${res.totalCost.toStringAsFixed(2)}',
-        toolRoute: '/tools/fuel_cost',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Fuel Cost: ${state.distance} km @ \$${state.fuelPrice}/L',
+            '\$${res.totalCost.toStringAsFixed(2)}',
+            toolRoute: '/tools/fuel_cost',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       state = state.copyWith(
         totalCost: '',
@@ -147,7 +150,8 @@ class FuelCostNotifier extends StateNotifier<FuelCostState> {
   }
 }
 
-final fuelCostProvider =
-    StateNotifierProvider<FuelCostNotifier, FuelCostState>((ref) {
-  return FuelCostNotifier(ref);
-});
+final fuelCostProvider = StateNotifierProvider<FuelCostNotifier, FuelCostState>(
+  (ref) {
+    return FuelCostNotifier(ref);
+  },
+);

@@ -1,18 +1,21 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_glass_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class StopwatchTimerScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const StopwatchTimerScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<StopwatchTimerScreen> createState() => _StopwatchTimerScreenState();
+  ConsumerState<StopwatchTimerScreen> createState() =>
+      _StopwatchTimerScreenState();
 }
 
 class _StopwatchTimerScreenState extends ConsumerState<StopwatchTimerScreen> {
@@ -82,7 +85,11 @@ class _StopwatchTimerScreenState extends ConsumerState<StopwatchTimerScreen> {
             children: [
               Text(
                 _formattedTime,
-                style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold, letterSpacing: 2.0),
+                style: const TextStyle(
+                  fontSize: 48,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 2.0,
+                ),
               ),
               const SizedBox(height: KSpacing.lg),
               Row(
@@ -90,10 +97,17 @@ class _StopwatchTimerScreenState extends ConsumerState<StopwatchTimerScreen> {
                 children: [
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: _stopwatch.isRunning ? Colors.redAccent : Colors.green,
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      backgroundColor: _stopwatch.isRunning
+                          ? Colors.redAccent
+                          : Colors.green,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 12,
+                      ),
                     ),
-                    icon: Icon(_stopwatch.isRunning ? Icons.pause : Icons.play_arrow),
+                    icon: Icon(
+                      _stopwatch.isRunning ? Icons.pause : Icons.play_arrow,
+                    ),
                     label: Text(_stopwatch.isRunning ? 'Pause' : 'Start'),
                     onPressed: _startStop,
                   ),
@@ -121,13 +135,21 @@ class _StopwatchTimerScreenState extends ConsumerState<StopwatchTimerScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Laps', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                const Text(
+                  'Laps',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
                 const SizedBox(height: KSpacing.sm),
-                ..._laps.asMap().entries.map((e) => ListTile(
-                  dense: true,
-                  leading: Text('Lap ${_laps.length - e.key}'),
-                  trailing: Text(e.value, style: const TextStyle(fontFamily: 'monospace')),
-                )),
+                ..._laps.asMap().entries.map(
+                  (e) => ListTile(
+                    dense: true,
+                    leading: Text('Lap ${_laps.length - e.key}'),
+                    trailing: Text(
+                      e.value,
+                      style: const TextStyle(fontFamily: 'monospace'),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),

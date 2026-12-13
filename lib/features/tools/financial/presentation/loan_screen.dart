@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/financial_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class LoanScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -44,19 +46,29 @@ class _LoanScreenState extends ConsumerState<LoanScreen> {
     }
 
     try {
-      final res = FinancialEngine.calculateLoan(principal: p, annualRate: r, termMonths: m);
+      final res = FinancialEngine.calculateLoan(
+        principal: p,
+        annualRate: r,
+        termMonths: m,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'principal': _principal, 'rate': _rate, 'months': _months});
-      ref.read(historyProvider.notifier).add(
-        'Loan: \$$_principal @ $_rate% for $_months mos',
-        '\$${res.monthlyPayment.toStringAsFixed(2)}/mo',
-        toolRoute: '/tools/financial/loan',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'principal': _principal,
+        'rate': _rate,
+        'months': _months,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Loan: \$$_principal @ $_rate% for $_months mos',
+            '\$${res.monthlyPayment.toStringAsFixed(2)}/mo',
+            toolRoute: '/tools/financial/loan',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -124,7 +136,8 @@ class _LoanScreenState extends ConsumerState<LoanScreen> {
             secondaryLabel: 'Total Lifetime Payment',
             secondaryValue: '\$${_result!.totalPayment.toStringAsFixed(2)}',
             formula: 'Amortized Monthly Payment',
-            substitution: 'Total Repaid: \$${_result!.totalPayment.toStringAsFixed(2)}',
+            substitution:
+                'Total Repaid: \$${_result!.totalPayment.toStringAsFixed(2)}',
           ),
         ],
       ],

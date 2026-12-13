@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:calculator/features/tools/physics/domain/physics_engine.dart';
-import 'package:calculator/features/tools/engineering/domain/engineering_engine.dart';
-import 'package:calculator/features/tools/chemistry/domain/chemistry_engine.dart';
-import 'package:calculator/features/tools/unit_converter/domain/unit_converter_engine.dart';
-import 'package:calculator/features/tools/unit_converter/domain/conversion_category.dart';
-import 'package:calculator/features/tools/unit_converter/data/unit_registry.dart';
-import 'package:calculator/features/tools/finance/domain/finance_engine.dart';
+import 'package:kreatecalc/features/tools/physics/domain/physics_engine.dart';
+import 'package:kreatecalc/features/tools/engineering/domain/engineering_engine.dart';
+import 'package:kreatecalc/features/tools/chemistry/domain/chemistry_engine.dart';
+import 'package:kreatecalc/features/tools/unit_converter/domain/unit_converter_engine.dart';
+import 'package:kreatecalc/features/tools/unit_converter/domain/conversion_category.dart';
+import 'package:kreatecalc/features/tools/unit_converter/data/unit_registry.dart';
+import 'package:kreatecalc/features/tools/finance/domain/finance_engine.dart';
 
 void main() {
   group('Domain Engines Forensic & Extreme Boundary Tests', () {

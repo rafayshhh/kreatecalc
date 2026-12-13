@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:calculator/features/tools/unit_converter/domain/conversion_category.dart';
-import 'package:calculator/features/tools/unit_converter/data/unit_registry.dart';
-import 'package:calculator/features/tools/unit_converter/providers/unit_converter_provider.dart';
+import 'package:kreatecalc/features/tools/unit_converter/domain/conversion_category.dart';
+import 'package:kreatecalc/features/tools/unit_converter/data/unit_registry.dart';
+import 'package:kreatecalc/features/tools/unit_converter/providers/unit_converter_provider.dart';
 
 void main() {
   group('UnitConverter Swap Behavior', () {

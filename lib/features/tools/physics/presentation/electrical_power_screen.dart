@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,14 +10,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class ElectricalPowerScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const ElectricalPowerScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<ElectricalPowerScreen> createState() => _ElectricalPowerScreenState();
+  ConsumerState<ElectricalPowerScreen> createState() =>
+      _ElectricalPowerScreenState();
 }
 
 class _ElectricalPowerScreenState extends ConsumerState<ElectricalPowerScreen> {
@@ -30,7 +33,8 @@ class _ElectricalPowerScreenState extends ConsumerState<ElectricalPowerScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _voltage = data['voltage']?.toString() ?? '120.0';
         _current = data['current']?.toString() ?? '5.0';
       } catch (_) {}
@@ -57,12 +61,14 @@ class _ElectricalPowerScreenState extends ConsumerState<ElectricalPowerScreen> {
       });
 
       final stateJson = jsonEncode({'voltage': _voltage, 'current': _current});
-      ref.read(historyProvider.notifier).add(
-        'Electrical Power: $_voltage V × $_current A',
-        '${p.toStringAsFixed(2)} W',
-        toolRoute: '/tools/physics/electrical_power',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Electrical Power: $_voltage V × $_current A',
+            '${p.toStringAsFixed(2)} W',
+            toolRoute: '/tools/physics/electrical_power',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _power = null;
@@ -124,7 +130,8 @@ class _ElectricalPowerScreenState extends ConsumerState<ElectricalPowerScreen> {
             secondaryLabel: 'kiloWatts (kW)',
             secondaryValue: '${(_power! / 1000.0).toStringAsFixed(3)} kW',
             formula: 'P = V × I',
-            substitution: 'P = $_voltage V × $_current A = ${_power!.toStringAsFixed(2)} W',
+            substitution:
+                'P = $_voltage V × $_current A = ${_power!.toStringAsFixed(2)} W',
           ),
         ],
       ],

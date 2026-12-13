@@ -63,11 +63,13 @@ class ToolPageScaffold extends ConsumerWidget {
 
   String _deriveToolId() {
     if (toolId != null && toolId!.isNotEmpty) return toolId!;
-    final match = ToolRegistry.tools.where(
-      (t) =>
-          t.title.toLowerCase() == title.toLowerCase() ||
-          t.description.toLowerCase() == description.toLowerCase(),
-    ).firstOrNull;
+    final match = ToolRegistry.tools
+        .where(
+          (t) =>
+              t.title.toLowerCase() == title.toLowerCase() ||
+              t.description.toLowerCase() == description.toLowerCase(),
+        )
+        .firstOrNull;
     return match?.id ?? '';
   }
 
@@ -119,7 +121,8 @@ class ToolPageScaffold extends ConsumerWidget {
     final primaryColor = KColors.primaryAdaptive(context);
     final textMutedColor = KColors.textMutedAdaptive(context);
 
-    final isFavorite = effectiveToolId.isNotEmpty &&
+    final isFavorite =
+        effectiveToolId.isNotEmpty &&
         ref.watch(favoritesProvider).contains(effectiveToolId);
 
     return KPageContainer(
@@ -150,8 +153,9 @@ class ToolPageScaffold extends ConsumerWidget {
                         ? Icons.star_rounded
                         : Icons.star_outline_rounded,
                     key: ValueKey<bool>(isFavorite),
-                    color:
-                        isFavorite ? const Color(0xFFFFB300) : textMutedColor,
+                    color: isFavorite
+                        ? const Color(0xFFFFB300)
+                        : textMutedColor,
                   ),
                 ),
                 onPressed: () {
@@ -205,14 +209,12 @@ class ToolPageScaffold extends ConsumerWidget {
         builder: (context, constraints) {
           final isDesktop =
               useWebWorkspace(ref, constraints.maxWidth) &&
-                  constraints.maxWidth >= 768;
+              constraints.maxWidth >= 768;
           final palette = context.kPalette;
 
           return Center(
             child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: isDesktop ? 1200 : 1100,
-              ),
+              constraints: BoxConstraints(maxWidth: isDesktop ? 1200 : 1100),
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
                   horizontal: isDesktop ? KSpacing.lg : KSpacing.md,
@@ -222,11 +224,11 @@ class ToolPageScaffold extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     SpecializedToolHeader(
-                      title: title,
-                      description: description,
-                      icon: effectiveIcon,
-                      categoryText: effectiveCategoryText,
-                    )
+                          title: title,
+                          description: description,
+                          icon: effectiveIcon,
+                          categoryText: effectiveCategoryText,
+                        )
                         .animate()
                         .fadeIn(duration: 350.ms)
                         .slideY(begin: 0.05, end: 0),
@@ -326,8 +328,11 @@ class ToolPageScaffold extends ConsumerWidget {
                       // Mobile Stack
                       Row(
                         children: [
-                          Icon(Icons.tune_rounded,
-                              size: 15, color: primaryColor),
+                          Icon(
+                            Icons.tune_rounded,
+                            size: 15,
+                            color: primaryColor,
+                          ),
                           const SizedBox(width: 6),
                           Text(
                             'INPUTS',
@@ -352,8 +357,11 @@ class ToolPageScaffold extends ConsumerWidget {
                           breakdownCard != null) ...[
                         Row(
                           children: [
-                            Icon(Icons.analytics_outlined,
-                                size: 15, color: primaryColor),
+                            Icon(
+                              Icons.analytics_outlined,
+                              size: 15,
+                              color: primaryColor,
+                            ),
                             const SizedBox(width: 6),
                             Text(
                               'RESULTS & ANALYSIS',

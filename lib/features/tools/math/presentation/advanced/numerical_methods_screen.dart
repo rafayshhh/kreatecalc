@@ -5,17 +5,20 @@ import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class NumericalMethodsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const NumericalMethodsScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<NumericalMethodsScreen> createState() => _NumericalMethodsScreenState();
+  ConsumerState<NumericalMethodsScreen> createState() =>
+      _NumericalMethodsScreenState();
 }
 
-class _NumericalMethodsScreenState extends ConsumerState<NumericalMethodsScreen> {
+class _NumericalMethodsScreenState
+    extends ConsumerState<NumericalMethodsScreen> {
   // Newton-Raphson to solve x² - N = 0 (finding sqrt(N))
   String _targetN = '25.0';
   String _initialGuess = '5.0';
@@ -79,7 +82,8 @@ class _NumericalMethodsScreenState extends ConsumerState<NumericalMethodsScreen>
             secondaryLabel: 'Iteration Scheme',
             secondaryValue: 'Newton-Raphson',
             formula: "x_{k+1} = x_k - f(x_k) / f'(x_k)",
-            substitution: 'Converged in 20 iterations to ${_root!.toStringAsFixed(6)}',
+            substitution:
+                'Converged in 20 iterations to ${_root!.toStringAsFixed(6)}',
           ),
       ],
     );

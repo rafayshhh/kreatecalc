@@ -1,4 +1,3 @@
-
 /// Pure-Dart Number Theory & Discrete Mathematics Engine.
 class NumberTheoryEngine {
   NumberTheoryEngine._();
@@ -40,7 +39,9 @@ class NumberTheoryEngine {
     }
 
     final isPrime = factors.length == 1 && factors.values.first == 1;
-    final terms = factors.entries.map((e) => e.value > 1 ? '${e.key}^${e.value}' : '${e.key}').toList();
+    final terms = factors.entries
+        .map((e) => e.value > 1 ? '${e.key}^${e.value}' : '${e.key}')
+        .toList();
 
     return {
       'n': original,
@@ -105,13 +106,19 @@ class NumberTheoryEngine {
       'expMod': expMod,
       'gcd': gcdVal,
       'modularInverseA': inverse,
-      'inverseString': inverse != null ? '$inverse' : 'Undefined (gcd($a, $m) = $gcdVal ≠ 1)',
+      'inverseString': inverse != null
+          ? '$inverse'
+          : 'Undefined (gcd($a, $m) = $gcdVal ≠ 1)',
     };
   }
 
   /// Collatz 3n+1 sequence trajectory:
-  static Map<String, dynamic> collatzSequence(int startNumber, {int maxTerms = 1000}) {
-    if (startNumber <= 0) return {'error': 'Starting number must be a positive integer'};
+  static Map<String, dynamic> collatzSequence(
+    int startNumber, {
+    int maxTerms = 1000,
+  }) {
+    if (startNumber <= 0)
+      return {'error': 'Starting number must be a positive integer'};
 
     final List<int> sequence = [startNumber];
     int current = startNumber;
@@ -139,7 +146,10 @@ class NumberTheoryEngine {
   /// Fibonacci number and Golden Ratio convergence:
   static Map<String, dynamic> fibonacciAndGolden(int n) {
     if (n < 0) return {'error': 'Index n must be non-negative'};
-    if (n > 70) return {'error': 'Index n too large for 64-bit integer calculations (max 70)'};
+    if (n > 70)
+      return {
+        'error': 'Index n too large for 64-bit integer calculations (max 70)',
+      };
 
     final List<int> fibs = [0, 1];
     for (int i = 2; i <= n; i++) {
@@ -148,7 +158,9 @@ class NumberTheoryEngine {
 
     final fn = fibs[n];
     final fnMinus1 = n >= 1 ? fibs[n - 1] : null;
-    final ratio = (fnMinus1 != null && fnMinus1 > 0) ? (fn.toDouble() / fnMinus1.toDouble()) : null;
+    final ratio = (fnMinus1 != null && fnMinus1 > 0)
+        ? (fn.toDouble() / fnMinus1.toDouble())
+        : null;
     const goldenRatio = 1.618033988749895;
     final diff = ratio != null ? (ratio - goldenRatio).abs() : null;
 
@@ -190,7 +202,8 @@ class NumberTheoryEngine {
       'baseY': baseSolutionY,
       'stepX': stepX,
       'stepY': stepY,
-      'generalSolution': 'x = $baseSolutionX + ($stepX)k, y = $baseSolutionY + ($stepY)k (for integer k)',
+      'generalSolution':
+          'x = $baseSolutionX + ($stepX)k, y = $baseSolutionY + ($stepY)k (for integer k)',
     };
   }
 
@@ -217,14 +230,22 @@ class NumberTheoryEngine {
 
   /// Chinese Remainder Theorem:
   /// x ≡ r_i (mod m_i) for pairwise coprime moduli
-  static Map<String, dynamic> chineseRemainderTheorem(List<int> remainders, List<int> moduli) {
+  static Map<String, dynamic> chineseRemainderTheorem(
+    List<int> remainders,
+    List<int> moduli,
+  ) {
     if (remainders.length != moduli.length || remainders.isEmpty) {
-      return {'isValid': false, 'error': 'Remainders and moduli lists must have the same non-zero length'};
+      return {
+        'isValid': false,
+        'error':
+            'Remainders and moduli lists must have the same non-zero length',
+      };
     }
 
     int M = 1;
     for (final m in moduli) {
-      if (m <= 0) return {'isValid': false, 'error': 'All moduli must be positive'};
+      if (m <= 0)
+        return {'isValid': false, 'error': 'All moduli must be positive'};
       M *= m;
     }
 
@@ -236,7 +257,10 @@ class NumberTheoryEngine {
 
       final egcd = extendedGcd(Mi, m);
       if (egcd[0] != 1) {
-        return {'isValid': false, 'error': 'Moduli are not pairwise coprime (gcd($Mi, $m) ≠ 1)'};
+        return {
+          'isValid': false,
+          'error': 'Moduli are not pairwise coprime (gcd($Mi, $m) ≠ 1)',
+        };
       }
       final yi = (egcd[1] % m + m) % m;
       x = (x + r * Mi * yi) % M;

@@ -1,9 +1,10 @@
+from pathlib import Path
 import os
 import glob
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-RAW_DIR = r"Calculator With Math Tools\docs\screenshots\raw"
-OUT_DIR = r"Calculator With Math Tools\docs\screenshots"
+RAW_DIR = str(Path(__file__).resolve().parents[1] / "docs/screenshots/raw")
+OUT_DIR = str(Path(__file__).resolve().parents[1] / "docs/screenshots")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # 1. Crop box for Pixel 8:

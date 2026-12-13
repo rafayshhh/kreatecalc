@@ -81,7 +81,10 @@ class _KCalculatorButtonState extends ConsumerState<KCalculatorButton> {
               decoration: BoxDecoration(
                 color: bgColor,
                 borderRadius: BorderRadius.circular(KRadius.md),
-                border: Border.all(color: borderColor, width: _hovered ? 1.4 : 1),
+                border: Border.all(
+                  color: borderColor,
+                  width: _hovered ? 1.4 : 1,
+                ),
               ),
               child: Center(
                 child: Text(

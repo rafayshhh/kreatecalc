@@ -8,7 +8,8 @@ import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/tip_provider.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TipCalculatorScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;

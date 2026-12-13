@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/financial_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SalesTaxScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -49,12 +51,14 @@ class _SalesTaxScreenState extends ConsumerState<SalesTaxScreen> {
       });
 
       final stateJson = jsonEncode({'amount': _amount, 'rate': _rate});
-      ref.read(historyProvider.notifier).add(
-        'Sales Tax: \$$_amount @ $_rate%',
-        '\$${res['total']!.toStringAsFixed(2)}',
-        toolRoute: '/tools/financial/sales_tax',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Sales Tax: \$$_amount @ $_rate%',
+            '\$${res['total']!.toStringAsFixed(2)}',
+            toolRoute: '/tools/financial/sales_tax',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -76,7 +80,8 @@ class _SalesTaxScreenState extends ConsumerState<SalesTaxScreen> {
     return ToolPageScaffold(
       toolId: 'financial_sales_tax',
       title: 'Sales Tax Calculator',
-      description: 'Compute retail sales tax amount and total transaction cost.',
+      description:
+          'Compute retail sales tax amount and total transaction cost.',
       icon: Icons.receipt_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -111,7 +116,8 @@ class _SalesTaxScreenState extends ConsumerState<SalesTaxScreen> {
             secondaryLabel: 'Sales Tax Charged',
             secondaryValue: '\$${_result!['taxAmount']!.toStringAsFixed(2)}',
             formula: 'Total = Amount × (1 + Rate)',
-            substitution: '\$$_amount + $_rate% = \$${_result!['total']!.toStringAsFixed(2)}',
+            substitution:
+                '\$$_amount + $_rate% = \$${_result!['total']!.toStringAsFixed(2)}',
           ),
         ],
       ],

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TipSplitScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -44,19 +46,29 @@ class _TipSplitScreenState extends ConsumerState<TipSplitScreen> {
     }
 
     try {
-      final res = FinanceEngine.calculateTipAndSplit(billAmount: b, tipPercent: t, numberOfPeople: p);
+      final res = FinanceEngine.calculateTipAndSplit(
+        billAmount: b,
+        tipPercent: t,
+        numberOfPeople: p,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'bill': _bill, 'tipPercent': _tipPercent, 'people': _people});
-      ref.read(historyProvider.notifier).add(
-        'Tip Split: \$$_bill, $_tipPercent% tip / $_people people',
-        '\$${(res['totalPerPerson'] as double).toStringAsFixed(2)}/person',
-        toolRoute: '/tools/finance/tip_split',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'bill': _bill,
+        'tipPercent': _tipPercent,
+        'people': _people,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Tip Split: \$$_bill, $_tipPercent% tip / $_people people',
+            '\$${(res['totalPerPerson'] as double).toStringAsFixed(2)}/person',
+            toolRoute: '/tools/finance/tip_split',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -120,11 +132,14 @@ class _TipSplitScreenState extends ConsumerState<TipSplitScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Total Due Per Person',
-            value: '\$${(_result!['totalPerPerson'] as double).toStringAsFixed(2)}',
+            value:
+                '\$${(_result!['totalPerPerson'] as double).toStringAsFixed(2)}',
             secondaryLabel: 'Total Bill with Tip',
-            secondaryValue: '\$${(_result!['totalBill'] as double).toStringAsFixed(2)}',
+            secondaryValue:
+                '\$${(_result!['totalBill'] as double).toStringAsFixed(2)}',
             formula: 'Total = Bill × (1 + Tip%) / People',
-            substitution: '\$$_bill + $_tipPercent% tip / $_people people = \$${(_result!['totalPerPerson'] as double).toStringAsFixed(2)} each',
+            substitution:
+                '\$$_bill + $_tipPercent% tip / $_people people = \$${(_result!['totalPerPerson'] as double).toStringAsFixed(2)} each',
           ),
         ],
       ],

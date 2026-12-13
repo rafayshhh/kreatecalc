@@ -6,18 +6,23 @@ import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/k_glass_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/developer_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class DeveloperUtilitiesScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const DeveloperUtilitiesScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<DeveloperUtilitiesScreen> createState() => _DeveloperUtilitiesScreenState();
+  ConsumerState<DeveloperUtilitiesScreen> createState() =>
+      _DeveloperUtilitiesScreenState();
 }
 
-class _DeveloperUtilitiesScreenState extends ConsumerState<DeveloperUtilitiesScreen> {
-  final TextEditingController _inputController = TextEditingController(text: '{"name":"Kreate","open_source":true}');
+class _DeveloperUtilitiesScreenState
+    extends ConsumerState<DeveloperUtilitiesScreen> {
+  final TextEditingController _inputController = TextEditingController(
+    text: '{"name":"Kreate","open_source":true}',
+  );
   String _output = '';
   String? _error;
 
@@ -104,7 +109,8 @@ class _DeveloperUtilitiesScreenState extends ConsumerState<DeveloperUtilitiesScr
     return ToolPageScaffold(
       toolId: 'utilities',
       title: 'Developer Utilities',
-      description: 'Format JSON, minify strings, URL encode/decode, and Base64 convert.',
+      description:
+          'Format JSON, minify strings, URL encode/decode, and Base64 convert.',
       icon: Icons.terminal_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: () {
@@ -125,12 +131,32 @@ class _DeveloperUtilitiesScreenState extends ConsumerState<DeveloperUtilitiesScr
           spacing: 8,
           runSpacing: 8,
           children: [
-            ElevatedButton.icon(icon: const Icon(Icons.code), label: const Text('Format JSON'), onPressed: _formatJson),
-            ElevatedButton.icon(icon: const Icon(Icons.compress), label: const Text('Minify JSON'), onPressed: _minifyJson),
-            OutlinedButton(onPressed: _base64Encode, child: const Text('Base64 Encode')),
-            OutlinedButton(onPressed: _base64Decode, child: const Text('Base64 Decode')),
-            OutlinedButton(onPressed: _urlEncode, child: const Text('URL Encode')),
-            OutlinedButton(onPressed: _urlDecode, child: const Text('URL Decode')),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.code),
+              label: const Text('Format JSON'),
+              onPressed: _formatJson,
+            ),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.compress),
+              label: const Text('Minify JSON'),
+              onPressed: _minifyJson,
+            ),
+            OutlinedButton(
+              onPressed: _base64Encode,
+              child: const Text('Base64 Encode'),
+            ),
+            OutlinedButton(
+              onPressed: _base64Decode,
+              child: const Text('Base64 Decode'),
+            ),
+            OutlinedButton(
+              onPressed: _urlEncode,
+              child: const Text('URL Encode'),
+            ),
+            OutlinedButton(
+              onPressed: _urlDecode,
+              child: const Text('URL Decode'),
+            ),
           ],
         ),
       ],
@@ -141,12 +167,17 @@ class _DeveloperUtilitiesScreenState extends ConsumerState<DeveloperUtilitiesScr
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('Processed Output', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              const Text(
+                'Processed Output',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
               IconButton(
                 icon: const Icon(Icons.copy_rounded, size: 18),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _output));
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied to clipboard')));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Copied to clipboard')),
+                  );
                 },
               ),
             ],

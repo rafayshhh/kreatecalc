@@ -104,7 +104,7 @@ class _AllToolsScreenState extends ConsumerState<AllToolsScreen>
           builder: (context, constraints) {
             final isWebGrid =
                 useWebWorkspace(ref, constraints.maxWidth) &&
-                    constraints.maxWidth >= 680;
+                constraints.maxWidth >= 680;
 
             return Column(
               children: [
@@ -198,8 +198,9 @@ class _AllToolsScreenState extends ConsumerState<AllToolsScreen>
                                       selected: selected,
                                       onSelected: (_) {
                                         setState(() {
-                                          _selectedCategory =
-                                              selected ? null : cat;
+                                          _selectedCategory = selected
+                                              ? null
+                                              : cat;
                                         });
                                       },
                                     ),
@@ -228,8 +229,7 @@ class _AllToolsScreenState extends ConsumerState<AllToolsScreen>
                             filteredAll,
                             isWebGrid: isWebGrid,
                             emptyTitle: 'No matching tools',
-                            emptyDesc:
-                                'Try another keyword or clear your active category filter.',
+                            emptyDesc: 'Try another keyword or clear your active category filter.',
                             suggestions: const [
                               'quadratic',
                               'matrix',
@@ -250,16 +250,14 @@ class _AllToolsScreenState extends ConsumerState<AllToolsScreen>
                             favoriteTools,
                             isWebGrid: isWebGrid,
                             emptyTitle: 'No favorite calculators starred yet',
-                            emptyDesc:
-                                'Tap the star icon in any calculator header to pin it here for quick access.',
+                            emptyDesc: 'Tap the star icon in any calculator header to pin it here for quick access.',
                           ),
                           _buildToolCollection(
                             context,
                             recentTools,
                             isWebGrid: isWebGrid,
                             emptyTitle: 'No recent tools recorded',
-                            emptyDesc:
-                                'Tools you open will automatically appear here.',
+                            emptyDesc: 'Tools you open will automatically appear here.',
                           ),
                         ],
                       ),
@@ -329,10 +327,7 @@ class _AllToolsScreenState extends ConsumerState<AllToolsScreen>
       separatorBuilder: (_, __) => const SizedBox(height: KSpacing.sm),
       itemBuilder: (context, index) {
         final tool = tools[index];
-        return KToolCard(
-          tool: tool,
-          onTap: () => context.push(tool.route),
-        );
+        return KToolCard(tool: tool, onTap: () => context.push(tool.route));
       },
     );
   }

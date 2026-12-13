@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class PressureScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _PressureScreenState extends ConsumerState<PressureScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _force = data['force']?.toString() ?? '1000.0';
         _area = data['area']?.toString() ?? '0.05';
       } catch (_) {}
@@ -57,12 +60,14 @@ class _PressureScreenState extends ConsumerState<PressureScreen> {
       });
 
       final stateJson = jsonEncode({'force': _force, 'area': _area});
-      ref.read(historyProvider.notifier).add(
-        'Pressure: $_force N / $_area m²',
-        '${p.toStringAsFixed(1)} Pa',
-        toolRoute: '/tools/physics/pressure',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Pressure: $_force N / $_area m²',
+            '${p.toStringAsFixed(1)} Pa',
+            toolRoute: '/tools/physics/pressure',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _pressure = null;
@@ -91,7 +96,8 @@ class _PressureScreenState extends ConsumerState<PressureScreen> {
       inputs: [
         const KFormulaCard(
           formula: 'P = F / A',
-          description: 'Pressure equals perpendicular force divided by surface area.',
+          description:
+              'Pressure equals perpendicular force divided by surface area.',
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
@@ -124,7 +130,8 @@ class _PressureScreenState extends ConsumerState<PressureScreen> {
             secondaryLabel: 'kiloPascals (kPa)',
             secondaryValue: '${(_pressure! / 1000.0).toStringAsFixed(2)} kPa',
             formula: 'P = F / A',
-            substitution: 'P = $_force N / $_area m² = ${_pressure!.toStringAsFixed(1)} Pa',
+            substitution:
+                'P = $_force N / $_area m² = ${_pressure!.toStringAsFixed(1)} Pa',
           ),
         ],
       ],

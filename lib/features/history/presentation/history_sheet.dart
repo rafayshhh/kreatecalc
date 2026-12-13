@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/constants/k_colors.dart';
 import '../../../core/constants/k_spacing.dart';
@@ -196,7 +195,7 @@ class HistorySheet extends ConsumerWidget {
                                       Expanded(
                                         child: Text(
                                           entry.expression,
-                                          style: GoogleFonts.inter(
+                                          style: TextStyle(
                                             fontSize: 15,
                                             color: entry.toolRoute != null
                                                 ? primaryColor
@@ -217,7 +216,7 @@ class HistorySheet extends ConsumerWidget {
                                   const SizedBox(height: KSpacing.xs),
                                   Text(
                                     entry.result,
-                                    style: GoogleFonts.inter(
+                                    style: TextStyle(
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
                                       color: textPrimaryColor,

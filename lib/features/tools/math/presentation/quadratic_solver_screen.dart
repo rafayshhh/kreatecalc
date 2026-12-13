@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,14 +10,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class QuadraticSolverScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const QuadraticSolverScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<QuadraticSolverScreen> createState() => _QuadraticSolverScreenState();
+  ConsumerState<QuadraticSolverScreen> createState() =>
+      _QuadraticSolverScreenState();
 }
 
 class _QuadraticSolverScreenState extends ConsumerState<QuadraticSolverScreen> {
@@ -52,12 +55,16 @@ class _QuadraticSolverScreenState extends ConsumerState<QuadraticSolverScreen> {
       });
 
       final stateJson = jsonEncode({'a': _valA, 'b': _valB, 'c': _valC});
-      ref.read(historyProvider.notifier).add(
-        'Quadratic: ${_valA}x² + ${_valB}x + $_valC = 0',
-        res['hasRealRoots'] == true ? 'x₁=${res['root1']}, x₂=${res['root2']}' : 'Complex Roots',
-        toolRoute: '/tools/math/quadratic',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Quadratic: ${_valA}x² + ${_valB}x + $_valC = 0',
+            res['hasRealRoots'] == true
+                ? 'x₁=${res['root1']}, x₂=${res['root2']}'
+                : 'Complex Roots',
+            toolRoute: '/tools/math/quadratic',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -127,17 +134,23 @@ class _QuadraticSolverScreenState extends ConsumerState<QuadraticSolverScreen> {
           Text(_error!, style: const TextStyle(color: Colors.redAccent))
         else if (_result != null) ...[
           ResultDisplayCard(
-            label: _result!['hasRealRoots'] == true ? 'Real Roots (x₁, x₂)' : 'Root Status',
+            label: _result!['hasRealRoots'] == true
+                ? 'Real Roots (x₁, x₂)'
+                : 'Root Status',
             value: _result!['hasRealRoots'] == true
                 ? 'x₁ = ${_result!['root1']}, x₂ = ${_result!['root2']}'
                 : 'No Real Roots (Complex Conjugate)',
             secondaryLabel: 'Discriminant (Δ)',
             secondaryValue: '${_result!['discriminant']}',
             formula: 'x = (-b ± √(b² - 4ac)) / (2a)',
-            substitution: 'Vertex: (${_result!['vertexX']}, ${_result!['vertexY']})',
+            substitution:
+                'Vertex: (${_result!['vertexX']}, ${_result!['vertexY']})',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(label: 'Parabola Vertex', value: '(${_result!['vertexX']}, ${_result!['vertexY']})'),
+          KStatRow(
+            label: 'Parabola Vertex',
+            value: '(${_result!['vertexX']}, ${_result!['vertexY']})',
+          ),
         ],
       ],
     );

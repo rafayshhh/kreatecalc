@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:calculator/features/tools/math/domain/math_utilities_engine.dart';
+import 'package:kreatecalc/features/tools/math/domain/math_utilities_engine.dart';
 
 void main() {
   group('MathUtilitiesEngine', () {

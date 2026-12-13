@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../history/providers/history_provider.dart';
@@ -63,37 +64,28 @@ class DiscountNotifier extends StateNotifier<DiscountState> {
     final disc = double.tryParse(state.discountPercentage.trim());
 
     if (orig == null || disc == null) {
-      state = state.copyWith(
-        result: null,
-        hasError: false,
-        errorMessage: '',
-      );
+      state = state.copyWith(result: null, hasError: false, errorMessage: '');
       return;
     }
 
     try {
-      final res = EverydayEngine.calculateDiscount(
-        orig,
-        disc,
-      );
+      final res = EverydayEngine.calculateDiscount(orig, disc);
 
-      state = state.copyWith(
-        result: res,
-        hasError: false,
-        errorMessage: '',
-      );
+      state = state.copyWith(result: res, hasError: false, errorMessage: '');
 
       final stateJson = jsonEncode({
         'originalPrice': state.originalPrice,
         'discountPercentage': state.discountPercentage,
       });
 
-      ref.read(historyProvider.notifier).add(
-        'Discount: \$${state.originalPrice} - ${state.discountPercentage}%',
-        '\$${res.finalPrice.toStringAsFixed(2)}',
-        toolRoute: '/tools/discount',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Discount: \$${state.originalPrice} - ${state.discountPercentage}%',
+            '\$${res.finalPrice.toStringAsFixed(2)}',
+            toolRoute: '/tools/discount',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       state = state.copyWith(
         result: null,
@@ -115,7 +107,8 @@ class DiscountNotifier extends StateNotifier<DiscountState> {
   }
 }
 
-final discountProvider =
-    StateNotifierProvider<DiscountNotifier, DiscountState>((ref) {
-  return DiscountNotifier(ref);
-});
+final discountProvider = StateNotifierProvider<DiscountNotifier, DiscountState>(
+  (ref) {
+    return DiscountNotifier(ref);
+  },
+);

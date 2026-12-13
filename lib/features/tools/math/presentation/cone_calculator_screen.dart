@@ -15,7 +15,8 @@ class ConeCalculatorScreen extends ConsumerStatefulWidget {
   const ConeCalculatorScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<ConeCalculatorScreen> createState() => _ConeCalculatorScreenState();
+  ConsumerState<ConeCalculatorScreen> createState() =>
+      _ConeCalculatorScreenState();
 }
 
 class _ConeCalculatorScreenState extends ConsumerState<ConeCalculatorScreen> {
@@ -25,9 +26,11 @@ class _ConeCalculatorScreenState extends ConsumerState<ConeCalculatorScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _r = map['r']?.toString() ?? '3.0';
         _h = map['h']?.toString() ?? '4.0';
       } catch (_) {}
@@ -44,7 +47,9 @@ class _ConeCalculatorScreenState extends ConsumerState<ConeCalculatorScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'r': _r, 'h': _h});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/cone_calculator',
@@ -55,7 +60,6 @@ class _ConeCalculatorScreenState extends ConsumerState<ConeCalculatorScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final r = double.tryParse(_r) ?? 0.0;
     final h = double.tryParse(_h) ?? 0.0;
     final res = Geometry3DEngine.cone(r, h);
@@ -69,25 +73,29 @@ class _ConeCalculatorScreenState extends ConsumerState<ConeCalculatorScreen> {
       description: 'Right circular cone slant height, lateral area, and volume',
       formula: 's = √(r² + h²),  V = (1/3)πr²h,  A_lat = πrs',
       onReset: _reset,
-      onSave: () => _logHistory('Cone r=$r, h=$h', 'V=${vol.toStringAsFixed(2)}, s=${s.toStringAsFixed(2)}'),
+      onSave: () => _logHistory(
+        'Cone r=$r, h=$h',
+        'V=${vol.toStringAsFixed(2)}, s=${s.toStringAsFixed(2)}',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'Volume = ${vol.toStringAsFixed(3)}',
-          details: 'Slant Height s: ${s.toStringAsFixed(3)}\nTotal Surface: ${totArea.toStringAsFixed(3)}\nLateral Area: ${latArea.toStringAsFixed(3)}',
+          details:
+              'Slant Height s: ${s.toStringAsFixed(3)}\nTotal Surface: ${totArea.toStringAsFixed(3)}\nLateral Area: ${latArea.toStringAsFixed(3)}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Radius r',
-            initialValue: _r,
-            onChanged: (val) => setState(() => _r = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Height h',
-            initialValue: _h,
-            onChanged: (val) => setState(() => _h = val),
-          ),
+        PremiumNumericField(
+          label: 'Radius r',
+          initialValue: _r,
+          onChanged: (val) => setState(() => _r = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Height h',
+          initialValue: _h,
+          onChanged: (val) => setState(() => _h = val),
+        ),
       ],
     );
   }

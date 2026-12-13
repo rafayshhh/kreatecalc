@@ -24,9 +24,11 @@ class _TaylorSeriesScreenState extends ConsumerState<TaylorSeriesScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _x = map['x']?.toString() ?? '0.5';
         _a = map['a']?.toString() ?? '0.0';
       } catch (_) {}
@@ -43,7 +45,9 @@ class _TaylorSeriesScreenState extends ConsumerState<TaylorSeriesScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'x': _x, 'a': _a});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/advanced/taylor_series',
@@ -54,7 +58,6 @@ class _TaylorSeriesScreenState extends ConsumerState<TaylorSeriesScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final x = double.tryParse(_x) ?? 0.5;
     final a = double.tryParse(_a) ?? 0.0;
     final t0 = 1.0;
@@ -68,25 +71,29 @@ class _TaylorSeriesScreenState extends ConsumerState<TaylorSeriesScreen> {
       description: 'Polynomial approximation around expansion point a',
       formula: "f(x) ≈ f(a) + f'(a)(x-a) + f''(a)(x-a)²/2! + ...",
       onReset: _reset,
-      onSave: () => _logHistory('Taylor P3($x) around a=$a', '${approx.toStringAsFixed(5)}'),
+      onSave: () => _logHistory(
+        'Taylor P3($x) around a=$a',
+        '${approx.toStringAsFixed(5)}',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'P₃($x) = ${approx.toStringAsFixed(5)}',
-          details: 'Center a = $a\nTerm 0: $t0\nTerm 1: ${t1.toStringAsFixed(4)}\nTerm 2: ${t2.toStringAsFixed(4)}\nTerm 3: ${t3.toStringAsFixed(4)}',
+          details:
+              'Center a = $a\nTerm 0: $t0\nTerm 1: ${t1.toStringAsFixed(4)}\nTerm 2: ${t2.toStringAsFixed(4)}\nTerm 3: ${t3.toStringAsFixed(4)}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Evaluation Point x',
-            initialValue: _x,
-            onChanged: (val) => setState(() => _x = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Expansion Center a',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
+        PremiumNumericField(
+          label: 'Evaluation Point x',
+          initialValue: _x,
+          onChanged: (val) => setState(() => _x = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Expansion Center a',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
       ],
     );
   }

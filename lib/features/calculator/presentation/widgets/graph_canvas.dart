@@ -31,7 +31,8 @@ class GraphCanvas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final activeCurveColor = curveColor ?? Theme.of(context).colorScheme.primary;
+    final activeCurveColor =
+        curveColor ?? Theme.of(context).colorScheme.primary;
     return ClipRect(
       child: CustomPaint(
         painter: _GraphPainter(
@@ -153,7 +154,10 @@ class _GraphPainter extends CustomPainter {
         final ly = (screenOriginY >= 12 && screenOriginY <= h - 18)
             ? screenOriginY + 4
             : h - 16;
-        tp.paint(canvas, Offset((sx - tp.width / 2).clamp(2.0, w - tp.width - 2), ly));
+        tp.paint(
+          canvas,
+          Offset((sx - tp.width / 2).clamp(2.0, w - tp.width - 2), ly),
+        );
       }
     }
 
@@ -169,7 +173,10 @@ class _GraphPainter extends CustomPainter {
         final lx = (screenOriginX >= 8 && screenOriginX <= w - tp.width - 8)
             ? screenOriginX + 5
             : 6.0;
-        tp.paint(canvas, Offset(lx, (sy - tp.height / 2).clamp(2.0, h - tp.height - 2)));
+        tp.paint(
+          canvas,
+          Offset(lx, (sy - tp.height / 2).clamp(2.0, h - tp.height - 2)),
+        );
       }
     }
 
@@ -206,9 +213,7 @@ class _GraphPainter extends CustomPainter {
             angleMode: angleMode,
           );
 
-          if (!y.isNaN &&
-              !y.isInfinite &&
-              (y - yCenter).abs() <= yHalfBound) {
+          if (!y.isNaN && !y.isInfinite && (y - yCenter).abs() <= yHalfBound) {
             final sx = toScreenX(x);
             final sy = toScreenY(y);
             if (prevSy != null && (sy - prevSy).abs() > h * 0.85) {

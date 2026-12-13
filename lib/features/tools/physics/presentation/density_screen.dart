@@ -9,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/financial_tool_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 enum DensitySolveTarget { density, mass, volume }
 

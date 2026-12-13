@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:calculator/features/tools/financial/domain/financial_engine.dart';
+import 'package:kreatecalc/features/tools/financial/domain/financial_engine.dart';
 
 void main() {
   group('FinancialEngine Tests', () {

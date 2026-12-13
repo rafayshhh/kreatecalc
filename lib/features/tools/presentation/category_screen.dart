@@ -80,7 +80,7 @@ class _CategoryScreenState extends ConsumerState<CategoryScreen> {
           builder: (context, constraints) {
             final isWebGrid =
                 useWebWorkspace(ref, constraints.maxWidth) &&
-                    constraints.maxWidth >= 680;
+                constraints.maxWidth >= 680;
 
             return Center(
               child: ConstrainedBox(
@@ -126,7 +126,9 @@ class _CategoryScreenState extends ConsumerState<CategoryScreen> {
                             fillColor: palette.inputBg,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
-                              borderSide: BorderSide(color: palette.glassBorder),
+                              borderSide: BorderSide(
+                                color: palette.glassBorder,
+                              ),
                             ),
                           ),
                           onChanged: (v) => setState(() => _query = v.trim()),
@@ -142,8 +144,9 @@ class _CategoryScreenState extends ConsumerState<CategoryScreen> {
                               description: categoryTools.isEmpty
                                   ? 'Browse all calculators from the hub.'
                                   : 'Clear your filter to view all ${categoryTools.length} tools.',
-                              actionLabel:
-                                  _query.isNotEmpty ? 'Clear Filter' : null,
+                              actionLabel: _query.isNotEmpty
+                                  ? 'Clear Filter'
+                                  : null,
                               onAction: _query.isNotEmpty
                                   ? () {
                                       setState(() {
@@ -154,38 +157,38 @@ class _CategoryScreenState extends ConsumerState<CategoryScreen> {
                                   : null,
                             )
                           : isWebGrid
-                              ? GridView.builder(
-                                  padding: const EdgeInsets.all(KSpacing.md),
-                                  gridDelegate:
-                                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                          ? GridView.builder(
+                              padding: const EdgeInsets.all(KSpacing.md),
+                              gridDelegate:
+                                  const SliverGridDelegateWithMaxCrossAxisExtent(
                                     maxCrossAxisExtent: 380,
                                     mainAxisExtent: 118,
                                     crossAxisSpacing: KSpacing.md,
                                     mainAxisSpacing: KSpacing.md,
                                   ),
-                                  itemCount: filtered.length,
-                                  itemBuilder: (context, index) {
-                                    final tool = filtered[index];
-                                    return KToolCard(
-                                      tool: tool,
-                                      showCategoryBadge: true,
-                                      onTap: () => context.push(tool.route),
-                                    );
-                                  },
-                                )
-                              : ListView.separated(
-                                  padding: const EdgeInsets.all(KSpacing.md),
-                                  itemCount: filtered.length,
-                                  separatorBuilder: (_, __) =>
-                                      const SizedBox(height: KSpacing.sm),
-                                  itemBuilder: (context, index) {
-                                    final tool = filtered[index];
-                                    return KToolCard(
-                                      tool: tool,
-                                      onTap: () => context.push(tool.route),
-                                    );
-                                  },
-                                ),
+                              itemCount: filtered.length,
+                              itemBuilder: (context, index) {
+                                final tool = filtered[index];
+                                return KToolCard(
+                                  tool: tool,
+                                  showCategoryBadge: true,
+                                  onTap: () => context.push(tool.route),
+                                );
+                              },
+                            )
+                          : ListView.separated(
+                              padding: const EdgeInsets.all(KSpacing.md),
+                              itemCount: filtered.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: KSpacing.sm),
+                              itemBuilder: (context, index) {
+                                final tool = filtered[index];
+                                return KToolCard(
+                                  tool: tool,
+                                  onTap: () => context.push(tool.route),
+                                );
+                              },
+                            ),
                     ),
                   ],
                 ),

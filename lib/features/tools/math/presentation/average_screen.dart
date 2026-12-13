@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class AverageScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -19,7 +21,9 @@ class AverageScreen extends ConsumerStatefulWidget {
 }
 
 class _AverageScreenState extends ConsumerState<AverageScreen> {
-  final TextEditingController _ctrl = TextEditingController(text: '12, 15, 23, 42, 55, 68');
+  final TextEditingController _ctrl = TextEditingController(
+    text: '12, 15, 23, 42, 55, 68',
+  );
   AverageResult? _result;
   String? _error;
 
@@ -36,7 +40,10 @@ class _AverageScreenState extends ConsumerState<AverageScreen> {
   }
 
   void _calculate() {
-    final raw = _ctrl.text.replaceAll(',', ' ').split(RegExp(r'\s+')).where((s) => s.isNotEmpty);
+    final raw = _ctrl.text
+        .replaceAll(',', ' ')
+        .split(RegExp(r'\s+'))
+        .where((s) => s.isNotEmpty);
     final numbers = <double>[];
     for (final s in raw) {
       final v = double.tryParse(s);
@@ -59,12 +66,14 @@ class _AverageScreenState extends ConsumerState<AverageScreen> {
       });
 
       final stateJson = jsonEncode({'input': _ctrl.text});
-      ref.read(historyProvider.notifier).add(
-        'Average: ${_ctrl.text}',
-        'Mean: ${res.mean.toStringAsFixed(2)}',
-        toolRoute: '/tools/math/average',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Average: ${_ctrl.text}',
+            'Mean: ${res.mean.toStringAsFixed(2)}',
+            toolRoute: '/tools/math/average',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -78,7 +87,8 @@ class _AverageScreenState extends ConsumerState<AverageScreen> {
     return ToolPageScaffold(
       toolId: 'average',
       title: 'Average & Mean Calculator',
-      description: 'Calculate arithmetic mean, median, sum, and range of number sets.',
+      description:
+          'Calculate arithmetic mean, median, sum, and range of number sets.',
       icon: Icons.functions_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: () {
@@ -102,7 +112,9 @@ class _AverageScreenState extends ConsumerState<AverageScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Arithmetic Mean (Average)',
-            value: _result!.mean.toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
+            value: _result!.mean
+                .toStringAsFixed(4)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             secondaryLabel: 'Sample Size',
             secondaryValue: '${_result!.count} values',
             formula: 'Mean = (Σ x) / N',

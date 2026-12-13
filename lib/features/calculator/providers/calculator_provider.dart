@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
+
 import '../domain/math_engine.dart';
 import '../../history/providers/history_provider.dart';
 import '../../settings/providers/app_settings_provider.dart';
@@ -88,10 +90,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
     } catch (_) {}
 
     final defaultAngle = ref.read(appSettingsProvider).defaultAngleMode;
-    return CalculatorState(
-      memoryValue: mem,
-      angleMode: defaultAngle,
-    );
+    return CalculatorState(memoryValue: mem, angleMode: defaultAngle);
   }
 
   void _pushUndo(String currentExpr) {
@@ -119,10 +118,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
       newExpr = state.expression + text;
     }
 
-    state = state.copyWith(
-      expression: newExpr,
-      hasError: false,
-    );
+    state = state.copyWith(expression: newExpr, hasError: false);
   }
 
   void appendFunction(String func) {
@@ -131,10 +127,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
 
   void setExpression(String expr) {
     _pushUndo(state.expression);
-    state = state.copyWith(
-      expression: expr,
-      hasError: false,
-    );
+    state = state.copyWith(expression: expr, hasError: false);
   }
 
   void insertAt(int index, String text) {
@@ -142,21 +135,19 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
     final clamped = index.clamp(0, state.expression.length);
     final before = state.expression.substring(0, clamped);
     final after = state.expression.substring(clamped);
-    state = state.copyWith(
-      expression: before + text + after,
-      hasError: false,
-    );
+    state = state.copyWith(expression: before + text + after, hasError: false);
   }
 
   void replaceRange(int start, int end, String replacement) {
     _pushUndo(state.expression);
     final clampedStart = start.clamp(0, state.expression.length);
     final clampedEnd = end.clamp(clampedStart, state.expression.length);
-    final newExpr = state.expression.replaceRange(clampedStart, clampedEnd, replacement);
-    state = state.copyWith(
-      expression: newExpr,
-      hasError: false,
+    final newExpr = state.expression.replaceRange(
+      clampedStart,
+      clampedEnd,
+      replacement,
     );
+    state = state.copyWith(expression: newExpr, hasError: false);
   }
 
   void delete() {
@@ -168,20 +159,13 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
       );
     } else if (state.expression != '0') {
       _pushUndo(state.expression);
-      state = state.copyWith(
-        expression: '0',
-        hasError: false,
-      );
+      state = state.copyWith(expression: '0', hasError: false);
     }
   }
 
   void clear() {
     _pushUndo(state.expression);
-    state = state.copyWith(
-      expression: '0',
-      result: '',
-      hasError: false,
-    );
+    state = state.copyWith(expression: '0', result: '', hasError: false);
   }
 
   void undo() {
@@ -229,10 +213,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
 
       // Record in history
       try {
-        ref.read(historyProvider.notifier).add(
-              state.expression,
-              res,
-            );
+        ref.read(historyProvider.notifier).add(state.expression, res);
       } catch (_) {}
     } catch (e) {
       final msg = e.toString().toLowerCase();
@@ -258,10 +239,7 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
         badge = 'Math Error';
       }
 
-      state = state.copyWith(
-        hasError: true,
-        errorType: badge,
-      );
+      state = state.copyWith(hasError: true, errorType: badge);
     }
   }
 
@@ -285,7 +263,9 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
   }
 
   void memoryStore() {
-    final val = double.tryParse(state.result.isNotEmpty ? state.result : state.expression);
+    final val = double.tryParse(
+      state.result.isNotEmpty ? state.result : state.expression,
+    );
     if (val != null) {
       state = state.copyWith(memoryValue: val);
       _persistMemory(val);
@@ -302,7 +282,9 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
   }
 
   void memoryAdd() {
-    final val = double.tryParse(state.result.isNotEmpty ? state.result : state.expression);
+    final val = double.tryParse(
+      state.result.isNotEmpty ? state.result : state.expression,
+    );
     if (val != null) {
       final current = state.memoryValue ?? 0.0;
       final updated = current + val;
@@ -312,7 +294,9 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
   }
 
   void memorySubtract() {
-    final val = double.tryParse(state.result.isNotEmpty ? state.result : state.expression);
+    final val = double.tryParse(
+      state.result.isNotEmpty ? state.result : state.expression,
+    );
     if (val != null) {
       final current = state.memoryValue ?? 0.0;
       final updated = current - val;
@@ -369,5 +353,5 @@ class CalculatorNotifier extends Notifier<CalculatorState> {
 
 final calculatorProvider =
     NotifierProvider<CalculatorNotifier, CalculatorState>(
-  CalculatorNotifier.new,
-);
+      CalculatorNotifier.new,
+    );

@@ -15,7 +15,10 @@ class FinanceEngine {
   }) {
     final n = (compoundingFrequency ?? compoundsPerYear).toDouble();
 
-    if (solveFor == 'principal' && futureValue != null && annualRatePercent != null && timeYears != null) {
+    if (solveFor == 'principal' &&
+        futureValue != null &&
+        annualRatePercent != null &&
+        timeYears != null) {
       final r = (annualRatePercent / 100.0) / n;
       final nt = n * timeYears;
       final p = futureValue / math.pow(1.0 + r, nt);
@@ -26,7 +29,10 @@ class FinanceEngine {
         'annualRatePercent': annualRatePercent,
         'timeYears': timeYears,
       };
-    } else if (solveFor == 'rate' && futureValue != null && principal != null && timeYears != null) {
+    } else if (solveFor == 'rate' &&
+        futureValue != null &&
+        principal != null &&
+        timeYears != null) {
       final nt = n * timeYears;
       final r = n * (math.pow(futureValue / principal, 1.0 / nt) - 1.0);
       final ratePercent = r * 100.0;
@@ -37,7 +43,10 @@ class FinanceEngine {
         'annualRatePercent': ratePercent,
         'timeYears': timeYears,
       };
-    } else if (solveFor == 'time' && futureValue != null && principal != null && annualRatePercent != null) {
+    } else if (solveFor == 'time' &&
+        futureValue != null &&
+        principal != null &&
+        annualRatePercent != null) {
       final r = (annualRatePercent / 100.0) / n;
       final t = math.log(futureValue / principal) / (n * math.log(1.0 + r));
       return {
@@ -73,7 +82,10 @@ class FinanceEngine {
     double? interestAmount,
     String solveFor = 'interest',
   }) {
-    if (solveFor == 'principal' && interestAmount != null && annualRatePercent != null && timeYears != null) {
+    if (solveFor == 'principal' &&
+        interestAmount != null &&
+        annualRatePercent != null &&
+        timeYears != null) {
       final r = annualRatePercent / 100.0;
       final p = interestAmount / (r * timeYears);
       return {
@@ -86,11 +98,7 @@ class FinanceEngine {
       final r = (annualRatePercent ?? 0.0) / 100.0;
       final t = timeYears ?? 0.0;
       final i = p * r * t;
-      return {
-        'principal': p,
-        'interest': i,
-        'finalAmount': p + i,
-      };
+      return {'principal': p, 'interest': i, 'finalAmount': p + i};
     }
   }
 
@@ -131,14 +139,13 @@ class FinanceEngine {
     double? termYears,
     double? timeYears,
     int paymentsPerYear = 12,
-  }) =>
-      calculateLoan(
-        principal: principal,
-        annualRatePercent: annualRatePercent,
-        termYears: termYears,
-        timeYears: timeYears,
-        paymentsPerYear: paymentsPerYear,
-      );
+  }) => calculateLoan(
+    principal: principal,
+    annualRatePercent: annualRatePercent,
+    termYears: termYears,
+    timeYears: timeYears,
+    paymentsPerYear: paymentsPerYear,
+  );
 
   /// Mortgage
   static Map<String, dynamic> calculateMortgage({
@@ -151,8 +158,11 @@ class FinanceEngine {
     double annualHomeInsurance = 0,
     double monthlyHoa = 0,
   }) {
-    final effectiveDown = downPaymentPercent ??
-        (downPayment != null && homePrice > 0 ? (downPayment / homePrice) * 100.0 : 0.0);
+    final effectiveDown =
+        downPaymentPercent ??
+        (downPayment != null && homePrice > 0
+            ? (downPayment / homePrice) * 100.0
+            : 0.0);
     final loanAmount = homePrice * (1.0 - (effectiveDown / 100.0));
     final loanRes = calculateLoan(
       principal: loanAmount,
@@ -230,9 +240,13 @@ class FinanceEngine {
   }) {
     final effectivePrice = pricePerUnit ?? unitPrice ?? 0.0;
     final contributionMargin = effectivePrice - variableCostPerUnit;
-    final breakEvenUnits = contributionMargin > 0 ? fixedCosts / contributionMargin : 0.0;
+    final breakEvenUnits = contributionMargin > 0
+        ? fixedCosts / contributionMargin
+        : 0.0;
     final breakEvenRevenue = breakEvenUnits * effectivePrice;
-    final contributionMarginRatio = effectivePrice > 0 ? (contributionMargin / effectivePrice) * 100.0 : 0.0;
+    final contributionMarginRatio = effectivePrice > 0
+        ? (contributionMargin / effectivePrice) * 100.0
+        : 0.0;
 
     return {
       'contributionMargin': contributionMargin,
@@ -270,12 +284,11 @@ class FinanceEngine {
     if (beginningValue <= 0 || years <= 0) {
       throw ArgumentError('Beginning value and years must be positive');
     }
-    final cagr = (math.pow(endingValue / beginningValue, 1.0 / years) - 1.0) * 100.0;
-    final totalGrowth = ((endingValue - beginningValue) / beginningValue) * 100.0;
-    return {
-      'cagrPercent': cagr,
-      'totalGrowthPercent': totalGrowth,
-    };
+    final cagr =
+        (math.pow(endingValue / beginningValue, 1.0 / years) - 1.0) * 100.0;
+    final totalGrowth =
+        ((endingValue - beginningValue) / beginningValue) * 100.0;
+    return {'cagrPercent': cagr, 'totalGrowthPercent': totalGrowth};
   }
 
   /// ROI
@@ -313,7 +326,9 @@ class FinanceEngine {
     final tipAmount = (billAmount * tipPercent) / 100.0;
     final taxAmount = (billAmount * taxPercent) / 100.0;
     final totalBill = billAmount + tipAmount + taxAmount;
-    final perPerson = numberOfPeople > 0 ? totalBill / numberOfPeople : totalBill;
+    final perPerson = numberOfPeople > 0
+        ? totalBill / numberOfPeople
+        : totalBill;
 
     return {
       'tipAmount': tipAmount,
@@ -334,9 +349,6 @@ class FinanceEngine {
     final rate = exchangeRate ?? sourceToTargetRate ?? 1.0;
     final converted = amount * rate;
     final inverse = rate != 0 ? 1.0 / rate : 0.0;
-    return {
-      'convertedAmount': converted,
-      'inverseRate': inverse,
-    };
+    return {'convertedAmount': converted, 'inverseRate': inverse};
   }
 }

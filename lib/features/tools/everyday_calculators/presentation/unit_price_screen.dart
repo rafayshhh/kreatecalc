@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/everyday_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class UnitPriceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -34,7 +36,8 @@ class _UnitPriceScreenState extends ConsumerState<UnitPriceScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _priceA = data['priceA']?.toString() ?? '12.99';
         _qtyA = data['qtyA']?.toString() ?? '500';
         _priceB = data['priceB']?.toString() ?? '19.99';
@@ -72,13 +75,20 @@ class _UnitPriceScreenState extends ConsumerState<UnitPriceScreen> {
         _unitB = ub;
       });
 
-      final stateJson = jsonEncode({'priceA': _priceA, 'qtyA': _qtyA, 'priceB': _priceB, 'qtyB': _qtyB});
-      ref.read(historyProvider.notifier).add(
-        'Unit Price: \$$_priceA / $_qtyA units',
-        '\$${ua.toStringAsFixed(4)}/unit',
-        toolRoute: '/tools/everyday/unit_price',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'priceA': _priceA,
+        'qtyA': _qtyA,
+        'priceB': _priceB,
+        'qtyB': _qtyB,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Unit Price: \$$_priceA / $_qtyA units',
+            '\$${ua.toStringAsFixed(4)}/unit',
+            toolRoute: '/tools/everyday/unit_price',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _unitA = null;
@@ -121,7 +131,10 @@ class _UnitPriceScreenState extends ConsumerState<UnitPriceScreen> {
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
-        const Text('Option A', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        const Text(
+          'Option A',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
         const SizedBox(height: KSpacing.xs),
         Row(
           children: [
@@ -151,7 +164,10 @@ class _UnitPriceScreenState extends ConsumerState<UnitPriceScreen> {
           ],
         ),
         const SizedBox(height: KSpacing.lg),
-        const Text('Option B (Comparison)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        const Text(
+          'Option B (Comparison)',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
         const SizedBox(height: KSpacing.xs),
         Row(
           children: [
@@ -189,7 +205,9 @@ class _UnitPriceScreenState extends ConsumerState<UnitPriceScreen> {
             label: 'Option A Unit Price',
             value: '\$${_unitA!.toStringAsFixed(4)} / unit',
             secondaryLabel: _unitB != null ? 'Option B Unit Price' : null,
-            secondaryValue: _unitB != null ? '\$${_unitB!.toStringAsFixed(4)} / unit' : null,
+            secondaryValue: _unitB != null
+                ? '\$${_unitB!.toStringAsFixed(4)} / unit'
+                : null,
             formula: 'Unit Price = Total Price / Quantity',
             substitution: bestDeal,
           ),

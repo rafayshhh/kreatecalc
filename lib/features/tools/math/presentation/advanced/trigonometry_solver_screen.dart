@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,17 +8,20 @@ import '../../../../../core/widgets/k_stat_row.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TrigonometrySolverScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const TrigonometrySolverScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<TrigonometrySolverScreen> createState() => _TrigonometrySolverScreenState();
+  ConsumerState<TrigonometrySolverScreen> createState() =>
+      _TrigonometrySolverScreenState();
 }
 
-class _TrigonometrySolverScreenState extends ConsumerState<TrigonometrySolverScreen> {
+class _TrigonometrySolverScreenState
+    extends ConsumerState<TrigonometrySolverScreen> {
   String _angle = '45.0';
   bool _isDegrees = true;
   double? _sin;
@@ -84,12 +88,20 @@ class _TrigonometrySolverScreenState extends ConsumerState<TrigonometrySolverScr
             label: 'Sine sin(θ)',
             value: _sin!.toStringAsFixed(6).replaceAll(RegExp(r'\.?0+\$'), ''),
             secondaryLabel: 'Cosine cos(θ)',
-            secondaryValue: _cos!.toStringAsFixed(6).replaceAll(RegExp(r'\.?0+\$'), ''),
+            secondaryValue: _cos!
+                .toStringAsFixed(6)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'tan(θ) = sin(θ) / cos(θ)',
-            substitution: 'tan(θ) = ${_tan != null ? _tan!.toStringAsFixed(6) : "Undefined"}',
+            substitution:
+                'tan(θ) = ${_tan != null ? _tan!.toStringAsFixed(6) : "Undefined"}',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(label: 'Tangent tan(θ)', value: _tan != null ? _tan!.toStringAsFixed(6) : 'Undefined (Asymptote)'),
+          KStatRow(
+            label: 'Tangent tan(θ)',
+            value: _tan != null
+                ? _tan!.toStringAsFixed(6)
+                : 'Undefined (Asymptote)',
+          ),
         ],
       ],
     );

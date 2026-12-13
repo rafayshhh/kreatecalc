@@ -10,15 +10,9 @@ import '../widgets/calculation_share_card.dart';
 class ShareImagePreviewDialog extends ConsumerStatefulWidget {
   final CalculationShareData data;
 
-  const ShareImagePreviewDialog({
-    super.key,
-    required this.data,
-  });
+  const ShareImagePreviewDialog({super.key, required this.data});
 
-  static Future<void> show(
-    BuildContext context,
-    CalculationShareData data,
-  ) {
+  static Future<void> show(BuildContext context, CalculationShareData data) {
     return showDialog(
       context: context,
       builder: (context) => ShareImagePreviewDialog(data: data),
@@ -47,8 +41,7 @@ class _ShareImagePreviewDialogState
         context,
         bytes,
         filename,
-        text:
-            '${widget.data.title}: ${widget.data.result} • Calculator',
+        text: '${widget.data.title}: ${widget.data.result} • KreateCalc+',
       );
     }
     if (mounted) {
@@ -106,9 +99,7 @@ class _ShareImagePreviewDialogState
           decoration: BoxDecoration(
             color: palette.backgroundElevated,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: palette.glassBorder,
-            ),
+            border: Border.all(color: palette.glassBorder),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -139,10 +130,7 @@ class _ShareImagePreviewDialogState
                   ],
                 ),
               ),
-              Divider(
-                color: palette.glassBorder,
-                height: 1,
-              ),
+              Divider(color: palette.glassBorder, height: 1),
 
               // Preview Card Area
               Flexible(
@@ -151,18 +139,13 @@ class _ShareImagePreviewDialogState
                   child: Center(
                     child: RepaintBoundary(
                       key: _boundaryKey,
-                      child: CalculationShareCard(
-                        data: widget.data,
-                      ),
+                      child: CalculationShareCard(data: widget.data),
                     ),
                   ),
                 ),
               ),
 
-              Divider(
-                color: palette.glassBorder,
-                height: 1,
-              ),
+              Divider(color: palette.glassBorder, height: 1),
 
               // Bottom Actions
               Padding(
@@ -177,10 +160,7 @@ class _ShareImagePreviewDialogState
                       onPressed: _isProcessing
                           ? null
                           : () => Navigator.of(context).pop(),
-                      child: Text(
-                        'Close',
-                        style: TextStyle(color: textMuted),
-                      ),
+                      child: Text('Close', style: TextStyle(color: textMuted)),
                     ),
                     OutlinedButton.icon(
                       icon: const Icon(Icons.copy_rounded, size: 16),

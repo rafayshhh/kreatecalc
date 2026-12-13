@@ -47,8 +47,12 @@ class EcosystemScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: KSpacing.sm),
                 Text(
-                  'A completely open-source, offline-first mathematical toolbox and high-precision calculator engine developed by Muhammad Abdul Rafay (@rafayshhh). Built with Flutter, Riverpod, and pure-Dart computation algorithms.',
-                  style: TextStyle(color: textSecondary, fontSize: 13, height: 1.5),
+                  'A completely open-source, offline-first mathematical toolbox and high-precision calculator engine developed by RafayShhh. Built with Flutter, Riverpod, and pure-Dart computation algorithms.',
+                  style: TextStyle(
+                    color: textSecondary,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
                 ),
                 const SizedBox(height: KSpacing.md),
                 ElevatedButton.icon(
@@ -67,7 +71,10 @@ class EcosystemScreen extends StatelessWidget {
           ),
           const SizedBox(height: KSpacing.xl),
           Padding(
-            padding: const EdgeInsets.only(left: KSpacing.sm, bottom: KSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: KSpacing.sm,
+              bottom: KSpacing.sm,
+            ),
             child: Text(
               'MODULE ARCHITECTURE',
               style: TextStyle(

@@ -7,7 +7,10 @@ class Geometry3DEngine {
   /// Solves a triangle from 3 known sides (SSS):
   static Map<String, dynamic> solveTriangleSSS(double a, double b, double c) {
     if (a + b <= c || a + c <= b || b + c <= a) {
-      return {'isValid': false, 'error': 'Triangle Inequality violated: sum of any 2 sides must be greater than third side.'};
+      return {
+        'isValid': false,
+        'error': 'Triangle Inequality violated: sum of any 2 sides must be greater than third side.',
+      };
     }
 
     final s = (a + b + c) / 2.0;
@@ -42,7 +45,10 @@ class Geometry3DEngine {
   }
 
   /// Circle geometry metrics:
-  static Map<String, dynamic> circleMetrics(double radius, {double angleDeg = 360.0}) {
+  static Map<String, dynamic> circleMetrics(
+    double radius, {
+    double angleDeg = 360.0,
+  }) {
     final diameter = 2 * radius;
     final circumference = 2 * math.pi * radius;
     final area = math.pi * radius * radius;
@@ -86,7 +92,8 @@ class Geometry3DEngine {
     final surfaceArea = 4 * math.pi * radius * radius;
     final volume = (4.0 / 3.0) * math.pi * math.pow(radius, 3);
     final hemisphereVol = volume / 2.0;
-    final hemisphereArea = 3 * math.pi * radius * radius; // including circular base
+    final hemisphereArea =
+        3 * math.pi * radius * radius; // including circular base
 
     return {
       'radius': radius,
@@ -134,10 +141,18 @@ class Geometry3DEngine {
   }
 
   /// Rectangular pyramid:
-  static Map<String, dynamic> pyramid(double baseLength, double baseWidth, double height) {
+  static Map<String, dynamic> pyramid(
+    double baseLength,
+    double baseWidth,
+    double height,
+  ) {
     final baseArea = baseLength * baseWidth;
-    final slantLength = math.sqrt(height * height + math.pow(baseWidth / 2.0, 2));
-    final slantWidth = math.sqrt(height * height + math.pow(baseLength / 2.0, 2));
+    final slantLength = math.sqrt(
+      height * height + math.pow(baseWidth / 2.0, 2),
+    );
+    final slantWidth = math.sqrt(
+      height * height + math.pow(baseLength / 2.0, 2),
+    );
     final lateralArea = baseLength * slantLength + baseWidth * slantWidth;
     final totalArea = baseArea + lateralArea;
     final volume = (1.0 / 3.0) * baseArea * height;
@@ -154,10 +169,16 @@ class Geometry3DEngine {
   }
 
   /// Rectangular prism:
-  static Map<String, dynamic> prism(double length, double width, double height) {
+  static Map<String, dynamic> prism(
+    double length,
+    double width,
+    double height,
+  ) {
     final surfaceArea = 2 * (length * width + length * height + width * height);
     final volume = length * width * height;
-    final spaceDiagonal = math.sqrt(length * length + width * width + height * height);
+    final spaceDiagonal = math.sqrt(
+      length * length + width * width + height * height,
+    );
 
     return {
       'length': length,
@@ -177,7 +198,8 @@ class Geometry3DEngine {
 
     // Ramanujan second approximation for perimeter:
     final h = math.pow((a - b) / (a + b), 2);
-    final perimeter = math.pi * (a + b) * (1 + (3 * h) / (10 + math.sqrt(4 - 3 * h)));
+    final perimeter =
+        math.pi * (a + b) * (1 + (3 * h) / (10 + math.sqrt(4 - 3 * h)));
 
     final c = math.sqrt(a * a - b * b); // Linear eccentricity (focal distance)
     final eccentricity = a > 0 ? c / a : 0.0;
@@ -195,7 +217,8 @@ class Geometry3DEngine {
 
   /// Parabola: y = a*x^2 + b*x + c
   static Map<String, dynamic> parabola(double a, double b, double c) {
-    if (a.abs() < 1e-12) return {'error': 'Coefficient "a" cannot be 0 in a parabola.'};
+    if (a.abs() < 1e-12)
+      return {'error': 'Coefficient "a" cannot be 0 in a parabola.'};
 
     final h = -b / (2 * a);
     final k = c - (b * b) / (4 * a);
@@ -236,7 +259,10 @@ class Geometry3DEngine {
 
   /// Torus: major radius R (center to tube center), minor radius r (tube radius)
   static Map<String, dynamic> torus(double majorR, double minorR) {
-    if (minorR > majorR) return {'error': 'Minor radius r cannot be greater than major radius R for ring torus'};
+    if (minorR > majorR)
+      return {
+        'error': 'Minor radius r cannot be greater than major radius R for ring torus',
+      };
     final surfaceArea = 4 * math.pi * math.pi * majorR * minorR;
     final volume = 2 * math.pi * math.pi * majorR * minorR * minorR;
 

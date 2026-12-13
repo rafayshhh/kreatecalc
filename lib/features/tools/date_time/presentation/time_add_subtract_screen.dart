@@ -5,14 +5,16 @@ import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TimeAddSubtractScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const TimeAddSubtractScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<TimeAddSubtractScreen> createState() => _TimeAddSubtractScreenState();
+  ConsumerState<TimeAddSubtractScreen> createState() =>
+      _TimeAddSubtractScreenState();
 }
 
 class _TimeAddSubtractScreenState extends ConsumerState<TimeAddSubtractScreen> {
@@ -22,11 +24,15 @@ class _TimeAddSubtractScreenState extends ConsumerState<TimeAddSubtractScreen> {
   String _minutes = '30';
 
   Future<void> _selectTime() async {
-    final picked = await showTimePicker(context: context, initialTime: _initialTime);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _initialTime,
+    );
     if (picked != null) setState(() => _initialTime = picked);
   }
 
-  String _formatTod(TimeOfDay t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+  String _formatTod(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +40,8 @@ class _TimeAddSubtractScreenState extends ConsumerState<TimeAddSubtractScreen> {
     final m = int.tryParse(_minutes) ?? 0;
     final totalDelta = (h * 60 + m) * (_isAdd ? 1 : -1);
 
-    int totalMin = (_initialTime.hour * 60 + _initialTime.minute + totalDelta) % (24 * 60);
+    int totalMin =
+        (_initialTime.hour * 60 + _initialTime.minute + totalDelta) % (24 * 60);
     if (totalMin < 0) totalMin += 24 * 60;
     final outTime = TimeOfDay(hour: totalMin ~/ 60, minute: totalMin % 60);
 
@@ -52,9 +59,18 @@ class _TimeAddSubtractScreenState extends ConsumerState<TimeAddSubtractScreen> {
       }),
       inputs: [
         ListTile(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Colors.white24)),
-          title: const Text('Base Clock Time', style: TextStyle(fontSize: 12, color: Colors.grey)),
-          subtitle: Text(_formatTod(_initialTime), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Colors.white24),
+          ),
+          title: const Text(
+            'Base Clock Time',
+            style: TextStyle(fontSize: 12, color: Colors.grey),
+          ),
+          subtitle: Text(
+            _formatTod(_initialTime),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          ),
           trailing: const Icon(Icons.access_time_rounded),
           onTap: _selectTime,
         ),
@@ -97,7 +113,8 @@ class _TimeAddSubtractScreenState extends ConsumerState<TimeAddSubtractScreen> {
           secondaryLabel: 'Delta',
           secondaryValue: '${_isAdd ? "+" : "-"}\$h h \$m m',
           formula: 'Time_out = Time_in ± ΔTime',
-          substitution: '${_formatTod(_initialTime)} ${_isAdd ? "+" : "-"} \$h h \$m m = ${_formatTod(outTime)}',
+          substitution:
+              '${_formatTod(_initialTime)} ${_isAdd ? "+" : "-"} \$h h \$m m = ${_formatTod(outTime)}',
         ),
       ],
     );

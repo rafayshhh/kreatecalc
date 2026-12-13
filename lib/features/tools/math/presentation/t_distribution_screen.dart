@@ -15,7 +15,8 @@ class TDistributionScreen extends ConsumerStatefulWidget {
   const TDistributionScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<TDistributionScreen> createState() => _TDistributionScreenState();
+  ConsumerState<TDistributionScreen> createState() =>
+      _TDistributionScreenState();
 }
 
 class _TDistributionScreenState extends ConsumerState<TDistributionScreen> {
@@ -27,9 +28,11 @@ class _TDistributionScreenState extends ConsumerState<TDistributionScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _sampleMean = map['sampleMean']?.toString() ?? '105.0';
         _popMean = map['popMean']?.toString() ?? '100.0';
         _s = map['s']?.toString() ?? '12.0';
@@ -49,8 +52,15 @@ class _TDistributionScreenState extends ConsumerState<TDistributionScreen> {
 
   void _logHistory(String expression, String result) {
     try {
-      final stateJson = jsonEncode({'sampleMean': _sampleMean, 'popMean': _popMean, 's': _s, 'n': _n});
-      ref.read(historyProvider.notifier).add(
+      final stateJson = jsonEncode({
+        'sampleMean': _sampleMean,
+        'popMean': _popMean,
+        's': _s,
+        'n': _n,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/t_distribution',
@@ -61,7 +71,6 @@ class _TDistributionScreenState extends ConsumerState<TDistributionScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final sampleMean = double.tryParse(_sampleMean) ?? 0.0;
     final popMean = double.tryParse(_popMean) ?? 0.0;
     final s = double.tryParse(_s) ?? 1.0;
@@ -76,37 +85,41 @@ class _TDistributionScreenState extends ConsumerState<TDistributionScreen> {
       description: 'Computes degrees of freedom df = n - 1, t-score, and critical thresholds',
       formula: 't = (x̄ - μ₀) / (s / √n),  df = n - 1',
       onReset: _reset,
-      onSave: () => _logHistory('t-test x̄=$sampleMean, μ=$popMean, n=$n', 't=${tScore.toStringAsFixed(2)}, df=$df'),
+      onSave: () => _logHistory(
+        't-test x̄=$sampleMean, μ=$popMean, n=$n',
+        't=${tScore.toStringAsFixed(2)}, df=$df',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 't = ${tScore.toStringAsFixed(3)}',
-          details: 'Degrees of Freedom (df): $df\nt-Score: ${tScore.toStringAsFixed(4)}\nStandard Error (SE): ${se.toStringAsFixed(4)}\nSample Size: $n\nHypothesis: H₀: μ = $popMean vs H₁: μ ≠ $popMean',
+          details:
+              'Degrees of Freedom (df): $df\nt-Score: ${tScore.toStringAsFixed(4)}\nStandard Error (SE): ${se.toStringAsFixed(4)}\nSample Size: $n\nHypothesis: H₀: μ = $popMean vs H₁: μ ≠ $popMean',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Sample Mean x̄',
-            initialValue: _sampleMean,
-            onChanged: (val) => setState(() => _sampleMean = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Hypothesized Mean μ₀',
-            initialValue: _popMean,
-            onChanged: (val) => setState(() => _popMean = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Sample Std Dev s',
-            initialValue: _s,
-            onChanged: (val) => setState(() => _s = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Sample Size n',
-            initialValue: _n,
-            onChanged: (val) => setState(() => _n = val),
-          ),
+        PremiumNumericField(
+          label: 'Sample Mean x̄',
+          initialValue: _sampleMean,
+          onChanged: (val) => setState(() => _sampleMean = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Hypothesized Mean μ₀',
+          initialValue: _popMean,
+          onChanged: (val) => setState(() => _popMean = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Sample Std Dev s',
+          initialValue: _s,
+          onChanged: (val) => setState(() => _s = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Sample Size n',
+          initialValue: _n,
+          onChanged: (val) => setState(() => _n = val),
+        ),
       ],
     );
   }

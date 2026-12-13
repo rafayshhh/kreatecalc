@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,14 +11,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/chemistry_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class StoichiometryScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const StoichiometryScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<StoichiometryScreen> createState() => _StoichiometryScreenState();
+  ConsumerState<StoichiometryScreen> createState() =>
+      _StoichiometryScreenState();
 }
 
 class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
@@ -36,7 +39,8 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _reactantFormula = data['reactantFormula']?.toString() ?? 'H2';
         _productFormula = data['productFormula']?.toString() ?? 'H2O';
         _reactantMoles = data['reactantMoles']?.toString() ?? '2.0';
@@ -62,7 +66,9 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
     }
 
     try {
-      final productMolarMass = ChemistryEngine.calculateMolarMass(_productFormula).totalMolarMass;
+      final productMolarMass = ChemistryEngine.calculateMolarMass(
+        _productFormula,
+      ).totalMolarMass;
       final outMoles = moles * (cOut / cIn);
       final grams = outMoles * productMolarMass;
 
@@ -80,12 +86,14 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
         'productCoeff': _productCoeff,
       });
 
-      ref.read(historyProvider.notifier).add(
-        'Stoichiometry: $_reactantMoles mol $_reactantFormula -> $_productFormula',
-        '${grams.toStringAsFixed(2)} g',
-        toolRoute: '/tools/chemistry/stoichiometry',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Stoichiometry: $_reactantMoles mol $_reactantFormula -> $_productFormula',
+            '${grams.toStringAsFixed(2)} g',
+            toolRoute: '/tools/chemistry/stoichiometry',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _yieldMoles = null;
@@ -118,7 +126,8 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
       inputs: [
         const KFormulaCard(
           formula: 'a A  ➔  b B  ⟹  n_B = n_A × (b / a)',
-          description: 'Mole ratio determination from balanced reaction coefficients.',
+          description:
+              'Mole ratio determination from balanced reaction coefficients.',
         ),
         const SizedBox(height: KSpacing.md),
         Row(
@@ -127,7 +136,10 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
               flex: 2,
               child: TextFormField(
                 initialValue: _reactantFormula,
-                decoration: const InputDecoration(labelText: 'Reactant (A)', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Reactant (A)',
+                  border: OutlineInputBorder(),
+                ),
                 onChanged: (v) {
                   _reactantFormula = v.trim();
                   _calculate();
@@ -164,7 +176,10 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
               flex: 2,
               child: TextFormField(
                 initialValue: _productFormula,
-                decoration: const InputDecoration(labelText: 'Product (B)', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Product (B)',
+                  border: OutlineInputBorder(),
+                ),
                 onChanged: (v) {
                   _productFormula = v.trim();
                   _calculate();
@@ -195,12 +210,14 @@ class _StoichiometryScreenState extends ConsumerState<StoichiometryScreen> {
             secondaryLabel: 'Theoretical Moles',
             secondaryValue: '${_yieldMoles!.toStringAsFixed(2)} mol',
             formula: 'n_B = n_A × (b/a)',
-            substitution: 'n_$_productFormula = $_reactantMoles mol × ($_productCoeff/$_reactantCoeff) = ${_yieldMoles!.toStringAsFixed(2)} mol',
+            substitution:
+                'n_$_productFormula = $_reactantMoles mol × ($_productCoeff/$_reactantCoeff) = ${_yieldMoles!.toStringAsFixed(2)} mol',
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(
             label: 'Product Formula Mass',
-            value: '${ChemistryEngine.calculateMolarMass(_productFormula).totalMolarMass.toStringAsFixed(3)} g/mol',
+            value:
+                '${ChemistryEngine.calculateMolarMass(_productFormula).totalMolarMass.toStringAsFixed(3)} g/mol',
           ),
         ],
       ],

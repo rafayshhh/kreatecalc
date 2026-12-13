@@ -157,7 +157,10 @@ class DateTimeEngine {
     }
 
     final holidaySet = holidays
-        .map((h) => '${h.year}-${h.month.toString().padLeft(2, '0')}-${h.day.toString().padLeft(2, '0')}')
+        .map(
+          (h) =>
+              '${h.year}-${h.month.toString().padLeft(2, '0')}-${h.day.toString().padLeft(2, '0')}',
+        )
         .toSet();
 
     int totalCalendarDays = e.difference(s).inDays + 1;
@@ -170,7 +173,8 @@ class DateTimeEngine {
     DateTime curr = s;
     while (!curr.isAfter(e)) {
       final isWknd = weekendDays.contains(curr.weekday);
-      final key = '${curr.year}-${curr.month.toString().padLeft(2, '0')}-${curr.day.toString().padLeft(2, '0')}';
+      final key =
+          '${curr.year}-${curr.month.toString().padLeft(2, '0')}-${curr.day.toString().padLeft(2, '0')}';
       final isHol = holidaySet.contains(key);
 
       if (isWknd) {
@@ -207,13 +211,23 @@ class DateTimeEngine {
     final isSubtract = operation.toLowerCase() == 'subtract';
     final sign = isSubtract ? -1 : 1;
 
-    int totalMonths = initialDate.year * 12 + (initialDate.month - 1) + sign * (years * 12 + months);
+    int totalMonths =
+        initialDate.year * 12 +
+        (initialDate.month - 1) +
+        sign * (years * 12 + months);
     int newYear = totalMonths ~/ 12;
     int newMonth = (totalMonths % 12) + 1;
     int maxDay = daysInMonth(newYear, newMonth);
     int newDay = initialDate.day > maxDay ? maxDay : initialDate.day;
 
-    DateTime intermediate = DateTime(newYear, newMonth, newDay, initialDate.hour, initialDate.minute, initialDate.second);
+    DateTime intermediate = DateTime(
+      newYear,
+      newMonth,
+      newDay,
+      initialDate.hour,
+      initialDate.minute,
+      initialDate.second,
+    );
     int additionalDays = sign * (weeks * 7 + days);
     DateTime result = intermediate.add(Duration(days: additionalDays));
 
@@ -240,13 +254,23 @@ class DateTimeEngine {
     required bool isSubtract,
   }) {
     final sign = isSubtract ? -1 : 1;
-    int totalMonths = initialDate.year * 12 + (initialDate.month - 1) + sign * (years * 12 + months);
+    int totalMonths =
+        initialDate.year * 12 +
+        (initialDate.month - 1) +
+        sign * (years * 12 + months);
     int newYear = totalMonths ~/ 12;
     int newMonth = (totalMonths % 12) + 1;
     int maxDay = daysInMonth(newYear, newMonth);
     int newDay = initialDate.day > maxDay ? maxDay : initialDate.day;
 
-    DateTime intermediate = DateTime(newYear, newMonth, newDay, initialDate.hour, initialDate.minute, initialDate.second);
+    DateTime intermediate = DateTime(
+      newYear,
+      newMonth,
+      newDay,
+      initialDate.hour,
+      initialDate.minute,
+      initialDate.second,
+    );
     Duration delta = Duration(
       days: sign * days,
       hours: sign * hours,
@@ -340,7 +364,8 @@ class DateTimeEngine {
     final parts = <String>[];
     if (years > 0) parts.add('$years ${years == 1 ? "year" : "years"}');
     if (months > 0) parts.add('$months ${months == 1 ? "month" : "months"}');
-    if (days > 0 || parts.isEmpty) parts.add('$days ${days == 1 ? "day" : "days"}');
+    if (days > 0 || parts.isEmpty)
+      parts.add('$days ${days == 1 ? "day" : "days"}');
 
     String summary = parts.join(', ');
     if (isNegative) summary = '-($summary)';

@@ -75,10 +75,7 @@ class RelatedToolsSection extends StatelessWidget {
                         tool.description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: textSecondary,
-                          fontSize: 11,
-                        ),
+                        style: TextStyle(color: textSecondary, fontSize: 11),
                       ),
                     ],
                   ),

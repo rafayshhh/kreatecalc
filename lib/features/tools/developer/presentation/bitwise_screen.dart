@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/developer_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class BitwiseScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -32,7 +34,8 @@ class _BitwiseScreenState extends ConsumerState<BitwiseScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _valA = data['valA']?.toString() ?? '42';
         _valB = data['valB']?.toString() ?? '15';
         _op = data['op'] ?? 'AND';
@@ -55,13 +58,20 @@ class _BitwiseScreenState extends ConsumerState<BitwiseScreen> {
         _result = res;
       });
 
-      final stateJson = jsonEncode({'valA': _valA, 'valB': _valB, 'op': _op, 'wordSize': _wordSize});
-      ref.read(historyProvider.notifier).add(
-        'Bitwise: $_valA $_op ${_op == "NOT" ? "" : _valB}',
-        res.decimal,
-        toolRoute: '/tools/developer/bitwise',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'valA': _valA,
+        'valB': _valB,
+        'op': _op,
+        'wordSize': _wordSize,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Bitwise: $_valA $_op ${_op == "NOT" ? "" : _valB}',
+            res.decimal,
+            toolRoute: '/tools/developer/bitwise',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -95,7 +105,10 @@ class _BitwiseScreenState extends ConsumerState<BitwiseScreen> {
             Expanded(
               child: TextFormField(
                 initialValue: _valA,
-                decoration: const InputDecoration(labelText: 'Operand A (Dec or 0x Hex)', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Operand A (Dec or 0x Hex)',
+                  border: OutlineInputBorder(),
+                ),
                 onChanged: (v) {
                   _valA = v.trim();
                   _calculate();
@@ -107,7 +120,10 @@ class _BitwiseScreenState extends ConsumerState<BitwiseScreen> {
               Expanded(
                 child: TextFormField(
                   initialValue: _valB,
-                  decoration: const InputDecoration(labelText: 'Operand B (Dec or 0x Hex)', border: OutlineInputBorder()),
+                  decoration: const InputDecoration(
+                    labelText: 'Operand B (Dec or 0x Hex)',
+                    border: OutlineInputBorder(),
+                  ),
                   onChanged: (v) {
                     _valB = v.trim();
                     _calculate();

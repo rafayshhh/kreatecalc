@@ -8,7 +8,8 @@ import '../../../../core/widgets/k_error_card.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/fuel_cost_provider.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class FuelCostScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;

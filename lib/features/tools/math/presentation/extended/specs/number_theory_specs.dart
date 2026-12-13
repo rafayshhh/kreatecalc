@@ -13,10 +13,22 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Lists all integer divisors, count τ(n), sum σ(n), aliquot sum s(n), and classifies Perfect/Abundant/Deficient numbers.',
     icon: Icons.tag_rounded,
     subcategory: ToolSubcategory.numberTheory,
-    keywords: ['divisors', 'perfect number', 'aliquot', 'abundant', 'deficient', 'sigma', 'tau'],
+    keywords: [
+      'divisors',
+      'perfect number',
+      'aliquot',
+      'abundant',
+      'deficient',
+      'sigma',
+      'tau',
+    ],
     formula: 'τ(n) = Σ 1,  σ(n) = Σ d | n,  s(n) = σ(n) - n',
     fields: [
-      MathFieldSpec.integer(key: 'n', label: 'Positive Integer n', defaultValue: '28'),
+      MathFieldSpec.integer(
+        key: 'n',
+        label: 'Positive Integer n',
+        defaultValue: '28',
+      ),
     ],
     presets: const [
       MathPreset('Perfect 28', {'n': '28'}),
@@ -27,7 +39,8 @@ final List<MathToolSpec> numberTheorySpecs = [
       final n = MathToolSpec.reqInt(v, 'n', 'Integer n');
       final res = NumberTheoryDiscreteEngine.analyzeDivisors(n);
       final divs = res['divisors'] as List<int>;
-      final preview = divs.take(25).join(', ') + (divs.length > 25 ? ', ...' : '');
+      final preview =
+          divs.take(25).join(', ') + (divs.length > 25 ? ', ...' : '');
       return MathToolOutput(
         primaryLabel: 'Divisor Count τ($n)',
         primaryValue: '${res['tau']}',
@@ -35,7 +48,11 @@ final List<MathToolSpec> numberTheorySpecs = [
         secondaryValue: res['classification'] as String,
         details: 'Divisors: [$preview]',
         stats: [
-          MathStatItem('Sum of Divisors σ(n)', '${res['sigma']}', highlighted: true),
+          MathStatItem(
+            'Sum of Divisors σ(n)',
+            '${res['sigma']}',
+            highlighted: true,
+          ),
           MathStatItem('Aliquot Sum s(n)', '${res['aliquotSum']}'),
         ],
       );
@@ -49,11 +66,25 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Runs Sieve of Eratosthenes over [A, B], counts twin primes, and compares π(B) to B/ln(B).',
     icon: Icons.filter_list_rounded,
     subcategory: ToolSubcategory.numberTheory,
-    keywords: ['prime sieve', 'eratosthenes', 'prime counting', 'twin primes', 'number theory'],
+    keywords: [
+      'prime sieve',
+      'eratosthenes',
+      'prime counting',
+      'twin primes',
+      'number theory',
+    ],
     formula: 'Prime Number Theorem: π(x) ~ x / ln(x)',
     fields: [
-      MathFieldSpec.integer(key: 'start', label: 'Start Bound A', defaultValue: '1'),
-      MathFieldSpec.integer(key: 'end', label: 'End Bound B', defaultValue: '100'),
+      MathFieldSpec.integer(
+        key: 'start',
+        label: 'Start Bound A',
+        defaultValue: '1',
+      ),
+      MathFieldSpec.integer(
+        key: 'end',
+        label: 'End Bound B',
+        defaultValue: '100',
+      ),
     ],
     compute: (v) {
       final res = NumberTheoryDiscreteEngine.primeSieveRange(
@@ -68,7 +99,10 @@ final List<MathToolSpec> numberTheorySpecs = [
         details: 'Primes: ${res['preview']}',
         stats: [
           MathStatItem('Twin Prime Pairs in Range', '${res['twinPairsCount']}'),
-          MathStatItem('PNT Estimate B / ln(B)', MathToolSpec.fmt(res['pntEstimate'] as double, decimals: 2)),
+          MathStatItem(
+            'PNT Estimate B / ln(B)',
+            MathToolSpec.fmt(res['pntEstimate'] as double, decimals: 2),
+          ),
         ],
       );
     },
@@ -81,7 +115,14 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Computes arbitrary-precision BigInt terms and partial sums for Lucas, Tribonacci, and Pell sequences.',
     icon: Icons.format_list_numbered_rounded,
     subcategory: ToolSubcategory.discreteMath,
-    keywords: ['lucas', 'tribonacci', 'pell', 'recurrence', 'sequence', 'metallic ratio'],
+    keywords: [
+      'lucas',
+      'tribonacci',
+      'pell',
+      'recurrence',
+      'sequence',
+      'metallic ratio',
+    ],
     formula: 'Lucas: Lₙ = Lₙ₋₁ + Lₙ₋₂ | Pell: Pₙ = 2Pₙ₋₁ + Pₙ₋₂',
     fields: [
       MathFieldSpec.choice(
@@ -94,7 +135,11 @@ final List<MathToolSpec> numberTheorySpecs = [
           MathFieldChoice('pell', 'Pell (0,1,2,5...)'),
         ],
       ),
-      MathFieldSpec.integer(key: 'n', label: 'Term Index n (0–150)', defaultValue: '10'),
+      MathFieldSpec.integer(
+        key: 'n',
+        label: 'Term Index n (0–150)',
+        defaultValue: '10',
+      ),
     ],
     compute: (v) {
       final kind = v['kind'] ?? 'lucas';
@@ -108,7 +153,11 @@ final List<MathToolSpec> numberTheorySpecs = [
         secondaryValue: res['partialSum'] as String,
         details: 'Leading Terms: ${res['preview']}',
         stats: [
-          if (ratio != null) MathStatItem('Ratio a_$n / a_${n - 1}', MathToolSpec.fmt(ratio, decimals: 8)),
+          if (ratio != null)
+            MathStatItem(
+              'Ratio a_$n / a_${n - 1}',
+              MathToolSpec.fmt(ratio, decimals: 8),
+            ),
         ],
       );
     },
@@ -121,11 +170,24 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Expands real numbers into simple continued fraction [a₀; a₁, ...] and rational convergents hₖ/kₖ.',
     icon: Icons.linear_scale_rounded,
     subcategory: ToolSubcategory.numberTheory,
-    keywords: ['continued fraction', 'convergents', 'rational approximation', 'diophantine'],
+    keywords: [
+      'continued fraction',
+      'convergents',
+      'rational approximation',
+      'diophantine',
+    ],
     formula: 'x = a₀ + 1 / (a₁ + 1 / (a₂ + ...))',
     fields: [
-      MathFieldSpec.number(key: 'x', label: 'Real Value x', defaultValue: '3.141592653589793'),
-      MathFieldSpec.integer(key: 'terms', label: 'Max Terms (1–20)', defaultValue: '6'),
+      MathFieldSpec.number(
+        key: 'x',
+        label: 'Real Value x',
+        defaultValue: '3.141592653589793',
+      ),
+      MathFieldSpec.integer(
+        key: 'terms',
+        label: 'Max Terms (1–20)',
+        defaultValue: '6',
+      ),
     ],
     presets: const [
       MathPreset('π ≈ 3.14159...', {'x': '3.141592653589793', 'terms': '5'}),
@@ -134,7 +196,10 @@ final List<MathToolSpec> numberTheorySpecs = [
     compute: (v) {
       final x = MathToolSpec.reqNum(v, 'x', 'Real value x');
       final terms = MathToolSpec.reqInt(v, 'terms', 'Max terms');
-      final res = NumberTheoryDiscreteEngine.continuedFraction(x, maxTerms: terms);
+      final res = NumberTheoryDiscreteEngine.continuedFraction(
+        x,
+        maxTerms: terms,
+      );
       final convs = res['convergents'] as List<String>;
       return MathToolOutput(
         primaryLabel: 'Continued Fraction Notation',
@@ -143,7 +208,10 @@ final List<MathToolSpec> numberTheorySpecs = [
         secondaryValue: res['bestConvergent'] as String,
         details: 'Convergent Sequence: ${convs.join(' → ')}',
         stats: [
-          MathStatItem('Approximation Error', MathToolSpec.fmt(res['approximationError'] as double, decimals: 10)),
+          MathStatItem(
+            'Approximation Error',
+            MathToolSpec.fmt(res['approximationError'] as double, decimals: 10),
+          ),
         ],
       );
     },
@@ -156,11 +224,26 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Computes exact BigInt Catalan Cₙ, Stirling S(n,k), Bell Bₙ, and subfactorial derangements !n.',
     icon: Icons.grid_view_rounded,
     subcategory: ToolSubcategory.discreteMath,
-    keywords: ['catalan', 'stirling', 'bell number', 'derangements', 'subfactorial', 'combinatorics'],
+    keywords: [
+      'catalan',
+      'stirling',
+      'bell number',
+      'derangements',
+      'subfactorial',
+      'combinatorics',
+    ],
     formula: 'Cₙ = C(2n,n)/(n+1)  |  Bₙ = Σ S(n,k)',
     fields: [
-      MathFieldSpec.integer(key: 'n', label: 'Set Size n (0–80)', defaultValue: '6'),
-      MathFieldSpec.integer(key: 'k', label: 'Partition Blocks k (0 ≤ k ≤ n)', defaultValue: '3'),
+      MathFieldSpec.integer(
+        key: 'n',
+        label: 'Set Size n (0–80)',
+        defaultValue: '6',
+      ),
+      MathFieldSpec.integer(
+        key: 'k',
+        label: 'Partition Blocks k (0 ≤ k ≤ n)',
+        defaultValue: '3',
+      ),
     ],
     compute: (v) {
       final n = MathToolSpec.reqInt(v, 'n', 'n');
@@ -172,8 +255,16 @@ final List<MathToolSpec> numberTheorySpecs = [
         secondaryLabel: 'Bell Number B_$n',
         secondaryValue: res['bell'] as String,
         stats: [
-          MathStatItem('Stirling S($n, $k)', res['stirling2'] as String, highlighted: true),
-          MathStatItem('Derangements !$n', res['derangements'] as String, highlighted: true),
+          MathStatItem(
+            'Stirling S($n, $k)',
+            res['stirling2'] as String,
+            highlighted: true,
+          ),
+          MathStatItem(
+            'Derangements !$n',
+            res['derangements'] as String,
+            highlighted: true,
+          ),
         ],
       );
     },
@@ -186,10 +277,19 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Computes exact BigInt partition count p(n) and distinct-part partitions q(n).',
     icon: Icons.segment_rounded,
     subcategory: ToolSubcategory.discreteMath,
-    keywords: ['integer partition', 'euler partition', 'distinct parts', 'combinatorics'],
+    keywords: [
+      'integer partition',
+      'euler partition',
+      'distinct parts',
+      'combinatorics',
+    ],
     formula: 'Σ p(n)xⁿ = Π (1 - xᵏ)⁻¹',
     fields: [
-      MathFieldSpec.integer(key: 'n', label: 'Integer n (0–400)', defaultValue: '25'),
+      MathFieldSpec.integer(
+        key: 'n',
+        label: 'Integer n (0–400)',
+        defaultValue: '25',
+      ),
     ],
     compute: (v) {
       final n = MathToolSpec.reqInt(v, 'n', 'n');
@@ -210,23 +310,45 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Computes A ∪ B, A ∩ B, A \\ B, B \\ A, symmetric difference A Δ B, and Jaccard similarity.',
     icon: Icons.join_inner_rounded,
     subcategory: ToolSubcategory.discreteMath,
-    keywords: ['set theory', 'union', 'intersection', 'symmetric difference', 'jaccard', 'venn'],
+    keywords: [
+      'set theory',
+      'union',
+      'intersection',
+      'symmetric difference',
+      'jaccard',
+      'venn',
+    ],
     formula: 'J(A, B) = |A ∩ B| / |A ∪ B|',
     fields: [
-      MathFieldSpec.text(key: 'setA', label: 'Set A (comma-separated)', defaultValue: '1, 2, 3, 4, 5'),
-      MathFieldSpec.text(key: 'setB', label: 'Set B (comma-separated)', defaultValue: '3, 4, 5, 6, 7'),
+      MathFieldSpec.text(
+        key: 'setA',
+        label: 'Set A (comma-separated)',
+        defaultValue: '1, 2, 3, 4, 5',
+      ),
+      MathFieldSpec.text(
+        key: 'setB',
+        label: 'Set B (comma-separated)',
+        defaultValue: '3, 4, 5, 6, 7',
+      ),
     ],
     compute: (v) {
-      final res = NumberTheoryDiscreteEngine.setOperations(v['setA'] ?? '', v['setB'] ?? '');
+      final res = NumberTheoryDiscreteEngine.setOperations(
+        v['setA'] ?? '',
+        v['setB'] ?? '',
+      );
       return MathToolOutput(
         primaryLabel: 'Union (A ∪ B)',
         primaryValue: res['union'] as String,
         secondaryLabel: 'Intersection (A ∩ B)',
         secondaryValue: res['intersection'] as String,
-        details: 'Symmetric Diff (A Δ B): ${res['symmetricDiff']}\nDifference (A \\ B): ${res['diffAB']}\nDifference (B \\ A): ${res['diffBA']}',
+        details:
+            'Symmetric Diff (A Δ B): ${res['symmetricDiff']}\nDifference (A \\ B): ${res['diffAB']}\nDifference (B \\ A): ${res['diffBA']}',
         stats: [
           MathStatItem('|A| / |B|', '${res['cardA']} / ${res['cardB']}'),
-          MathStatItem('Jaccard Similarity', '${MathToolSpec.fmt((res['jaccard'] as double) * 100, decimals: 2)}%'),
+          MathStatItem(
+            'Jaccard Similarity',
+            '${MathToolSpec.fmt((res['jaccard'] as double) * 100, decimals: 2)}%',
+          ),
         ],
       );
     },
@@ -242,9 +364,17 @@ final List<MathToolSpec> numberTheorySpecs = [
     keywords: ['linear congruence', 'modulo', 'number theory', 'euclidean'],
     formula: 'ax ≡ b (mod m)  ⟺  gcd(a, m) | b',
     fields: [
-      MathFieldSpec.integer(key: 'a', label: 'Coefficient a', defaultValue: '6'),
+      MathFieldSpec.integer(
+        key: 'a',
+        label: 'Coefficient a',
+        defaultValue: '6',
+      ),
       MathFieldSpec.integer(key: 'b', label: 'Remainder b', defaultValue: '9'),
-      MathFieldSpec.integer(key: 'm', label: 'Modulus m (> 0)', defaultValue: '15'),
+      MathFieldSpec.integer(
+        key: 'm',
+        label: 'Modulus m (> 0)',
+        defaultValue: '15',
+      ),
     ],
     compute: (v) {
       final res = NumberTheoryDiscreteEngine.solveLinearCongruence(
@@ -266,7 +396,11 @@ final List<MathToolSpec> numberTheorySpecs = [
         secondaryValue: res['solutionsPreview'] as String,
         stats: [
           MathStatItem('gcd(a, m)', '${res['gcd']}'),
-          MathStatItem('Smallest Non-Negative x₀', '${res['smallestSolution']}', highlighted: true),
+          MathStatItem(
+            'Smallest Non-Negative x₀',
+            '${res['smallestSolution']}',
+            highlighted: true,
+          ),
         ],
       );
     },
@@ -279,11 +413,25 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: 'Computes the Legendre/Jacobi symbol (a/n) and checks quadratic residue properties mod odd n.',
     icon: Icons.functions_outlined,
     subcategory: ToolSubcategory.numberTheory,
-    keywords: ['legendre symbol', 'jacobi symbol', 'quadratic residue', 'modular', 'euler criterion'],
+    keywords: [
+      'legendre symbol',
+      'jacobi symbol',
+      'quadratic residue',
+      'modular',
+      'euler criterion',
+    ],
     formula: '(a/p) ≡ a^((p-1)/2) (mod p) ∈ {-1, 0, 1}',
     fields: [
-      MathFieldSpec.integer(key: 'a', label: 'Numerator Integer a', defaultValue: '7'),
-      MathFieldSpec.integer(key: 'n', label: 'Odd Denominator n (≥ 3)', defaultValue: '13'),
+      MathFieldSpec.integer(
+        key: 'a',
+        label: 'Numerator Integer a',
+        defaultValue: '7',
+      ),
+      MathFieldSpec.integer(
+        key: 'n',
+        label: 'Odd Denominator n (≥ 3)',
+        defaultValue: '13',
+      ),
     ],
     compute: (v) {
       final a = MathToolSpec.reqInt(v, 'a', 'a');
@@ -295,7 +443,12 @@ final List<MathToolSpec> numberTheorySpecs = [
         secondaryLabel: 'Classification',
         secondaryValue: res['interpretation'] as String,
         stats: [
-          MathStatItem('Is n Prime (Legendre)?', (res['isPrimeModulus'] as bool) ? 'Yes (Prime)' : 'No (Composite Jacobi)'),
+          MathStatItem(
+            'Is n Prime (Legendre)?',
+            (res['isPrimeModulus'] as bool)
+                ? 'Yes (Prime)'
+                : 'No (Composite Jacobi)',
+          ),
         ],
       );
     },
@@ -308,12 +461,29 @@ final List<MathToolSpec> numberTheorySpecs = [
     description: "Generates row n of Pascal's Triangle and full algebraic expansion (ax + by)ⁿ.",
     icon: Icons.change_history_outlined,
     subcategory: ToolSubcategory.discreteMath,
-    keywords: ['pascal triangle', 'binomial theorem', 'expansion', 'coefficients'],
+    keywords: [
+      'pascal triangle',
+      'binomial theorem',
+      'expansion',
+      'coefficients',
+    ],
     formula: '(ax + by)ⁿ = Σ C(n, k) · (ax)^(n-k) · (by)^k',
     fields: [
-      MathFieldSpec.number(key: 'a', label: 'Coeff a (in ax)', defaultValue: '2'),
-      MathFieldSpec.number(key: 'b', label: 'Coeff b (in by)', defaultValue: '1'),
-      MathFieldSpec.integer(key: 'n', label: 'Power n (0–15)', defaultValue: '4'),
+      MathFieldSpec.number(
+        key: 'a',
+        label: 'Coeff a (in ax)',
+        defaultValue: '2',
+      ),
+      MathFieldSpec.number(
+        key: 'b',
+        label: 'Coeff b (in by)',
+        defaultValue: '1',
+      ),
+      MathFieldSpec.integer(
+        key: 'n',
+        label: 'Power n (0–15)',
+        defaultValue: '4',
+      ),
     ],
     compute: (v) {
       final res = NumberTheoryDiscreteEngine.pascalAndBinomialExpansion(

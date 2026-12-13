@@ -1,11 +1,11 @@
 {
-    "name": "Calculator",
-    "short_name": "Calculator",
+    "name": "KreateCalc+",
+    "short_name": "KreateCalc+",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0B0F19",
-    "theme_color": "#00E5FF",
-    "description": "Calculator: High-performance mathematical suite and calculator with 200 specialized tools by Muhammad Abdul Rafay (@rafayshhh).",
+    "background_color": "#001416",
+    "theme_color": "#001416",
+    "description": "KreateCalc+: High-performance mathematical suite and calculator with 200 specialized tools by KreateKode.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

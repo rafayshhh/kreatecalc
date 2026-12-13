@@ -101,14 +101,13 @@ class FinancialEngine {
     int? durationInPeriods,
     int? termMonths,
     int paymentsPerYear = 12,
-  }) =>
-      calculateLoan(
-        principal: principal,
-        annualRate: annualRate,
-        durationInPeriods: durationInPeriods,
-        termMonths: termMonths,
-        paymentsPerYear: paymentsPerYear,
-      );
+  }) => calculateLoan(
+    principal: principal,
+    annualRate: annualRate,
+    durationInPeriods: durationInPeriods,
+    termMonths: termMonths,
+    paymentsPerYear: paymentsPerYear,
+  );
 
   /// Compound Interest calculation
   static CompoundInterestResult calculateCompoundInterest({
@@ -132,7 +131,8 @@ class FinancialEngine {
     double amount = principal * math.pow(1.0 + r, totalCompounds);
 
     if (contrib > 0 && r > 0) {
-      final pmtFutureVal = contrib * ((math.pow(1.0 + r, totalCompounds) - 1.0) / r);
+      final pmtFutureVal =
+          contrib * ((math.pow(1.0 + r, totalCompounds) - 1.0) / r);
       amount += pmtFutureVal;
     } else if (contrib > 0 && r == 0) {
       amount += contrib * totalCompounds;
@@ -159,26 +159,19 @@ class FinancialEngine {
     final effectiveTaxRate = taxRatePercent ?? taxRate ?? 0.0;
     final effectiveIsIncluded = isInclusive ?? isTaxIncluded ?? false;
     if (amount < 0) throw ArgumentError('Amount cannot be negative');
-    if (effectiveTaxRate < 0) throw ArgumentError('Tax rate cannot be negative');
+    if (effectiveTaxRate < 0)
+      throw ArgumentError('Tax rate cannot be negative');
 
     if (effectiveIsIncluded) {
       // VAT reverse calculation
       final subtotal = amount / (1.0 + (effectiveTaxRate / 100.0));
       final tax = amount - subtotal;
-      return {
-        'subtotal': subtotal,
-        'tax': tax,
-        'total': amount,
-      };
+      return {'subtotal': subtotal, 'tax': tax, 'total': amount};
     } else {
       // Add tax to amount
       final tax = amount * (effectiveTaxRate / 100.0);
       final total = amount + tax;
-      return {
-        'subtotal': amount,
-        'tax': tax,
-        'total': total,
-      };
+      return {'subtotal': amount, 'tax': tax, 'total': total};
     }
   }
 

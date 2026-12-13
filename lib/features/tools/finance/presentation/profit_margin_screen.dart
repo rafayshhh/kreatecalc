@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class ProfitMarginScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -49,12 +51,14 @@ class _ProfitMarginScreenState extends ConsumerState<ProfitMarginScreen> {
       });
 
       final stateJson = jsonEncode({'cost': _cost, 'revenue': _revenue});
-      ref.read(historyProvider.notifier).add(
-        'Margin: Cost \$$_cost, Rev \$$_revenue',
-        '${(res['grossMarginPercent'] as double).toStringAsFixed(2)}%',
-        toolRoute: '/tools/finance/profit_margin',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Margin: Cost \$$_cost, Rev \$$_revenue',
+            '${(res['grossMarginPercent'] as double).toStringAsFixed(2)}%',
+            toolRoute: '/tools/finance/profit_margin',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -107,11 +111,14 @@ class _ProfitMarginScreenState extends ConsumerState<ProfitMarginScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Gross Profit Margin',
-            value: '${(_result!['grossMarginPercent'] as double).toStringAsFixed(2)}%',
+            value:
+                '${(_result!['grossMarginPercent'] as double).toStringAsFixed(2)}%',
             secondaryLabel: 'Markup on Cost',
-            secondaryValue: '${(_result!['markupPercent'] as double).toStringAsFixed(2)}%',
+            secondaryValue:
+                '${(_result!['markupPercent'] as double).toStringAsFixed(2)}%',
             formula: 'Margin = (Revenue - Cost) / Revenue',
-            substitution: 'Profit: \$${(_result!['grossProfit'] as double).toStringAsFixed(2)}',
+            substitution:
+                'Profit: \$${(_result!['grossProfit'] as double).toStringAsFixed(2)}',
           ),
         ],
       ],

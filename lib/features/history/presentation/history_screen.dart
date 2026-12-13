@@ -138,7 +138,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           builder: (context, constraints) {
             final isWebGrid =
                 useWebWorkspace(ref, constraints.maxWidth) &&
-                    constraints.maxWidth >= 720;
+                constraints.maxWidth >= 720;
 
             return Center(
               child: ConstrainedBox(
@@ -161,14 +161,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                               controller: _searchController,
                               style: TextStyle(color: textPrimary),
                               decoration: InputDecoration(
-                                hintText: 'Search expressions, results, or tools...',
+                                hintText:
+                                    'Search expressions, results, or tools...',
                                 prefixIcon: Icon(
                                   Icons.search_rounded,
                                   color: primaryColor,
                                 ),
                                 suffixIcon: _query.isNotEmpty
                                     ? IconButton(
-                                        icon: const Icon(Icons.clear_rounded, size: 18),
+                                        icon: const Icon(
+                                          Icons.clear_rounded,
+                                          size: 18,
+                                        ),
                                         onPressed: () {
                                           setState(() {
                                             _searchController.clear();
@@ -181,10 +185,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                 fillColor: palette.inputBg,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(14),
-                                  borderSide: BorderSide(color: palette.glassBorder),
+                                  borderSide: BorderSide(
+                                    color: palette.glassBorder,
+                                  ),
                                 ),
                               ),
-                              onChanged: (v) => setState(() => _query = v.trim()),
+                              onChanged: (v) =>
+                                  setState(() => _query = v.trim()),
                             ),
                             const SizedBox(height: KSpacing.sm),
                             Row(
@@ -199,7 +206,8 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                 const SizedBox(width: 8),
                                 ChoiceChip(
                                   label: const Text('Calculator'),
-                                  selected: _filter == _HistoryFilter.calculator,
+                                  selected:
+                                      _filter == _HistoryFilter.calculator,
                                   onSelected: (_) => setState(
                                     () => _filter = _HistoryFilter.calculator,
                                   ),
@@ -227,7 +235,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                               description: history.isEmpty
                                   ? 'Completed calculations from Calculator or specialized tools will appear here.'
                                   : 'Try clearing your search query or switching filter tabs.',
-                              actionLabel: history.isNotEmpty ? 'Reset Filter' : null,
+                              actionLabel: history.isNotEmpty
+                                  ? 'Reset Filter'
+                                  : null,
                               onAction: history.isNotEmpty
                                   ? () {
                                       setState(() {
@@ -239,39 +249,39 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                   : null,
                             )
                           : isWebGrid
-                              ? GridView.builder(
-                                  padding: const EdgeInsets.all(KSpacing.md),
-                                  gridDelegate:
-                                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                          ? GridView.builder(
+                              padding: const EdgeInsets.all(KSpacing.md),
+                              gridDelegate:
+                                  const SliverGridDelegateWithMaxCrossAxisExtent(
                                     maxCrossAxisExtent: 460,
                                     mainAxisExtent: 156,
                                     crossAxisSpacing: KSpacing.md,
                                     mainAxisSpacing: KSpacing.md,
                                   ),
-                                  itemCount: filtered.length,
-                                  itemBuilder: (context, index) => _buildCard(
-                                    filtered[index],
-                                    palette,
-                                    primaryColor,
-                                    textPrimary,
-                                    textSecondary,
-                                    notifier,
-                                  ),
-                                )
-                              : ListView.separated(
-                                  padding: const EdgeInsets.all(KSpacing.md),
-                                  itemCount: filtered.length,
-                                  separatorBuilder: (_, __) =>
-                                      const SizedBox(height: KSpacing.sm),
-                                  itemBuilder: (context, index) => _buildCard(
-                                    filtered[index],
-                                    palette,
-                                    primaryColor,
-                                    textPrimary,
-                                    textSecondary,
-                                    notifier,
-                                  ),
-                                ),
+                              itemCount: filtered.length,
+                              itemBuilder: (context, index) => _buildCard(
+                                filtered[index],
+                                palette,
+                                primaryColor,
+                                textPrimary,
+                                textSecondary,
+                                notifier,
+                              ),
+                            )
+                          : ListView.separated(
+                              padding: const EdgeInsets.all(KSpacing.md),
+                              itemCount: filtered.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: KSpacing.sm),
+                              itemBuilder: (context, index) => _buildCard(
+                                filtered[index],
+                                palette,
+                                primaryColor,
+                                textPrimary,
+                                textSecondary,
+                                notifier,
+                              ),
+                            ),
                     ),
                   ],
                 ),
@@ -303,16 +313,17 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                 decoration: BoxDecoration(
-                  color: (entry.toolRoute != null
-                          ? primaryColor
-                          : textSecondary)
-                      .withValues(alpha: 0.12),
+                  color:
+                      (entry.toolRoute != null ? primaryColor : textSecondary)
+                          .withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   entry.toolRoute != null ? 'TOOL' : timeStr,
                   style: TextStyle(
-                    color: entry.toolRoute != null ? primaryColor : textSecondary,
+                    color: entry.toolRoute != null
+                        ? primaryColor
+                        : textSecondary,
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                   ),
@@ -341,7 +352,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 icon: Icon(Icons.copy_rounded, size: 16, color: textSecondary),
                 onPressed: () {
                   Clipboard.setData(
-                    ClipboardData(text: '${entry.expression} = ${entry.result}'),
+                    ClipboardData(
+                      text: '${entry.expression} = ${entry.result}',
+                    ),
                   );
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
@@ -354,7 +367,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               IconButton(
                 tooltip: 'Share as Image',
                 visualDensity: VisualDensity.compact,
-                icon: Icon(Icons.image_outlined, size: 16, color: textSecondary),
+                icon: Icon(
+                  Icons.image_outlined,
+                  size: 16,
+                  color: textSecondary,
+                ),
                 onPressed: () {
                   final shareData = ToolShareAdapter.fromHistoryEntry(
                     entry,

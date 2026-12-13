@@ -26,7 +26,9 @@ class CalculusNumericalEngine {
       angleMode: AngleMode.radians,
     );
     if (val.isNaN || val.isInfinite) {
-      throw ArgumentError('Expression evaluated to undefined value at ($x, $y)');
+      throw ArgumentError(
+        'Expression evaluated to undefined value at ($x, $y)',
+      );
     }
     return val;
   }
@@ -38,14 +40,16 @@ class CalculusNumericalEngine {
     required double b,
     int intervals = 400,
   }) {
-    if (exprX.trim().isEmpty) throw ArgumentError('Function f(x) cannot be empty');
+    if (exprX.trim().isEmpty)
+      throw ArgumentError('Function f(x) cannot be empty');
     int n = intervals.isEven ? intervals : intervals + 1;
     if (n < 10) n = 10;
     final step = (b - a) / n;
     const hDiff = 1e-5;
 
     double arcIntegrand(double x) {
-      final df = (_evalFx(exprX, x + hDiff) - _evalFx(exprX, x - hDiff)) / (2 * hDiff);
+      final df =
+          (_evalFx(exprX, x + hDiff) - _evalFx(exprX, x - hDiff)) / (2 * hDiff);
       return math.sqrt(1.0 + df * df);
     }
 
@@ -67,7 +71,9 @@ class CalculusNumericalEngine {
     return {
       'arcLength': arcLen,
       'surfaceOfRevolution': surfaceRev,
-      'chordLength': math.sqrt((b - a) * (b - a) + math.pow(_evalFx(exprX, b) - _evalFx(exprX, a), 2)),
+      'chordLength': math.sqrt(
+        (b - a) * (b - a) + math.pow(_evalFx(exprX, b) - _evalFx(exprX, a), 2),
+      ),
     };
   }
 
@@ -80,13 +86,21 @@ class CalculusNumericalEngine {
     double dirY = 1.0,
     double h = 1e-4,
   }) {
-    if (exprXY.trim().isEmpty) throw ArgumentError('Function f(x, y) cannot be empty');
+    if (exprXY.trim().isEmpty)
+      throw ArgumentError('Function f(x, y) cannot be empty');
     final f0 = _evalFxy(exprXY, x, y);
-    final fx = (_evalFxy(exprXY, x + h, y) - _evalFxy(exprXY, x - h, y)) / (2 * h);
-    final fy = (_evalFxy(exprXY, x, y + h) - _evalFxy(exprXY, x, y - h)) / (2 * h);
-    final fxx = (_evalFxy(exprXY, x + h, y) - 2 * f0 + _evalFxy(exprXY, x - h, y)) / (h * h);
-    final fyy = (_evalFxy(exprXY, x, y + h) - 2 * f0 + _evalFxy(exprXY, x, y - h)) / (h * h);
-    final fxy = (_evalFxy(exprXY, x + h, y + h) -
+    final fx =
+        (_evalFxy(exprXY, x + h, y) - _evalFxy(exprXY, x - h, y)) / (2 * h);
+    final fy =
+        (_evalFxy(exprXY, x, y + h) - _evalFxy(exprXY, x, y - h)) / (2 * h);
+    final fxx =
+        (_evalFxy(exprXY, x + h, y) - 2 * f0 + _evalFxy(exprXY, x - h, y)) /
+        (h * h);
+    final fyy =
+        (_evalFxy(exprXY, x, y + h) - 2 * f0 + _evalFxy(exprXY, x, y - h)) /
+        (h * h);
+    final fxy =
+        (_evalFxy(exprXY, x + h, y + h) -
             _evalFxy(exprXY, x + h, y - h) -
             _evalFxy(exprXY, x - h, y + h) +
             _evalFxy(exprXY, x - h, y - h)) /
@@ -94,7 +108,9 @@ class CalculusNumericalEngine {
 
     final gradMag = math.sqrt(fx * fx + fy * fy);
     final dirNorm = math.sqrt(dirX * dirX + dirY * dirY);
-    final dirDeriv = dirNorm > 1e-12 ? (fx * (dirX / dirNorm) + fy * (dirY / dirNorm)) : 0.0;
+    final dirDeriv = dirNorm > 1e-12
+        ? (fx * (dirX / dirNorm) + fy * (dirY / dirNorm))
+        : 0.0;
 
     return {
       'fValue': f0,
@@ -115,7 +131,8 @@ class CalculusNumericalEngine {
     required double b,
     int intervals = 20,
   }) {
-    if (exprX.trim().isEmpty) throw ArgumentError('Function f(x) cannot be empty');
+    if (exprX.trim().isEmpty)
+      throw ArgumentError('Function f(x) cannot be empty');
     if (intervals < 2 || intervals > 5000) {
       throw ArgumentError('Sub-intervals n must be between 2 and 5000');
     }
@@ -159,7 +176,8 @@ class CalculusNumericalEngine {
     required double xEnd,
     required int steps,
   }) {
-    if (exprXY.trim().isEmpty) throw ArgumentError('ODE slope f(x, y) cannot be empty');
+    if (exprXY.trim().isEmpty)
+      throw ArgumentError('ODE slope f(x, y) cannot be empty');
     if (steps < 1 || steps > 2000) {
       throw ArgumentError('Step count must be between 1 and 2000');
     }
@@ -209,7 +227,11 @@ class CalculusNumericalEngine {
     final xs = <double>[];
     final ys = <double>[];
     for (final p in pairs) {
-      final nums = p.split(RegExp(r'[,\s]+')).where((s) => s.isNotEmpty).map(double.tryParse).toList();
+      final nums = p
+          .split(RegExp(r'[,\s]+'))
+          .where((s) => s.isNotEmpty)
+          .map(double.tryParse)
+          .toList();
       if (nums.length != 2 || nums[0] == null || nums[1] == null) {
         throw ArgumentError('Invalid point "$p"');
       }
@@ -220,7 +242,9 @@ class CalculusNumericalEngine {
     for (int i = 0; i < xs.length; i++) {
       for (int j = i + 1; j < xs.length; j++) {
         if ((xs[i] - xs[j]).abs() < 1e-12) {
-          throw ArgumentError('Duplicate x-coordinate ${xs[i]}; interpolation requires distinct x values');
+          throw ArgumentError(
+            'Duplicate x-coordinate ${xs[i]}; interpolation requires distinct x values',
+          );
         }
       }
     }
@@ -271,7 +295,9 @@ class CalculusNumericalEngine {
       if (!converges) {
         infiniteLimitText = 'Diverges (p ≤ 1)';
       } else if ((param - 2.0).abs() < 1e-9) {
-        infiniteLimitText = (scaleA * math.pi * math.pi / 6.0).toStringAsFixed(6);
+        infiniteLimitText = (scaleA * math.pi * math.pi / 6.0).toStringAsFixed(
+          6,
+        );
       } else {
         infiniteLimitText = 'Converges (p > 1)';
       }
@@ -284,8 +310,8 @@ class CalculusNumericalEngine {
       infiniteLimitText = !converges
           ? 'Diverges (terms do not → 0)'
           : ((param - 1.0).abs() < 1e-9
-              ? (scaleA * math.ln2).toStringAsFixed(6)
-              : 'Converges (Error ≤ ${(scaleA.abs() / math.pow(nTerms + 1, param)).toStringAsExponential(3)})');
+                ? (scaleA * math.ln2).toStringAsFixed(6)
+                : 'Converges (Error ≤ ${(scaleA.abs() / math.pow(nTerms + 1, param)).toStringAsExponential(3)})');
     } else if (type == 'geometric') {
       for (int n = 0; n < nTerms; n++) {
         partialSum += scaleA * math.pow(param, n);
@@ -322,11 +348,18 @@ class CalculusNumericalEngine {
         .map(double.tryParse)
         .toList();
 
-    if (vals.isEmpty || weights.isEmpty || vals.any((v) => v == null) || weights.any((w) => w == null)) {
-      throw ArgumentError('Enter valid numeric values and weights separated by commas');
+    if (vals.isEmpty ||
+        weights.isEmpty ||
+        vals.any((v) => v == null) ||
+        weights.any((w) => w == null)) {
+      throw ArgumentError(
+        'Enter valid numeric values and weights separated by commas',
+      );
     }
     if (vals.length != weights.length) {
-      throw ArgumentError('Values (${vals.length}) and weights (${weights.length}) must have identical counts');
+      throw ArgumentError(
+        'Values (${vals.length}) and weights (${weights.length}) must have identical counts',
+      );
     }
 
     final vList = vals.cast<double>();

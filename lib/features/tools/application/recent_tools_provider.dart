@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 
@@ -30,18 +31,18 @@ class RecentToolItem {
   }
 
   Map<String, dynamic> toJson() => {
-        'toolId': toolId,
-        'route': route,
-        'lastUsed': lastUsed.toIso8601String(),
-        'usageCount': usageCount,
-      };
+    'toolId': toolId,
+    'route': route,
+    'lastUsed': lastUsed.toIso8601String(),
+    'usageCount': usageCount,
+  };
 
   factory RecentToolItem.fromJson(Map<String, dynamic> json) => RecentToolItem(
-        toolId: json['toolId'] as String,
-        route: json['route'] as String,
-        lastUsed: DateTime.parse(json['lastUsed'] as String),
-        usageCount: json['usageCount'] as int? ?? 1,
-      );
+    toolId: json['toolId'] as String,
+    route: json['route'] as String,
+    lastUsed: DateTime.parse(json['lastUsed'] as String),
+    usageCount: json['usageCount'] as int? ?? 1,
+  );
 }
 
 class RecentToolsNotifier extends Notifier<List<RecentToolItem>> {
@@ -63,7 +64,9 @@ class RecentToolsNotifier extends Notifier<List<RecentToolItem>> {
         final list = <RecentToolItem>[];
         for (final raw in box.values) {
           try {
-            list.add(RecentToolItem.fromJson(jsonDecode(raw) as Map<String, dynamic>));
+            list.add(
+              RecentToolItem.fromJson(jsonDecode(raw) as Map<String, dynamic>),
+            );
           } catch (_) {}
         }
         list.sort((a, b) => b.lastUsed.compareTo(a.lastUsed));
@@ -79,7 +82,9 @@ class RecentToolsNotifier extends Notifier<List<RecentToolItem>> {
   }) async {
     final now = DateTime.now();
     final currentList = List<RecentToolItem>.from(state);
-    final existingIndex = currentList.indexWhere((item) => item.toolId == toolId);
+    final existingIndex = currentList.indexWhere(
+      (item) => item.toolId == toolId,
+    );
 
     RecentToolItem updated;
     if (existingIndex >= 0) {
@@ -123,5 +128,5 @@ class RecentToolsNotifier extends Notifier<List<RecentToolItem>> {
 
 final recentToolsProvider =
     NotifierProvider<RecentToolsNotifier, List<RecentToolItem>>(
-  RecentToolsNotifier.new,
-);
+      RecentToolsNotifier.new,
+    );

@@ -241,19 +241,22 @@ class DeveloperEngine {
 
     switch (operation.toUpperCase()) {
       case 'AND':
-        if (effectiveB == null) throw ArgumentError('Operand B is required for AND');
+        if (effectiveB == null)
+          throw ArgumentError('Operand B is required for AND');
         res = (maskedA & maskedB!) & mask;
         final resBin = res.toRadixString(2).padLeft(effectiveBitWidth, '0');
         breakdown = 'A:   $aBin\nB:   $bBin\nAND: $resBin';
         break;
       case 'OR':
-        if (effectiveB == null) throw ArgumentError('Operand B is required for OR');
+        if (effectiveB == null)
+          throw ArgumentError('Operand B is required for OR');
         res = (maskedA | maskedB!) & mask;
         final resBin = res.toRadixString(2).padLeft(effectiveBitWidth, '0');
         breakdown = 'A:  $aBin\nB:  $bBin\nOR: $resBin';
         break;
       case 'XOR':
-        if (effectiveB == null) throw ArgumentError('Operand B is required for XOR');
+        if (effectiveB == null)
+          throw ArgumentError('Operand B is required for XOR');
         res = (maskedA ^ maskedB!) & mask;
         final resBin = res.toRadixString(2).padLeft(effectiveBitWidth, '0');
         breakdown = 'A:   $aBin\nB:   $bBin\nXOR: $resBin';

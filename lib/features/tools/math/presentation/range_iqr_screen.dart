@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class RangeIqrScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -19,7 +21,9 @@ class RangeIqrScreen extends ConsumerStatefulWidget {
 }
 
 class _RangeIqrScreenState extends ConsumerState<RangeIqrScreen> {
-  final TextEditingController _ctrl = TextEditingController(text: '3, 7, 8, 5, 12, 14, 21, 13, 18');
+  final TextEditingController _ctrl = TextEditingController(
+    text: '3, 7, 8, 5, 12, 14, 21, 13, 18',
+  );
   Map<String, dynamic>? _result;
   String? _error;
 
@@ -45,12 +49,14 @@ class _RangeIqrScreenState extends ConsumerState<RangeIqrScreen> {
       });
 
       final stateJson = jsonEncode({'input': _ctrl.text});
-      ref.read(historyProvider.notifier).add(
-        'Range & IQR: ${_ctrl.text}',
-        'IQR=${res['iqr']}',
-        toolRoute: '/tools/math/range_iqr',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Range & IQR: ${_ctrl.text}',
+            'IQR=${res['iqr']}',
+            toolRoute: '/tools/math/range_iqr',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -95,9 +101,15 @@ class _RangeIqrScreenState extends ConsumerState<RangeIqrScreen> {
             substitution: 'Q1 = ${_result!['q1']}, Q3 = ${_result!['q3']}',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(label: 'Lower Outlier Fence', value: '${_result!['lowerFence']}'),
+          KStatRow(
+            label: 'Lower Outlier Fence',
+            value: '${_result!['lowerFence']}',
+          ),
           const SizedBox(height: KSpacing.xs),
-          KStatRow(label: 'Upper Outlier Fence', value: '${_result!['upperFence']}'),
+          KStatRow(
+            label: 'Upper Outlier Fence',
+            value: '${_result!['upperFence']}',
+          ),
         ],
       ],
     );

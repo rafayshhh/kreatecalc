@@ -155,10 +155,12 @@ class MathUtilitiesEngine {
     if (a != null && b != null) {
       return math.sqrt(a * a + b * b);
     } else if (c != null && a != null) {
-      if (c <= a) throw ArgumentError('Hypotenuse c must be greater than leg a');
+      if (c <= a)
+        throw ArgumentError('Hypotenuse c must be greater than leg a');
       return math.sqrt(c * c - a * a);
     } else if (c != null && b != null) {
-      if (c <= b) throw ArgumentError('Hypotenuse c must be greater than leg b');
+      if (c <= b)
+        throw ArgumentError('Hypotenuse c must be greater than leg b');
       return math.sqrt(c * c - b * b);
     } else {
       throw ArgumentError('Provide at least two sides');
@@ -167,7 +169,8 @@ class MathUtilitiesEngine {
 
   /// Quadratic equation: ax² + bx + c = 0
   static Map<String, dynamic> solveQuadratic(double a, double b, double c) {
-    if (a == 0) throw ArgumentError('Coefficient "a" cannot be zero for quadratic');
+    if (a == 0)
+      throw ArgumentError('Coefficient "a" cannot be zero for quadratic');
     final discriminant = b * b - 4 * a * c;
     if (discriminant > 0) {
       final sqrtD = math.sqrt(discriminant);
@@ -181,12 +184,7 @@ class MathUtilitiesEngine {
       };
     } else if (discriminant == 0) {
       final r = -b / (2 * a);
-      return {
-        'type': 'one_real',
-        'discriminant': 0.0,
-        'root1': r,
-        'root2': r,
-      };
+      return {'type': 'one_real', 'discriminant': 0.0, 'root1': r, 'root2': r};
     } else {
       final realPart = -b / (2 * a);
       final imagPart = math.sqrt(-discriminant) / (2 * a);

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class YoungModulusScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _YoungModulusScreenState extends ConsumerState<YoungModulusScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _stress = data['stress']?.toString() ?? '200000000.0';
         _strain = data['strain']?.toString() ?? '0.001';
       } catch (_) {}
@@ -57,12 +60,14 @@ class _YoungModulusScreenState extends ConsumerState<YoungModulusScreen> {
       });
 
       final stateJson = jsonEncode({'stress': _stress, 'strain': _strain});
-      ref.read(historyProvider.notifier).add(
-        "Young's Modulus: $_stress Pa / $_strain",
-        '${(y / 1e9).toStringAsFixed(2)} GPa',
-        toolRoute: '/tools/engineering/young_modulus',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            "Young's Modulus: $_stress Pa / $_strain",
+            '${(y / 1e9).toStringAsFixed(2)} GPa',
+            toolRoute: '/tools/engineering/young_modulus',
+            toolStateJson: stateJson,
+          );
     } catch (err) {
       setState(() {
         _modulus = null;
@@ -86,7 +91,8 @@ class _YoungModulusScreenState extends ConsumerState<YoungModulusScreen> {
     return ToolPageScaffold(
       toolId: 'young_modulus',
       title: "Young's Modulus Calculator",
-      description: 'Compute material elastic modulus (E = σ / ε) in GigaPascals.',
+      description:
+          'Compute material elastic modulus (E = σ / ε) in GigaPascals.',
       icon: Icons.architecture_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -126,7 +132,8 @@ class _YoungModulusScreenState extends ConsumerState<YoungModulusScreen> {
             secondaryLabel: 'MegaPascals (MPa)',
             secondaryValue: '${(_modulus! / 1e6).toStringAsFixed(1)} MPa',
             formula: 'E = σ / ε',
-            substitution: 'E = $_stress Pa / $_strain = ${gpa.toStringAsFixed(2)} GPa',
+            substitution:
+                'E = $_stress Pa / $_strain = ${gpa.toStringAsFixed(2)} GPa',
           ),
         ],
       ],

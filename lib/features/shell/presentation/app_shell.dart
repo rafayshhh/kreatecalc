@@ -41,8 +41,9 @@ class AppNavigationShell extends ConsumerWidget {
         statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
         statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
         systemNavigationBarColor: bgElevated,
-        systemNavigationBarIconBrightness:
-            isDark ? Brightness.light : Brightness.dark,
+        systemNavigationBarIconBrightness: isDark
+            ? Brightness.light
+            : Brightness.dark,
       ),
       child: CallbackShortcuts(
         bindings: {
@@ -130,14 +131,18 @@ class AppNavigationShell extends ConsumerWidget {
                     destinations: [
                       NavigationDestination(
                         icon: const Icon(Icons.calculate_outlined),
-                        selectedIcon:
-                            Icon(Icons.calculate, color: primaryColor),
-                        label: 'Calculator',
+                        selectedIcon: Icon(
+                          Icons.calculate,
+                          color: primaryColor,
+                        ),
+                        label: 'KreateCalc+',
                       ),
                       NavigationDestination(
                         icon: const Icon(Icons.grid_view_outlined),
-                        selectedIcon:
-                            Icon(Icons.grid_view, color: primaryColor),
+                        selectedIcon: Icon(
+                          Icons.grid_view,
+                          color: primaryColor,
+                        ),
                         label: 'Tools',
                       ),
                       NavigationDestination(

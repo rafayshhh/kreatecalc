@@ -26,7 +26,9 @@ class CalculusEngine {
       'fx': fx,
       'firstDerivative': firstDerivative,
       'secondDerivative': secondDerivative,
-      'concavity': secondDerivative > 0 ? 'Concave Up' : (secondDerivative < 0 ? 'Concave Down' : 'Inflection Point'),
+      'concavity': secondDerivative > 0
+          ? 'Concave Up'
+          : (secondDerivative < 0 ? 'Concave Down' : 'Inflection Point'),
     };
   }
 
@@ -37,7 +39,13 @@ class CalculusEngine {
     double x,
   ) {
     if (coefficients.isEmpty) {
-      return {'fx': 0.0, 'firstDerivative': 0.0, 'secondDerivative': 0.0, 'polyString': '0', 'derivativeString': '0'};
+      return {
+        'fx': 0.0,
+        'firstDerivative': 0.0,
+        'secondDerivative': 0.0,
+        'polyString': '0',
+        'derivativeString': '0',
+      };
     }
 
     double fx = 0;
@@ -50,13 +58,21 @@ class CalculusEngine {
       final c = coefficients[i];
       if (c.abs() > 1e-12) {
         fx += c * math.pow(x, i);
-        final term = i == 0 ? c.toStringAsFixed(2) : (i == 1 ? '${c.toStringAsFixed(2)}x' : '${c.toStringAsFixed(2)}x^$i');
+        final term = i == 0
+            ? c.toStringAsFixed(2)
+            : (i == 1
+                  ? '${c.toStringAsFixed(2)}x'
+                  : '${c.toStringAsFixed(2)}x^$i');
         polyTerms.add(term);
 
         if (i >= 1) {
           final dc = c * i;
           dfx += dc * math.pow(x, i - 1);
-          final dTerm = (i - 1 == 0) ? dc.toStringAsFixed(2) : (i - 1 == 1 ? '${dc.toStringAsFixed(2)}x' : '${dc.toStringAsFixed(2)}x^${i - 1}');
+          final dTerm = (i - 1 == 0)
+              ? dc.toStringAsFixed(2)
+              : (i - 1 == 1
+                    ? '${dc.toStringAsFixed(2)}x'
+                    : '${dc.toStringAsFixed(2)}x^${i - 1}');
           derivTerms.add(dTerm);
         }
 
@@ -174,7 +190,8 @@ class CalculusEngine {
       'y0': y0,
       'tangentSlope': m,
       'tangentIntercept': cTangent,
-      'tangentEquation': 'y = ${m.toStringAsFixed(4)}x + ${cTangent.toStringAsFixed(4)}',
+      'tangentEquation':
+          'y = ${m.toStringAsFixed(4)}x + ${cTangent.toStringAsFixed(4)}',
       'normalSlope': mNormal,
       'normalIntercept': cNormal,
       'normalEquation': mNormal != null
@@ -210,12 +227,7 @@ class CalculusEngine {
       final fc = f(c);
 
       if (fc.abs() < tol || ((b - a) / 2).abs() < tol) {
-        return {
-          'converged': true,
-          'root': c,
-          'fc': fc,
-          'iterations': iter + 1,
-        };
+        return {'converged': true, 'root': c, 'fc': fc, 'iterations': iter + 1};
       }
 
       if (fa * fc < 0) {
@@ -227,11 +239,6 @@ class CalculusEngine {
       }
     }
 
-    return {
-      'converged': true,
-      'root': c,
-      'fc': f(c),
-      'iterations': iter,
-    };
+    return {'converged': true, 'root': c, 'fc': f(c), 'iterations': iter};
   }
 }

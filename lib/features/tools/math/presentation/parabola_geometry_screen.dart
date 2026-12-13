@@ -15,10 +15,12 @@ class ParabolaGeometryScreen extends ConsumerStatefulWidget {
   const ParabolaGeometryScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<ParabolaGeometryScreen> createState() => _ParabolaGeometryScreenState();
+  ConsumerState<ParabolaGeometryScreen> createState() =>
+      _ParabolaGeometryScreenState();
 }
 
-class _ParabolaGeometryScreenState extends ConsumerState<ParabolaGeometryScreen> {
+class _ParabolaGeometryScreenState
+    extends ConsumerState<ParabolaGeometryScreen> {
   String _a = '1.0';
   String _b = '-4.0';
   String _c = '3.0';
@@ -26,9 +28,11 @@ class _ParabolaGeometryScreenState extends ConsumerState<ParabolaGeometryScreen>
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a = map['a']?.toString() ?? '1.0';
         _b = map['b']?.toString() ?? '-4.0';
         _c = map['c']?.toString() ?? '3.0';
@@ -47,7 +51,9 @@ class _ParabolaGeometryScreenState extends ConsumerState<ParabolaGeometryScreen>
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'a': _a, 'b': _b, 'c': _c});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/parabola_geometry',
@@ -58,7 +64,6 @@ class _ParabolaGeometryScreenState extends ConsumerState<ParabolaGeometryScreen>
 
   @override
   Widget build(BuildContext context) {
-
     final a = double.tryParse(_a) ?? 1.0;
     final b = double.tryParse(_b) ?? 0.0;
     final c = double.tryParse(_c) ?? 0.0;
@@ -78,26 +83,27 @@ class _ParabolaGeometryScreenState extends ConsumerState<ParabolaGeometryScreen>
         ResultDisplayCard(
           title: 'Result',
           value: 'Vertex: $vStr',
-          details: 'Focus: $fStr\nDirectrix: $dStr\nAxis of Symmetry: $axis\nOrientation: ${res['direction']}',
+          details:
+              'Focus: $fStr\nDirectrix: $dStr\nAxis of Symmetry: $axis\nOrientation: ${res['direction']}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Coefficient a',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Coefficient b',
-            initialValue: _b,
-            onChanged: (val) => setState(() => _b = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Constant c',
-            initialValue: _c,
-            onChanged: (val) => setState(() => _c = val),
-          ),
+        PremiumNumericField(
+          label: 'Coefficient a',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Coefficient b',
+          initialValue: _b,
+          onChanged: (val) => setState(() => _b = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Constant c',
+          initialValue: _c,
+          onChanged: (val) => setState(() => _c = val),
+        ),
       ],
     );
   }

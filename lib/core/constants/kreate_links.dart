@@ -10,16 +10,19 @@ class KreateLinks {
   KreateLinks._();
 
   // Creator & Open-Source Destinations
-  static const String creatorName = 'Muhammad Abdul Rafay';
+  static const String creatorName = 'RafayShhh';
   static const String creatorHandle = '@rafayshhh';
   static const String github = 'https://github.com/rafayshhh';
-  static const String repo = 'https://github.com/rafayshhh/calculator';
+  static const String repo = 'https://github.com/rafayshhh/kreatecalc';
   static const String website = 'https://kreatekode.website';
   static const String instagram = 'https://www.instagram.com/kreatekode/';
-  static const String playStore = 'https://play.google.com/store/apps/developer?id=KreateKode';
-  static const String issues = 'https://github.com/rafayshhh/calculator/issues';
-  static const String discussions = 'https://github.com/rafayshhh/calculator/discussions';
-  static const String docs = 'https://github.com/rafayshhh/calculator/tree/main/Documentation';
+  static const String playStore =
+      'https://play.google.com/store/apps/developer?id=KreateKode';
+  static const String issues = 'https://github.com/rafayshhh/kreatecalc/issues';
+  static const String discussions =
+      'https://github.com/rafayshhh/kreatecalc/discussions';
+  static const String docs =
+      'https://github.com/rafayshhh/kreatecalc/tree/main/Documentation';
 
   // Support & Contact
   static const String supportEmail = 'rafayinreality@gmail.com';

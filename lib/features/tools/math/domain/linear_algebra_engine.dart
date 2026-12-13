@@ -31,8 +31,10 @@ class LinearAlgebraEngine {
         'determinant': det,
         'lambda1': lambda1,
         'lambda2': lambda2,
-        'eigenvaluesString': 'λ₁ = ${lambda1.toStringAsFixed(4)}, λ₂ = ${lambda2.toStringAsFixed(4)}',
-        'characteristicEq': 'λ² - (${trace.toStringAsFixed(2)})λ + (${det.toStringAsFixed(2)}) = 0',
+        'eigenvaluesString':
+            'λ₁ = ${lambda1.toStringAsFixed(4)}, λ₂ = ${lambda2.toStringAsFixed(4)}',
+        'characteristicEq':
+            'λ² - (${trace.toStringAsFixed(2)})λ + (${det.toStringAsFixed(2)}) = 0',
       };
     } else {
       final realPart = trace / 2;
@@ -44,8 +46,10 @@ class LinearAlgebraEngine {
         'determinant': det,
         'realPart': realPart,
         'imagPart': imagPart,
-        'eigenvaluesString': 'λ = ${realPart.toStringAsFixed(4)} ± ${imagPart.toStringAsFixed(4)}i',
-        'characteristicEq': 'λ² - (${trace.toStringAsFixed(2)})λ + (${det.toStringAsFixed(2)}) = 0',
+        'eigenvaluesString':
+            'λ = ${realPart.toStringAsFixed(4)} ± ${imagPart.toStringAsFixed(4)}i',
+        'characteristicEq':
+            'λ² - (${trace.toStringAsFixed(2)})λ + (${det.toStringAsFixed(2)}) = 0',
       };
     }
   }
@@ -64,7 +68,8 @@ class LinearAlgebraEngine {
       return {
         'isInvertible': false,
         'determinant': det,
-        'error': 'Matrix is singular (determinant is 0). Inverse does not exist.',
+        'error':
+            'Matrix is singular (determinant is 0). Inverse does not exist.',
       };
     }
 
@@ -79,9 +84,10 @@ class LinearAlgebraEngine {
       'determinant': det,
       'invMatrix': [
         [iA, iB],
-        [iC, iD]
+        [iC, iD],
       ],
-      'matrixString': '[ ${iA.toStringAsFixed(3)}, ${iB.toStringAsFixed(3)} ]\n[ ${iC.toStringAsFixed(3)}, ${iD.toStringAsFixed(3)} ]',
+      'matrixString':
+          '[ ${iA.toStringAsFixed(3)}, ${iB.toStringAsFixed(3)} ]\n[ ${iC.toStringAsFixed(3)}, ${iD.toStringAsFixed(3)} ]',
     };
   }
 
@@ -129,7 +135,8 @@ class LinearAlgebraEngine {
       'D': D,
       'Dx': Dx,
       'Dy': Dy,
-      'solutionString': 'x = ${x.toStringAsFixed(4)}, y = ${y.toStringAsFixed(4)}',
+      'solutionString':
+          'x = ${x.toStringAsFixed(4)}, y = ${y.toStringAsFixed(4)}',
     };
   }
 
@@ -156,7 +163,8 @@ class LinearAlgebraEngine {
       if (maxVal < 1e-12) {
         return {
           'hasUniqueSolution': false,
-          'error': 'System has no unique solution (Singular coefficient matrix)',
+          'error':
+              'System has no unique solution (Singular coefficient matrix)',
         };
       }
 
@@ -191,7 +199,8 @@ class LinearAlgebraEngine {
       'x': X[0],
       'y': X[1],
       'z': X[2],
-      'solutionString': 'x = ${X[0].toStringAsFixed(4)}, y = ${X[1].toStringAsFixed(4)}, z = ${X[2].toStringAsFixed(4)}',
+      'solutionString':
+          'x = ${X[0].toStringAsFixed(4)}, y = ${X[1].toStringAsFixed(4)}, z = ${X[2].toStringAsFixed(4)}',
     };
   }
 

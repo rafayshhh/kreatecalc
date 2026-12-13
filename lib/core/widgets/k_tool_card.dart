@@ -124,8 +124,9 @@ class _KToolCardState extends ConsumerState<KToolCard> {
                 icon: Icon(
                   isFavorite ? Icons.star_rounded : Icons.star_outline_rounded,
                   size: 19,
-                  color:
-                      isFavorite ? const Color(0xFFFFB300) : palette.textMuted,
+                  color: isFavorite
+                      ? const Color(0xFFFFB300)
+                      : palette.textMuted,
                 ),
                 onPressed: () {
                   ref

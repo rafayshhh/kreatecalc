@@ -36,8 +36,10 @@ class AdvancedMathEngine {
       'midpoint': midpoint,
       'slope': slope,
       'lineEquation': lineEq,
-      'formula': 'd = √((x₂ - x₁)² + (y₂ - y₁)²) | Midpoint = ((x₁+x₂)/2, (y₁+y₂)/2)',
-      'substitution': 'd = √(($x2 - $x1)² + ($y2 - $y1)²) = ${_formatNum(distance)}',
+      'formula':
+          'd = √((x₂ - x₁)² + (y₂ - y₁)²) | Midpoint = ((x₁+x₂)/2, (y₁+y₂)/2)',
+      'substitution':
+          'd = √(($x2 - $x1)² + ($y2 - $y1)²) = ${_formatNum(distance)}',
     };
   }
 
@@ -55,7 +57,9 @@ class AdvancedMathEngine {
 
     double powerResult;
     if (base < 0 && exponent.truncateToDouble() != exponent) {
-      throw ArgumentError('Negative base with fractional exponent results in complex numbers');
+      throw ArgumentError(
+        'Negative base with fractional exponent results in complex numbers',
+      );
     } else {
       powerResult = math.pow(base, exponent).toDouble();
     }
@@ -108,7 +112,8 @@ class AdvancedMathEngine {
       'naturalLog': naturalLog,
       'log10': log10,
       'formula': 'log_b(x) = ln(x) / ln(b)',
-      'substitution': 'log_${_formatNum(base)}(${_formatNum(value)}) = ln($value) / ln($base) = ${_formatNum(result)}',
+      'substitution':
+          'log_${_formatNum(base)}(${_formatNum(value)}) = ln($value) / ln($base) = ${_formatNum(result)}',
     };
   }
 
@@ -153,7 +158,8 @@ class AdvancedMathEngine {
       'value': value,
       'derivativeAtX': derivative,
       'formula': 'P(x) = $polyStr',
-      'substitution': 'P($x) = ${_formatNum(value)} | P\'($x) = ${_formatNum(derivative)}',
+      'substitution':
+          'P($x) = ${_formatNum(value)} | P\'($x) = ${_formatNum(derivative)}',
     };
   }
 
@@ -185,7 +191,8 @@ class AdvancedMathEngine {
         break;
       case '/':
         final denom = r2 * r2 + i2 * i2;
-        if (denom == 0) throw ArgumentError('Division by zero in complex numbers');
+        if (denom == 0)
+          throw ArgumentError('Division by zero in complex numbers');
         resR = (r1 * r2 + i1 * i2) / denom;
         resI = (i1 * r2 - r1 * i2) / denom;
         break;
@@ -214,7 +221,9 @@ class AdvancedMathEngine {
   // --------------------------------------------------------------------------
   static Map<String, dynamic> calculateFactorialGamma(double n) {
     if (n < 0 && n.truncateToDouble() == n) {
-      throw ArgumentError('Gamma function is undefined at non-positive integers');
+      throw ArgumentError(
+        'Gamma function is undefined at non-positive integers',
+      );
     }
 
     double val;
@@ -229,11 +238,7 @@ class AdvancedMathEngine {
       val = _lanczosGamma(n + 1.0);
     }
 
-    return {
-      'input': n,
-      'factorial': val,
-      'gamma': _lanczosGamma(n),
-    };
+    return {'input': n, 'factorial': val, 'gamma': _lanczosGamma(n)};
   }
 
   static double _lanczosGamma(double z) {
@@ -290,7 +295,9 @@ class AdvancedMathEngine {
     ];
     final mag1 = math.sqrt(v1[0] * v1[0] + v1[1] * v1[1] + v1[2] * v1[2]);
     final mag2 = math.sqrt(v2[0] * v2[0] + v2[1] * v2[1] + v2[2] * v2[2]);
-    final cosTheta = (mag1 > 0 && mag2 > 0) ? (dot / (mag1 * mag2)).clamp(-1.0, 1.0) : 1.0;
+    final cosTheta = (mag1 > 0 && mag2 > 0)
+        ? (dot / (mag1 * mag2)).clamp(-1.0, 1.0)
+        : 1.0;
     final angleRad = math.acos(cosTheta);
     final angleDeg = angleRad * 180.0 / math.pi;
 
@@ -331,10 +338,7 @@ class AdvancedMathEngine {
       }
     }
 
-    return {
-      'nthTerm': nthTerm,
-      'sum': sum,
-    };
+    return {'nthTerm': nthTerm, 'sum': sum};
   }
 
   // --------------------------------------------------------------------------

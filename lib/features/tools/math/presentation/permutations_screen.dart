@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class PermutationsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -53,12 +55,14 @@ class _PermutationsScreenState extends ConsumerState<PermutationsScreen> {
       });
 
       final stateJson = jsonEncode({'n': _valN, 'r': _valR});
-      ref.read(historyProvider.notifier).add(
-        'Permutations: n=$_valN, r=$_valR',
-        'nPr=$p, nCr=$c',
-        toolRoute: '/tools/math/permutations',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Permutations: n=$_valN, r=$_valR',
+            'nPr=$p, nCr=$c',
+            toolRoute: '/tools/math/permutations',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _permutations = null;
@@ -81,7 +85,8 @@ class _PermutationsScreenState extends ConsumerState<PermutationsScreen> {
     return ToolPageScaffold(
       toolId: 'permutations',
       title: 'Permutations & Combinations',
-      description: 'Compute permutations nPr and combinations nCr of finite sets.',
+      description:
+          'Compute permutations nPr and combinations nCr of finite sets.',
       icon: Icons.shuffle_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -122,7 +127,8 @@ class _PermutationsScreenState extends ConsumerState<PermutationsScreen> {
             secondaryLabel: 'Combinations (nCr)',
             secondaryValue: '$_combinations Possibilities',
             formula: 'nPr = n! / (n - r)! | nCr = n! / [r!(n - r)!]',
-            substitution: 'P($_valN, $_valR) = $_permutations | C($_valN, $_valR) = $_combinations',
+            substitution:
+                'P($_valN, $_valR) = $_permutations | C($_valN, $_valR) = $_combinations',
           ),
         ],
       ],

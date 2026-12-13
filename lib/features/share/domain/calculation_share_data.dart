@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/constants/k_color_theme.dart';
 
 /// Strongly-typed single field in a calculation or tool result (input, parameter, or metric).
@@ -7,25 +8,22 @@ class ShareField {
   final String value;
   final String? unit;
 
-  const ShareField({
-    required this.label,
-    required this.value,
-    this.unit,
-  });
+  const ShareField({required this.label, required this.value, this.unit});
 
-  String get formattedValue => unit != null && unit!.isNotEmpty ? '$value $unit' : value;
+  String get formattedValue =>
+      unit != null && unit!.isNotEmpty ? '$value $unit' : value;
 
   Map<String, dynamic> toMap() => {
-        'label': label,
-        'value': value,
-        if (unit != null) 'unit': unit,
-      };
+    'label': label,
+    'value': value,
+    if (unit != null) 'unit': unit,
+  };
 
   factory ShareField.fromMap(Map<String, dynamic> map) => ShareField(
-        label: map['label']?.toString() ?? '',
-        value: map['value']?.toString() ?? '',
-        unit: map['unit']?.toString(),
-      );
+    label: map['label']?.toString() ?? '',
+    value: map['value']?.toString() ?? '',
+    unit: map['unit']?.toString(),
+  );
 }
 
 /// Primary formatted result with strong visual hierarchy and optional interpretation.
@@ -46,7 +44,8 @@ class ShareResult {
     this.interpretation,
   });
 
-  String get displayValue => unit != null && unit!.isNotEmpty ? '$value $unit' : value;
+  String get displayValue =>
+      unit != null && unit!.isNotEmpty ? '$value $unit' : value;
 }
 
 /// Pure domain data model representing a comprehensive, tool-aware shareable payload.
@@ -101,9 +100,7 @@ class CalculationShareData {
       result: result.isEmpty ? '0' : result,
       category: isScientific ? 'Scientific' : 'Basic',
       icon: isScientific ? Icons.science_outlined : Icons.calculate_outlined,
-      inputs: [
-        ShareField(label: 'Expression', value: expression),
-      ],
+      inputs: [ShareField(label: 'Expression', value: expression)],
       metadata: {
         'Mode': isScientific ? 'Scientific' : 'Standard',
         'Angle Unit': ?angleMode,

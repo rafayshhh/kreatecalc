@@ -154,7 +154,9 @@ class _GraphExplorerViewState extends ConsumerState<GraphExplorerView> {
         'yMax': _yMax,
         'angleMode': _angleMode.name,
       });
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             'f(x) = $_expression',
             'x ∈ [${_xMin.toStringAsFixed(1)}, ${_xMax.toStringAsFixed(1)}]',
             toolRoute: '/calculator/graph',
@@ -173,7 +175,15 @@ class _GraphExplorerViewState extends ConsumerState<GraphExplorerView> {
   @override
   Widget build(BuildContext context) {
     final palette = context.kPalette;
-    final presets = ['sin(x)', 'cos(x)', 'x^2 - 4', 'exp(x/4)', 'sqrt(x)', 'tan(x)', '1/x'];
+    final presets = [
+      'sin(x)',
+      'cos(x)',
+      'x^2 - 4',
+      'exp(x/4)',
+      'sqrt(x)',
+      'tan(x)',
+      '1/x',
+    ];
 
     return Column(
       children: [
@@ -210,14 +220,18 @@ class _GraphExplorerViewState extends ConsumerState<GraphExplorerView> {
                     ),
                   ),
                   onChanged: (val) => setState(() => _expression = val.trim()),
-                  onSubmitted: (val) => setState(() => _expression = val.trim()),
+                  onSubmitted: (val) =>
+                      setState(() => _expression = val.trim()),
                 ),
               ),
               const SizedBox(width: KSpacing.xs),
               FilterChip(
                 label: Text(
                   _angleMode == AngleMode.radians ? 'RAD' : 'DEG',
-                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 selected: _angleMode == AngleMode.radians,
                 onSelected: (_) {
@@ -248,7 +262,9 @@ class _GraphExplorerViewState extends ConsumerState<GraphExplorerView> {
                       : 'Drag to pan · Tap/Hover to trace · Bounds [${_xMin.toStringAsFixed(1)}, ${_xMax.toStringAsFixed(1)}]',
                   style: TextStyle(
                     fontSize: 11.5,
-                    color: _traceX != null ? palette.primary : palette.textSecondary,
+                    color: _traceX != null
+                        ? palette.primary
+                        : palette.textSecondary,
                     fontFamily: 'monospace',
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -277,10 +293,16 @@ class _GraphExplorerViewState extends ConsumerState<GraphExplorerView> {
         ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: KSpacing.md, vertical: 6),
+            padding: const EdgeInsets.symmetric(
+              horizontal: KSpacing.md,
+              vertical: 6,
+            ),
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final canvasSize = Size(constraints.maxWidth, constraints.maxHeight);
+                final canvasSize = Size(
+                  constraints.maxWidth,
+                  constraints.maxHeight,
+                );
                 return Listener(
                   onPointerSignal: (event) {
                     if (event is PointerScrollEvent) {
@@ -288,19 +310,26 @@ class _GraphExplorerViewState extends ConsumerState<GraphExplorerView> {
                     }
                   },
                   child: MouseRegion(
-                    onHover: (event) => _updateTrace(event.localPosition, canvasSize),
+                    onHover: (event) =>
+                        _updateTrace(event.localPosition, canvasSize),
                     onExit: (_) => setState(() {
                       _traceX = null;
                       _traceY = null;
                     }),
                     child: GestureDetector(
-                      onTapDown: (d) => _updateTrace(d.localPosition, canvasSize),
+                      onTapDown: (d) =>
+                          _updateTrace(d.localPosition, canvasSize),
                       onPanUpdate: (details) {
-                        if (canvasSize.width <= 0 || canvasSize.height <= 0) return;
+                        if (canvasSize.width <= 0 || canvasSize.height <= 0)
+                          return;
                         final dxMath =
-                            -details.delta.dx / canvasSize.width * (_xMax - _xMin);
+                            -details.delta.dx /
+                            canvasSize.width *
+                            (_xMax - _xMin);
                         final dyMath =
-                            details.delta.dy / canvasSize.height * (_yMax - _yMin);
+                            details.delta.dy /
+                            canvasSize.height *
+                            (_yMax - _yMin);
                         setState(() {
                           _xMin += dxMath;
                           _xMax += dxMath;
@@ -338,7 +367,12 @@ class _GraphExplorerViewState extends ConsumerState<GraphExplorerView> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(KSpacing.md, 4, KSpacing.md, KSpacing.sm),
+          padding: const EdgeInsets.fromLTRB(
+            KSpacing.md,
+            4,
+            KSpacing.md,
+            KSpacing.sm,
+          ),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(

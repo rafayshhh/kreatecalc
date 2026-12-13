@@ -25,3 +25,34 @@ android/key.properties
 android/.gradle/
 android/local.properties
 
+
+# Private configuration, credentials, local audits and generated data
+.env
+.env.*
+!.env.example
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.log
+*.lock.hive
+*.db
+*.sqlite*
+*.apk
+*.aab
+.local/
+**/local.properties
+**/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+macos/Flutter/Flutter-Generated.xcconfig
+*.symbols
+*.map.json
+
+# Unreviewed device captures
+docs/screenshots/raw/
+
+# Kotlin compiler session state
+.kotlin/
+*.salive

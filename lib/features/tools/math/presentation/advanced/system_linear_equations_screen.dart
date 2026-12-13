@@ -15,10 +15,12 @@ class SystemLinearEquationsScreen extends ConsumerStatefulWidget {
   const SystemLinearEquationsScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<SystemLinearEquationsScreen> createState() => _SystemLinearEquationsScreenState();
+  ConsumerState<SystemLinearEquationsScreen> createState() =>
+      _SystemLinearEquationsScreenState();
 }
 
-class _SystemLinearEquationsScreenState extends ConsumerState<SystemLinearEquationsScreen> {
+class _SystemLinearEquationsScreenState
+    extends ConsumerState<SystemLinearEquationsScreen> {
   String _a1 = '2.0';
   String _b1 = '3.0';
   String _c1 = '13.0';
@@ -29,9 +31,11 @@ class _SystemLinearEquationsScreenState extends ConsumerState<SystemLinearEquati
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a1 = map['a1']?.toString() ?? '2.0';
         _b1 = map['b1']?.toString() ?? '3.0';
         _c1 = map['c1']?.toString() ?? '13.0';
@@ -55,8 +59,17 @@ class _SystemLinearEquationsScreenState extends ConsumerState<SystemLinearEquati
 
   void _logHistory(String expression, String result) {
     try {
-      final stateJson = jsonEncode({'a1': _a1, 'b1': _b1, 'c1': _c1, 'a2': _a2, 'b2': _b2, 'c2': _c2});
-      ref.read(historyProvider.notifier).add(
+      final stateJson = jsonEncode({
+        'a1': _a1,
+        'b1': _b1,
+        'c1': _c1,
+        'a2': _a2,
+        'b2': _b2,
+        'c2': _c2,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/advanced/system_linear_equations',
@@ -67,7 +80,6 @@ class _SystemLinearEquationsScreenState extends ConsumerState<SystemLinearEquati
 
   @override
   Widget build(BuildContext context) {
-
     final a1 = double.tryParse(_a1) ?? 0.0;
     final b1 = double.tryParse(_b1) ?? 0.0;
     final c1 = double.tryParse(_c1) ?? 0.0;
@@ -79,52 +91,55 @@ class _SystemLinearEquationsScreenState extends ConsumerState<SystemLinearEquati
 
     return ToolPageScaffold(
       title: 'Linear Systems Solver (2x2)',
-      description: 'Solves simultaneous equations a₁x + b₁y = c₁, a₂x + b₂y = c₂',
+      description:
+          'Solves simultaneous equations a₁x + b₁y = c₁, a₂x + b₂y = c₂',
       formula: "x = Dx / D,  y = Dy / D  (Cramer's Rule)",
       onReset: _reset,
-      onSave: () => _logHistory('System 2x2: [$a1, $b1=$c1], [$a2, $b2=$c2]', '$solStr'),
+      onSave: () =>
+          _logHistory('System 2x2: [$a1, $b1=$c1], [$a2, $b2=$c2]', '$solStr'),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: '$solStr',
-          details: 'Status: ${res['status']}\nD = ${res['D'] ?? 'N/A'}\nDx = ${res['Dx'] ?? 'N/A'}\nDy = ${res['Dy'] ?? 'N/A'}',
+          details:
+              'Status: ${res['status']}\nD = ${res['D'] ?? 'N/A'}\nDx = ${res['Dx'] ?? 'N/A'}\nDy = ${res['Dy'] ?? 'N/A'}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'a₁',
-            initialValue: _a1,
-            onChanged: (val) => setState(() => _a1 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'b₁',
-            initialValue: _b1,
-            onChanged: (val) => setState(() => _b1 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'c₁',
-            initialValue: _c1,
-            onChanged: (val) => setState(() => _c1 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'a₂',
-            initialValue: _a2,
-            onChanged: (val) => setState(() => _a2 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'b₂',
-            initialValue: _b2,
-            onChanged: (val) => setState(() => _b2 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'c₂',
-            initialValue: _c2,
-            onChanged: (val) => setState(() => _c2 = val),
-          ),
+        PremiumNumericField(
+          label: 'a₁',
+          initialValue: _a1,
+          onChanged: (val) => setState(() => _a1 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'b₁',
+          initialValue: _b1,
+          onChanged: (val) => setState(() => _b1 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'c₁',
+          initialValue: _c1,
+          onChanged: (val) => setState(() => _c1 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'a₂',
+          initialValue: _a2,
+          onChanged: (val) => setState(() => _a2 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'b₂',
+          initialValue: _b2,
+          onChanged: (val) => setState(() => _b2 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'c₂',
+          initialValue: _c2,
+          onChanged: (val) => setState(() => _c2 = val),
+        ),
       ],
     );
   }

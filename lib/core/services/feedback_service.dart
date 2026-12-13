@@ -91,5 +91,6 @@ class FeedbackNotifier extends Notifier<FeedbackIntensity> {
   }
 }
 
-final feedbackProvider =
-    NotifierProvider<FeedbackNotifier, FeedbackIntensity>(FeedbackNotifier.new);
+final feedbackProvider = NotifierProvider<FeedbackNotifier, FeedbackIntensity>(
+  FeedbackNotifier.new,
+);

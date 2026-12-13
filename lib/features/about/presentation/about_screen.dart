@@ -18,7 +18,7 @@ class AboutScreen extends StatelessWidget {
 
     return KPageContainer(
       appBar: AppBar(
-        title: const Text('About Calculator'),
+        title: const Text('About KreateCalc+'),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
@@ -28,28 +28,18 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Column(
               children: [
-                Container(
-                  width: 80,
-                  height: 80,
-                  decoration: BoxDecoration(
-                    color: primaryColor.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: primaryColor.withValues(alpha: 0.4),
-                      width: 2,
-                    ),
-                  ),
-                  child: Center(
-                    child: Icon(
-                      Icons.calculate_rounded,
-                      size: 44,
-                      color: primaryColor,
-                    ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(
+                    'assets/brand/logo.png',
+                    width: 80,
+                    height: 80,
+                    semanticLabel: 'KreateCalc+ logo',
                   ),
                 ),
                 const SizedBox(height: KSpacing.md),
                 Text(
-                  'Calculator',
+                  'KreateCalc+',
                   style: TextStyle(
                     color: textPrimary,
                     fontSize: 24,
@@ -59,12 +49,12 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Version 1.0.0 · ${ToolsRegistry.allTools.length} Mathematical Tools Suite',
+                  'Version 1.1.0 · ${ToolsRegistry.allTools.length} Mathematical Tools Suite',
                   style: TextStyle(color: textSecondary, fontSize: 13),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Created by Muhammad Abdul Rafay (@rafayshhh)',
+                  'By KreateKode · Created by RafayShhh',
                   style: TextStyle(
                     color: primaryColor,
                     fontSize: 13,
@@ -81,7 +71,7 @@ class AboutScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'ABOUT THE PROJECT',
+                  'MORE THAN A CALCULATOR.',
                   style: TextStyle(
                     color: primaryColor,
                     fontSize: 11,
@@ -91,15 +81,22 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: KSpacing.sm),
                 Text(
-                  'Calculator is a high-precision, offline-first mathematical suite featuring ${ToolsRegistry.allTools.length} specialized tools spanning Mathematics, Calculus, Linear Algebra, Geometry, Discrete Mathematics, Statistics, Classical Physics, Engineering, Chemistry, and Financial Analysis. Engineered for maximum speed, accuracy, and total offline privacy with zero tracking.',
-                  style: TextStyle(color: textSecondary, fontSize: 13, height: 1.5),
+                  'KreateCalc+ is an offline-first mathematical suite featuring ${ToolsRegistry.allTools.length} specialized tools spanning Mathematics, Calculus, Linear Algebra, Geometry, Discrete Mathematics, Statistics, Classical Physics, Engineering, Chemistry, and Financial Analysis. Engineered for local calculation without ads or accounts.',
+                  style: TextStyle(
+                    color: textSecondary,
+                    fontSize: 13,
+                    height: 1.5,
+                  ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: KSpacing.lg),
           Padding(
-            padding: const EdgeInsets.only(left: KSpacing.sm, bottom: KSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: KSpacing.sm,
+              bottom: KSpacing.sm,
+            ),
             child: Text(
               'CREATOR & SOCIALS',
               style: TextStyle(
@@ -115,43 +112,113 @@ class AboutScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.person_rounded, color: Color(0xFF00E5FF)),
-                  title: Text('Muhammad Abdul Rafay', style: TextStyle(color: textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: Text('GitHub: @rafayshhh', style: TextStyle(color: textSecondary, fontSize: 12)),
+                  leading: const Icon(
+                    Icons.person_rounded,
+                    color: Color(0xFF00E5FF),
+                  ),
+                  title: Text(
+                    'RafayShhh',
+                    style: TextStyle(
+                      color: textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Text(
+                    'GitHub: @rafayshhh',
+                    style: TextStyle(color: textSecondary, fontSize: 12),
+                  ),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
-                  onTap: () => KreateLinks.launchUrlExternal(context, KreateLinks.github),
+                  onTap: () => KreateLinks.launchUrlExternal(
+                    context,
+                    KreateLinks.github,
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.camera_alt_rounded, color: Color(0xFFE1306C)),
-                  title: Text('Instagram', style: TextStyle(color: textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: Text('@kreatekode', style: TextStyle(color: textSecondary, fontSize: 12)),
+                  leading: const Icon(
+                    Icons.camera_alt_rounded,
+                    color: Color(0xFFE1306C),
+                  ),
+                  title: Text(
+                    'Instagram',
+                    style: TextStyle(
+                      color: textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Text(
+                    '@kreatekode',
+                    style: TextStyle(color: textSecondary, fontSize: 12),
+                  ),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
-                  onTap: () => KreateLinks.launchUrlExternal(context, KreateLinks.instagram),
+                  onTap: () => KreateLinks.launchUrlExternal(
+                    context,
+                    KreateLinks.instagram,
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.language_rounded, color: Color(0xFF00E676)),
-                  title: Text('KreateKode Website', style: TextStyle(color: textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: Text('kreatekode.website', style: TextStyle(color: textSecondary, fontSize: 12)),
+                  leading: const Icon(
+                    Icons.language_rounded,
+                    color: Color(0xFF00E676),
+                  ),
+                  title: Text(
+                    'KreateKode Website',
+                    style: TextStyle(
+                      color: textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Text(
+                    'kreatekode.website',
+                    style: TextStyle(color: textSecondary, fontSize: 12),
+                  ),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
-                  onTap: () => KreateLinks.launchUrlExternal(context, KreateLinks.website),
+                  onTap: () => KreateLinks.launchUrlExternal(
+                    context,
+                    KreateLinks.website,
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.shop_rounded, color: Color(0xFFFFB300)),
-                  title: Text('Google Play Store', style: TextStyle(color: textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: Text('KreateKode Developer Apps', style: TextStyle(color: textSecondary, fontSize: 12)),
+                  leading: const Icon(
+                    Icons.shop_rounded,
+                    color: Color(0xFFFFB300),
+                  ),
+                  title: Text(
+                    'Google Play Store',
+                    style: TextStyle(
+                      color: textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Text(
+                    'KreateKode Developer Apps',
+                    style: TextStyle(color: textSecondary, fontSize: 12),
+                  ),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
-                  onTap: () => KreateLinks.launchUrlExternal(context, KreateLinks.playStore),
+                  onTap: () => KreateLinks.launchUrlExternal(
+                    context,
+                    KreateLinks.playStore,
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: Icon(Icons.code_rounded, color: primaryColor),
-                  title: Text('Source Code Repository', style: TextStyle(color: textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: Text('github.com/rafayshhh/calculator', style: TextStyle(color: textSecondary, fontSize: 12)),
+                  title: Text(
+                    'Source Code Repository',
+                    style: TextStyle(
+                      color: textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  subtitle: Text(
+                    'github.com/rafayshhh/kreatecalc',
+                    style: TextStyle(color: textSecondary, fontSize: 12),
+                  ),
                   trailing: const Icon(Icons.open_in_new_rounded, size: 18),
-                  onTap: () => KreateLinks.launchUrlExternal(context, KreateLinks.repo),
+                  onTap: () =>
+                      KreateLinks.launchUrlExternal(context, KreateLinks.repo),
                 ),
               ],
             ),

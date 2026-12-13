@@ -1,6 +1,8 @@
+import '../../core/constants/k_design.dart';
+import '../../core/constants/k_radius.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/k_color_theme.dart';
 import '../../core/constants/k_typography.dart';
@@ -28,10 +30,12 @@ class KTheme {
 
     final baseTextTheme = isDark
         ? KTypography.textTheme
-        : GoogleFonts.interTextTheme(ThemeData.light().textTheme);
+        : ThemeData.light().textTheme;
 
     return ThemeData(
       brightness: brightness,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      visualDensity: VisualDensity.standard,
       scaffoldBackgroundColor: palette.background,
       primaryColor: palette.primary,
       extensions: [
@@ -50,7 +54,11 @@ class KTheme {
         primaryContainer: palette.primaryContainer,
         onPrimaryContainer: palette.onPrimaryContainer,
         secondary: palette.secondary,
-        onSecondary: Colors.white,
+        onSecondary:
+            ThemeData.estimateBrightnessForColor(palette.secondary) ==
+                Brightness.light
+            ? Colors.black
+            : Colors.white,
         secondaryContainer: palette.secondaryContainer,
         onSecondaryContainer: isDark ? Colors.white : palette.primary,
         error: palette.error,
@@ -83,9 +91,9 @@ class KTheme {
             ),
       cardTheme: CardThemeData(
         color: palette.surface,
-        elevation: 0,
+        elevation: KDesign.elevation,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: KRadius.lgRadius,
           side: BorderSide(color: palette.glassBorder, width: 1),
         ),
       ),
@@ -188,7 +196,7 @@ class KTheme {
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
-        elevation: 0,
+        elevation: KDesign.elevation,
         centerTitle: true,
         iconTheme: IconThemeData(color: palette.textPrimary),
         titleTextStyle: TextStyle(
@@ -201,8 +209,9 @@ class KTheme {
           statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
           statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
           systemNavigationBarColor: palette.backgroundElevated,
-          systemNavigationBarIconBrightness:
-              isDark ? Brightness.light : Brightness.dark,
+          systemNavigationBarIconBrightness: isDark
+              ? Brightness.light
+              : Brightness.dark,
         ),
       ),
       useMaterial3: true,

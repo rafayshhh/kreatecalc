@@ -16,10 +16,10 @@ class ConversionDetail {
     double? outputValue,
     String? formulaDescription,
     List<SiblingConversion>? quickConversions,
-  })  : inputValue = inputValue ?? 0.0,
-        outputValue = outputValue ?? result ?? 0.0,
-        formulaDescription = formulaDescription ?? formula ?? '',
-        quickConversions = quickConversions ?? siblings ?? const [];
+  }) : inputValue = inputValue ?? 0.0,
+       outputValue = outputValue ?? result ?? 0.0,
+       formulaDescription = formulaDescription ?? formula ?? '',
+       quickConversions = quickConversions ?? siblings ?? const [];
 
   double get result => outputValue;
   String get formula => formulaDescription;
@@ -31,10 +31,7 @@ class SiblingConversion {
   final UnitDefinition unit;
   final double value;
 
-  const SiblingConversion({
-    required this.unit,
-    required this.value,
-  });
+  const SiblingConversion({required this.unit, required this.value});
 }
 
 class UnitConverterEngine {
@@ -53,7 +50,9 @@ class UnitConverterEngine {
     }
 
     if (value < 0 && !source.supportsNegative) {
-      throw ArgumentError('Negative values not supported for unit: ${source.name}');
+      throw ArgumentError(
+        'Negative values not supported for unit: ${source.name}',
+      );
     }
 
     // Physical temperature validation (cannot be below absolute zero)
@@ -62,10 +61,14 @@ class UnitConverterEngine {
         throw ArgumentError('Temperature cannot be below absolute zero (0 K)');
       }
       if ((source.id == 'temp_c' || source.id == 'c') && value < -273.15) {
-        throw ArgumentError('Temperature cannot be below absolute zero (-273.15 °C)');
+        throw ArgumentError(
+          'Temperature cannot be below absolute zero (-273.15 °C)',
+        );
       }
       if ((source.id == 'temp_f' || source.id == 'f') && value < -459.67) {
-        throw ArgumentError('Temperature cannot be below absolute zero (-459.67 °F)');
+        throw ArgumentError(
+          'Temperature cannot be below absolute zero (-459.67 °F)',
+        );
       }
     }
 
@@ -111,7 +114,8 @@ class UnitConverterEngine {
       final sFactor = source.baseConversionFactor ?? 1.0;
       final tFactor = target.baseConversionFactor ?? 1.0;
       final factor = sFactor / tFactor;
-      formulaText = '1 ${source.symbol} = ${formatResult(factor)} ${target.symbol}';
+      formulaText =
+          '1 ${source.symbol} = ${formatResult(factor)} ${target.symbol}';
     }
 
     final categoryUnits = UnitRegistry.getUnitsByCategory(source.category);

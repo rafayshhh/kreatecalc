@@ -37,15 +37,9 @@ class KGlassCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: color ?? defaultBg,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(
-          color: borderColor ?? defaultBorder,
-          width: 1.0,
-        ),
+        border: Border.all(color: borderColor ?? defaultBorder, width: 1.0),
       ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: child,
-      ),
+      child: Material(type: MaterialType.transparency, child: child),
     );
 
     if (onTap != null) {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/constants/k_spacing.dart';
@@ -111,7 +110,7 @@ class CalculationShareCard extends StatelessWidget {
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Text(
-                          'Calculator',
+                          'KreateCalc+',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
@@ -260,7 +259,7 @@ class CalculationShareCard extends StatelessWidget {
             Text(
               data.expression,
               softWrap: true,
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: data.expression.length > 40 ? 16 : 20,
                 fontWeight: FontWeight.w400,
                 color: textSecondary,
@@ -301,7 +300,7 @@ class CalculationShareCard extends StatelessWidget {
                 Text(
                   data.result,
                   softWrap: true,
-                  style: GoogleFonts.inter(
+                  style: TextStyle(
                     fontSize: data.result.length > 30
                         ? 18
                         : data.result.length > 20
@@ -419,7 +418,7 @@ class CalculationShareCard extends StatelessWidget {
                   alignment: WrapAlignment.end,
                   children: [
                     Text(
-                      'Calculator  •  ',
+                      'KreateCalc+  •  ',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

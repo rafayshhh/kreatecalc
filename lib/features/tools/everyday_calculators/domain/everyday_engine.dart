@@ -12,10 +12,7 @@ class FuelCostResult {
   final double fuelNeeded;
   final double totalCost;
 
-  const FuelCostResult({
-    required this.fuelNeeded,
-    required this.totalCost,
-  });
+  const FuelCostResult({required this.fuelNeeded, required this.totalCost});
 }
 
 class TipResult {
@@ -39,7 +36,10 @@ class EverydayEngine {
   EverydayEngine._();
 
   /// Calculates discount amount and final price
-  static DiscountResult calculateDiscount(double price, double discountPercent) {
+  static DiscountResult calculateDiscount(
+    double price,
+    double discountPercent,
+  ) {
     if (price < 0) {
       throw ArgumentError('Price cannot be negative');
     }
@@ -78,10 +78,7 @@ class EverydayEngine {
         : distance / efficiency;
     final double totalCost = fuelNeeded * effectivePrice;
 
-    return FuelCostResult(
-      fuelNeeded: fuelNeeded,
-      totalCost: totalCost,
-    );
+    return FuelCostResult(fuelNeeded: fuelNeeded, totalCost: totalCost);
   }
 
   /// What is P% of T?
@@ -125,7 +122,8 @@ class EverydayEngine {
     final effectivePeople = people ?? splitCount ?? 1;
     if (billAmount < 0) throw ArgumentError('Bill amount cannot be negative');
     if (effectiveTip < 0) throw ArgumentError('Tip percent cannot be negative');
-    if (effectivePeople <= 0) throw ArgumentError('Split count must be positive');
+    if (effectivePeople <= 0)
+      throw ArgumentError('Split count must be positive');
 
     final tipAmount = (billAmount * effectiveTip) / 100.0;
     final taxAmount = (billAmount * taxPercent) / 100.0;

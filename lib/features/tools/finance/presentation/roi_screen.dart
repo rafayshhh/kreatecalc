@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class RoiScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -42,19 +44,27 @@ class _RoiScreenState extends ConsumerState<RoiScreen> {
     }
 
     try {
-      final res = FinanceEngine.calculateRoi(initialInvestment: inv, finalValue: ret);
+      final res = FinanceEngine.calculateRoi(
+        initialInvestment: inv,
+        finalValue: ret,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'invested': _invested, 'returned': _returned});
-      ref.read(historyProvider.notifier).add(
-        'ROI: Invest \$$_invested -> Return \$$_returned',
-        '${(res['roiPercent'] as double).toStringAsFixed(2)}%',
-        toolRoute: '/tools/finance/roi',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'invested': _invested,
+        'returned': _returned,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'ROI: Invest \$$_invested -> Return \$$_returned',
+            '${(res['roiPercent'] as double).toStringAsFixed(2)}%',
+            toolRoute: '/tools/finance/roi',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -109,9 +119,11 @@ class _RoiScreenState extends ConsumerState<RoiScreen> {
             label: 'Return on Investment',
             value: '${(_result!['roiPercent'] as double).toStringAsFixed(2)}%',
             secondaryLabel: 'Net Profit',
-            secondaryValue: '\$${(_result!['netProfit'] as double).toStringAsFixed(2)}',
+            secondaryValue:
+                '\$${(_result!['netProfit'] as double).toStringAsFixed(2)}',
             formula: 'ROI = (Gain - Cost) / Cost × 100%',
-            substitution: '(\$$_returned - \$$_invested) / \$$_invested = ${(_result!['roiPercent'] as double).toStringAsFixed(2)}%',
+            substitution:
+                '(\$$_returned - \$$_invested) / \$$_invested = ${(_result!['roiPercent'] as double).toStringAsFixed(2)}%',
           ),
         ],
       ],

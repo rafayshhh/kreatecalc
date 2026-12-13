@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class PythagoreanScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -40,13 +42,16 @@ class _PythagoreanScreenState extends ConsumerState<PythagoreanScreen> {
     try {
       double r;
       if (_targetIndex == 2) {
-        if (a == null || b == null || a <= 0 || b <= 0) throw ArgumentError('Legs a and b must be positive');
+        if (a == null || b == null || a <= 0 || b <= 0)
+          throw ArgumentError('Legs a and b must be positive');
         r = MathUtilitiesEngine.solvePythagorean(a: a, b: b);
       } else if (_targetIndex == 0) {
-        if (b == null || c == null || b <= 0 || c <= b) throw ArgumentError('Hypotenuse c must exceed leg b');
+        if (b == null || c == null || b <= 0 || c <= b)
+          throw ArgumentError('Hypotenuse c must exceed leg b');
         r = MathUtilitiesEngine.solvePythagorean(b: b, c: c);
       } else {
-        if (a == null || c == null || a <= 0 || c <= a) throw ArgumentError('Hypotenuse c must exceed leg a');
+        if (a == null || c == null || a <= 0 || c <= a)
+          throw ArgumentError('Hypotenuse c must exceed leg a');
         r = MathUtilitiesEngine.solvePythagorean(a: a, c: c);
       }
 
@@ -55,13 +60,24 @@ class _PythagoreanScreenState extends ConsumerState<PythagoreanScreen> {
         _result = r;
       });
 
-      final stateJson = jsonEncode({'targetIndex': _targetIndex, 'a': _valA, 'b': _valB, 'c': _valC});
-      ref.read(historyProvider.notifier).add(
-        'Pythagorean: ${_targetIndex == 2 ? "Hypotenuse c" : _targetIndex == 0 ? "Leg a" : "Leg b"}',
-        r.toStringAsFixed(2),
-        toolRoute: '/tools/math/pythagorean',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'targetIndex': _targetIndex,
+        'a': _valA,
+        'b': _valB,
+        'c': _valC,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Pythagorean: ${_targetIndex == 2
+                ? "Hypotenuse c"
+                : _targetIndex == 0
+                ? "Leg a"
+                : "Leg b"}',
+            r.toStringAsFixed(2),
+            toolRoute: '/tools/math/pythagorean',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -82,7 +98,11 @@ class _PythagoreanScreenState extends ConsumerState<PythagoreanScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final targetLabel = _targetIndex == 2 ? 'Hypotenuse (c)' : _targetIndex == 0 ? 'Leg (a)' : 'Leg (b)';
+    final targetLabel = _targetIndex == 2
+        ? 'Hypotenuse (c)'
+        : _targetIndex == 0
+        ? 'Leg (a)'
+        : 'Leg (b)';
 
     return ToolPageScaffold(
       toolId: 'pythagorean',
@@ -143,7 +163,9 @@ class _PythagoreanScreenState extends ConsumerState<PythagoreanScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: targetLabel,
-            value: _result!.toStringAsFixed(4).replaceAll(RegExp(r'\.?0+\$'), ''),
+            value: _result!
+                .toStringAsFixed(4)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             formula: 'a² + b² = c²',
             substitution: '$targetLabel = ${_result!.toStringAsFixed(4)}',
           ),

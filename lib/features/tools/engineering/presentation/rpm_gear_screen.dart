@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class RpmGearScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _RpmGearScreenState extends ConsumerState<RpmGearScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _inputRpm = data['inputRpm']?.toString() ?? '1800.0';
         _gearRatio = data['gearRatio']?.toString() ?? '3.0';
       } catch (_) {}
@@ -56,13 +59,18 @@ class _RpmGearScreenState extends ConsumerState<RpmGearScreen> {
         _outputRpm = out;
       });
 
-      final stateJson = jsonEncode({'inputRpm': _inputRpm, 'gearRatio': _gearRatio});
-      ref.read(historyProvider.notifier).add(
-        'RPM Gear: $_inputRpm RPM / $_gearRatio ratio',
-        '${out.toStringAsFixed(1)} RPM',
-        toolRoute: '/tools/engineering/rpm_gear',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'inputRpm': _inputRpm,
+        'gearRatio': _gearRatio,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'RPM Gear: $_inputRpm RPM / $_gearRatio ratio',
+            '${out.toStringAsFixed(1)} RPM',
+            toolRoute: '/tools/engineering/rpm_gear',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _outputRpm = null;
@@ -122,9 +130,11 @@ class _RpmGearScreenState extends ConsumerState<RpmGearScreen> {
             label: 'Output Rotational Speed',
             value: '${_outputRpm!.toStringAsFixed(1)} RPM',
             secondaryLabel: 'Angular Velocity (ω)',
-            secondaryValue: '${(_outputRpm! * 2 * 3.14159265 / 60.0).toStringAsFixed(2)} rad/s',
+            secondaryValue:
+                '${(_outputRpm! * 2 * 3.14159265 / 60.0).toStringAsFixed(2)} rad/s',
             formula: 'RPM_out = RPM_in / Ratio',
-            substitution: 'RPM_out = $_inputRpm / $_gearRatio = ${_outputRpm!.toStringAsFixed(1)} RPM',
+            substitution:
+                'RPM_out = $_inputRpm / $_gearRatio = ${_outputRpm!.toStringAsFixed(1)} RPM',
           ),
         ],
       ],

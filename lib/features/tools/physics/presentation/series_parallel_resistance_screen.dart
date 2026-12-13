@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,17 +9,20 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SeriesParallelResistanceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const SeriesParallelResistanceScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<SeriesParallelResistanceScreen> createState() => _SeriesParallelResistanceScreenState();
+  ConsumerState<SeriesParallelResistanceScreen> createState() =>
+      _SeriesParallelResistanceScreenState();
 }
 
-class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelResistanceScreen> {
+class _SeriesParallelResistanceScreenState
+    extends ConsumerState<SeriesParallelResistanceScreen> {
   final List<TextEditingController> _controllers = [
     TextEditingController(text: '100'),
     TextEditingController(text: '220'),
@@ -34,8 +38,11 @@ class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelR
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
-        final list = (data['values'] as List?)?.map((e) => e.toString()).toList();
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final list = (data['values'] as List?)
+            ?.map((e) => e.toString())
+            .toList();
         if (list != null && list.isNotEmpty) {
           _controllers.clear();
           for (final val in list) {
@@ -80,12 +87,14 @@ class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelR
       });
 
       final stateJson = jsonEncode({'values': values});
-      ref.read(historyProvider.notifier).add(
-        'Resistors: Series=${s.toStringAsFixed(1)}Ω, Parallel=${p.toStringAsFixed(1)}Ω',
-        '${s.toStringAsFixed(1)} Ω',
-        toolRoute: '/tools/physics/series_parallel_resistance',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Resistors: Series=${s.toStringAsFixed(1)}Ω, Parallel=${p.toStringAsFixed(1)}Ω',
+            '${s.toStringAsFixed(1)} Ω',
+            toolRoute: '/tools/physics/series_parallel_resistance',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _seriesReq = null;
@@ -146,7 +155,9 @@ class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelR
                 Expanded(
                   child: TextFormField(
                     controller: ctrl,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: InputDecoration(
                       labelText: 'Resistor R${idx + 1}',
                       suffixText: 'Ω',
@@ -157,7 +168,10 @@ class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelR
                 ),
                 if (_controllers.length > 2)
                   IconButton(
-                    icon: const Icon(Icons.remove_circle_outline, color: Colors.redAccent),
+                    icon: const Icon(
+                      Icons.remove_circle_outline,
+                      color: Colors.redAccent,
+                    ),
                     onPressed: () => _removeResistor(idx),
                   ),
               ],
@@ -183,7 +197,8 @@ class _SeriesParallelResistanceScreenState extends ConsumerState<SeriesParallelR
             secondaryLabel: 'Parallel Equivalent (R_parallel)',
             secondaryValue: '${_parallelReq!.toStringAsFixed(2)} Ω',
             formula: 'R_series = Σ Rᵢ | 1/R_parallel = Σ (1/Rᵢ)',
-            substitution: 'Series: ${_seriesReq!.toStringAsFixed(2)} Ω | Parallel: ${_parallelReq!.toStringAsFixed(2)} Ω',
+            substitution:
+                'Series: ${_seriesReq!.toStringAsFixed(2)} Ω | Parallel: ${_parallelReq!.toStringAsFixed(2)} Ω',
           ),
         ],
       ],

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class WorkEnergyScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -31,7 +33,8 @@ class _WorkEnergyScreenState extends ConsumerState<WorkEnergyScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _force = data['force']?.toString() ?? '50.0';
         _distance = data['distance']?.toString() ?? '10.0';
         _angle = data['angle']?.toString() ?? '0.0';
@@ -59,13 +62,19 @@ class _WorkEnergyScreenState extends ConsumerState<WorkEnergyScreen> {
         _work = w;
       });
 
-      final stateJson = jsonEncode({'force': _force, 'distance': _distance, 'angle': _angle});
-      ref.read(historyProvider.notifier).add(
-        'Work: $_force N × $_distance m @ $_angle°',
-        '${w.toStringAsFixed(2)} J',
-        toolRoute: '/tools/physics/work_energy',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'force': _force,
+        'distance': _distance,
+        'angle': _angle,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Work: $_force N × $_distance m @ $_angle°',
+            '${w.toStringAsFixed(2)} J',
+            toolRoute: '/tools/physics/work_energy',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _work = null;
@@ -88,14 +97,16 @@ class _WorkEnergyScreenState extends ConsumerState<WorkEnergyScreen> {
     return ToolPageScaffold(
       toolId: 'work_energy',
       title: 'Work & Energy Calculator',
-      description: 'Compute mechanical work done (W = F · d · cos θ) in Joules.',
+      description:
+          'Compute mechanical work done (W = F · d · cos θ) in Joules.',
       icon: Icons.bolt_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
       inputs: [
         const KFormulaCard(
           formula: 'W = F × d × cos(θ)',
-          description: 'Mechanical work done by a force over displacement at angle θ.',
+          description:
+              'Mechanical work done by a force over displacement at angle θ.',
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
@@ -138,7 +149,8 @@ class _WorkEnergyScreenState extends ConsumerState<WorkEnergyScreen> {
             secondaryLabel: 'kiloJoules',
             secondaryValue: '${(_work! / 1000.0).toStringAsFixed(3)} kJ',
             formula: 'W = F × d × cos(θ)',
-            substitution: 'W = $_force N × $_distance m × cos($_angle°) = ${_work!.toStringAsFixed(2)} J',
+            substitution:
+                'W = $_force N × $_distance m × cos($_angle°) = ${_work!.toStringAsFixed(2)} J',
           ),
         ],
       ],

@@ -20,7 +20,9 @@ class ThemePreviewSelector extends ConsumerWidget {
     return Column(
       children: KColorTheme.values.map((theme) {
         final isSelected = theme == currentColorTheme;
-        final palette = theme.palette(isDark ? Brightness.dark : Brightness.light);
+        final palette = theme.palette(
+          isDark ? Brightness.dark : Brightness.light,
+        );
 
         return Padding(
           padding: const EdgeInsets.only(bottom: KSpacing.sm),
@@ -37,13 +39,17 @@ class ThemePreviewSelector extends ConsumerWidget {
                 color: isSelected
                     ? theme.accentColor.withValues(alpha: 0.12)
                     : (isDark
-                        ? KColors.surfaceElevatedDark.withValues(alpha: 0.5)
-                        : KColors.surfaceElevatedLight.withValues(alpha: 0.5)),
+                          ? KColors.surfaceElevatedDark.withValues(alpha: 0.5)
+                          : KColors.surfaceElevatedLight.withValues(
+                              alpha: 0.5,
+                            )),
                 borderRadius: BorderRadius.circular(KRadius.md),
                 border: Border.all(
                   color: isSelected
                       ? theme.accentColor
-                      : (isDark ? KColors.glassBorderDark : KColors.glassBorderLight),
+                      : (isDark
+                            ? KColors.glassBorderDark
+                            : KColors.glassBorderLight),
                   width: isSelected ? 2.0 : 1.0,
                 ),
               ),
@@ -86,7 +92,9 @@ class ThemePreviewSelector extends ConsumerWidget {
                               theme.name,
                               style: TextStyle(
                                 fontSize: 15,
-                                fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.w600,
                                 color: isDark ? Colors.white : Colors.black87,
                               ),
                             ),

@@ -55,7 +55,8 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
     if (widget.initialStateJson != null &&
         widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         if (map['inputValue'] != null) {
           notifier.setInputValue(map['inputValue'].toString());
         }
@@ -86,7 +87,9 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
     }
 
     final categoryUnits = UnitRegistry.getUnitsByCategory(state.category);
-    final parsedInput = double.tryParse(state.inputValue.replaceAll(',', '').trim());
+    final parsedInput = double.tryParse(
+      state.inputValue.replaceAll(',', '').trim(),
+    );
     ConversionDetail? detail;
     if (parsedInput != null && state.errorMessage == null) {
       try {
@@ -121,7 +124,8 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
             Expanded(
               child: LayoutBuilder(
                 builder: (context, constraints) {
-                  final isSplitWeb = useWebWorkspace(ref, constraints.maxWidth) &&
+                  final isSplitWeb =
+                      useWebWorkspace(ref, constraints.maxWidth) &&
                       constraints.maxWidth >= 820;
 
                   final converterColumn = Column(
@@ -186,10 +190,7 @@ class _UnitConverterScreenState extends ConsumerState<UnitConverterScreen> {
                                 ),
                               ),
                               const SizedBox(width: KSpacing.lg),
-                              Expanded(
-                                flex: 6,
-                                child: matrixCard,
-                              ),
+                              Expanded(flex: 6, child: matrixCard),
                             ],
                           ),
                         ),

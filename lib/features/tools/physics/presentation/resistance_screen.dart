@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class ResistanceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _ResistanceScreenState extends ConsumerState<ResistanceScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _voltage = data['voltage']?.toString() ?? '12.0';
         _current = data['current']?.toString() ?? '0.5';
       } catch (_) {}
@@ -57,12 +60,14 @@ class _ResistanceScreenState extends ConsumerState<ResistanceScreen> {
       });
 
       final stateJson = jsonEncode({'voltage': _voltage, 'current': _current});
-      ref.read(historyProvider.notifier).add(
-        'Resistance: $_voltage V / $_current A',
-        '${r.toStringAsFixed(2)} Ω',
-        toolRoute: '/tools/physics/resistance',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Resistance: $_voltage V / $_current A',
+            '${r.toStringAsFixed(2)} Ω',
+            toolRoute: '/tools/physics/resistance',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _resistance = null;
@@ -84,7 +89,8 @@ class _ResistanceScreenState extends ConsumerState<ResistanceScreen> {
     return ToolPageScaffold(
       toolId: 'resistance',
       title: 'Resistance Calculator',
-      description: 'Compute electrical resistance from potential drop and current.',
+      description:
+          'Compute electrical resistance from potential drop and current.',
       icon: Icons.grain_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -124,7 +130,8 @@ class _ResistanceScreenState extends ConsumerState<ResistanceScreen> {
             secondaryLabel: 'kiloOhms (kΩ)',
             secondaryValue: '${(_resistance! / 1000.0).toStringAsFixed(3)} kΩ',
             formula: 'R = V / I',
-            substitution: 'R = $_voltage V / $_current A = ${_resistance!.toStringAsFixed(2)} Ω',
+            substitution:
+                'R = $_voltage V / $_current A = ${_resistance!.toStringAsFixed(2)} Ω',
           ),
         ],
       ],

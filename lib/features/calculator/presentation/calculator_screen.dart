@@ -214,8 +214,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                         state.isScientific
                             ? Icons.calculate_rounded
                             : Icons.science_rounded,
-                        color:
-                            state.isScientific ? primaryColor : textSecondaryColor,
+                        color: state.isScientific
+                            ? primaryColor
+                            : textSecondaryColor,
                       ),
                       tooltip: state.isScientific
                           ? 'Switch to Basic'
@@ -232,10 +233,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               // Calculator Display
               Expanded(
                 flex: state.isScientific ? 3 : 4,
-                child: CalculatorDisplay(
-                  state: state,
-                  notifier: notifier,
-                ),
+                child: CalculatorDisplay(state: state, notifier: notifier),
               ),
 
               // Keypad Area
@@ -250,10 +248,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                     ),
                     border: Border.all(color: palette.glassBorder),
                   ),
-                  child: MorphingKeypad(
-                    state: state,
-                    notifier: notifier,
-                  ),
+                  child: MorphingKeypad(state: state, notifier: notifier),
                 ),
               ),
             ],

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TorqueScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -31,7 +33,8 @@ class _TorqueScreenState extends ConsumerState<TorqueScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _force = data['force']?.toString() ?? '100.0';
         _radius = data['radius']?.toString() ?? '0.5';
         _angle = data['angle']?.toString() ?? '90.0';
@@ -59,13 +62,19 @@ class _TorqueScreenState extends ConsumerState<TorqueScreen> {
         _torque = t;
       });
 
-      final stateJson = jsonEncode({'force': _force, 'radius': _radius, 'angle': _angle});
-      ref.read(historyProvider.notifier).add(
-        'Torque: $_force N × $_radius m @ $_angle°',
-        '${t.toStringAsFixed(2)} N·m',
-        toolRoute: '/tools/engineering/torque',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'force': _force,
+        'radius': _radius,
+        'angle': _angle,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Torque: $_force N × $_radius m @ $_angle°',
+            '${t.toStringAsFixed(2)} N·m',
+            toolRoute: '/tools/engineering/torque',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _torque = null;
@@ -95,7 +104,8 @@ class _TorqueScreenState extends ConsumerState<TorqueScreen> {
       inputs: [
         const KFormulaCard(
           formula: 'τ = r × F × sin(θ)',
-          description: 'Rotational torque produced by a lever arm and applied force.',
+          description:
+              'Rotational torque produced by a lever arm and applied force.',
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
@@ -138,7 +148,8 @@ class _TorqueScreenState extends ConsumerState<TorqueScreen> {
             secondaryLabel: 'Foot-Pounds (ft·lb)',
             secondaryValue: '${(_torque! * 0.737562).toStringAsFixed(2)} ft·lb',
             formula: 'τ = r × F × sin(θ)',
-            substitution: 'τ = $_radius m × $_force N × sin($_angle°) = ${_torque!.toStringAsFixed(2)} N·m',
+            substitution:
+                'τ = $_radius m × $_force N × sin($_angle°) = ${_torque!.toStringAsFixed(2)} N·m',
           ),
         ],
       ],

@@ -3,17 +3,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TimeZoneConverterScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const TimeZoneConverterScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<TimeZoneConverterScreen> createState() => _TimeZoneConverterScreenState();
+  ConsumerState<TimeZoneConverterScreen> createState() =>
+      _TimeZoneConverterScreenState();
 }
 
-class _TimeZoneConverterScreenState extends ConsumerState<TimeZoneConverterScreen> {
+class _TimeZoneConverterScreenState
+    extends ConsumerState<TimeZoneConverterScreen> {
   DateTime _utcTime = DateTime.now().toUtc();
   int _targetOffset = 5; // PKT (UTC+5)
 
@@ -47,8 +50,13 @@ class _TimeZoneConverterScreenState extends ConsumerState<TimeZoneConverterScree
       inputs: [
         DropdownButtonFormField<int>(
           initialValue: _targetOffset,
-          decoration: const InputDecoration(labelText: 'Target Time Zone', border: OutlineInputBorder()),
-          items: _zones.entries.map((e) => DropdownMenuItem(value: e.value, child: Text(e.key))).toList(),
+          decoration: const InputDecoration(
+            labelText: 'Target Time Zone',
+            border: OutlineInputBorder(),
+          ),
+          items: _zones.entries
+              .map((e) => DropdownMenuItem(value: e.value, child: Text(e.key)))
+              .toList(),
           onChanged: (v) {
             if (v != null) setState(() => _targetOffset = v);
           },
@@ -61,7 +69,8 @@ class _TimeZoneConverterScreenState extends ConsumerState<TimeZoneConverterScree
           secondaryLabel: 'UTC Standard Time',
           secondaryValue: _format(_utcTime),
           formula: 'T_target = UTC + Offset',
-          substitution: 'Offset: UTC${_targetOffset >= 0 ? "+" : ""}$_targetOffset:00',
+          substitution:
+              'Offset: UTC${_targetOffset >= 0 ? "+" : ""}$_targetOffset:00',
         ),
       ],
     );

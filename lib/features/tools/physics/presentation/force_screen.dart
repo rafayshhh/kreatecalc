@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class ForceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _ForceScreenState extends ConsumerState<ForceScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _mass = data['mass']?.toString() ?? '10.0';
         _acceleration = data['acceleration']?.toString() ?? '9.8';
       } catch (_) {}
@@ -56,13 +59,18 @@ class _ForceScreenState extends ConsumerState<ForceScreen> {
         _force = f;
       });
 
-      final stateJson = jsonEncode({'mass': _mass, 'acceleration': _acceleration});
-      ref.read(historyProvider.notifier).add(
-        'Force: $_mass kg × $_acceleration m/s²',
-        '${f.toStringAsFixed(2)} N',
-        toolRoute: '/tools/physics/force',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'mass': _mass,
+        'acceleration': _acceleration,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Force: $_mass kg × $_acceleration m/s²',
+            '${f.toStringAsFixed(2)} N',
+            toolRoute: '/tools/physics/force',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _force = null;
@@ -124,7 +132,8 @@ class _ForceScreenState extends ConsumerState<ForceScreen> {
             secondaryLabel: 'kiloNewtons',
             secondaryValue: '${(_force! / 1000.0).toStringAsFixed(3)} kN',
             formula: 'F = m × a',
-            substitution: 'F = $_mass kg × $_acceleration m/s² = ${_force!.toStringAsFixed(2)} N',
+            substitution:
+                'F = $_mass kg × $_acceleration m/s² = ${_force!.toStringAsFixed(2)} N',
           ),
         ],
       ],

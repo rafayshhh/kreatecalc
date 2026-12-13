@@ -6,7 +6,8 @@ import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SalaryScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -72,12 +73,19 @@ class _SalaryScreenState extends ConsumerState<SalaryScreen> {
           secondaryLabel: 'Monthly Gross Pay',
           secondaryValue: '\$${monthly.toStringAsFixed(2)}',
           formula: 'Annual = Hourly × Hours/Wk × Wks/Yr',
-          substitution: '\$$hr/hr × $hw h/wk = \$${annual.toStringAsFixed(2)}/yr',
+          substitution:
+              '\$$hr/hr × $hw h/wk = \$${annual.toStringAsFixed(2)}/yr',
         ),
         const SizedBox(height: KSpacing.md),
-        KStatRow(label: 'Weekly Paycheck', value: '\$${weekly.toStringAsFixed(2)}'),
+        KStatRow(
+          label: 'Weekly Paycheck',
+          value: '\$${weekly.toStringAsFixed(2)}',
+        ),
         const SizedBox(height: KSpacing.xs),
-        KStatRow(label: 'Bi-Weekly Paycheck', value: '\$${biweekly.toStringAsFixed(2)}'),
+        KStatRow(
+          label: 'Bi-Weekly Paycheck',
+          value: '\$${biweekly.toStringAsFixed(2)}',
+        ),
       ],
     );
   }

@@ -13,7 +13,9 @@ class LinearAlgebraExtendedEngine {
         .where((r) => r.isNotEmpty)
         .toList();
     if (rows.length != 3) {
-      throw ArgumentError('Enter 3 rows separated by semicolons (e.g. "1,2,3; 0,1,4; 5,6,0")');
+      throw ArgumentError(
+        'Enter 3 rows separated by semicolons (e.g. "1,2,3; 0,1,4; 5,6,0")',
+      );
     }
     final matrix = <List<double>>[];
     for (final row in rows) {
@@ -119,7 +121,9 @@ class LinearAlgebraExtendedEngine {
         m[0][2] * cofactors[0][2];
 
     if (det.abs() < 1e-12) {
-      throw ArgumentError('Matrix is singular (det = 0); inverse does not exist');
+      throw ArgumentError(
+        'Matrix is singular (det = 0); inverse does not exist',
+      );
     }
 
     // Adjugate is transpose of cofactor matrix
@@ -263,7 +267,9 @@ class LinearAlgebraExtendedEngine {
     double a11,
   ) {
     if (a00.abs() < 1e-12) {
-      throw ArgumentError('Top-left pivot a₁₁ is zero; matrix requires row permutation (PLU)');
+      throw ArgumentError(
+        'Top-left pivot a₁₁ is zero; matrix requires row permutation (PLU)',
+      );
     }
     final l10 = a10 / a00;
     final u11 = a11 - l10 * a01;
@@ -307,8 +313,7 @@ class LinearAlgebraExtendedEngine {
 
     final sigma1 = math.sqrt(lam1);
     final sigma2 = math.sqrt(lam2);
-    final conditionNumber =
-        sigma2 > 1e-12 ? sigma1 / sigma2 : double.infinity;
+    final conditionNumber = sigma2 > 1e-12 ? sigma1 / sigma2 : double.infinity;
 
     return {
       'sigma1': sigma1,

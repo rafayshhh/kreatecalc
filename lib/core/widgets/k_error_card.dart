@@ -46,10 +46,7 @@ class KErrorCard extends StatelessWidget {
           const SizedBox(height: KSpacing.sm),
           Text(
             message,
-            style: TextStyle(
-              color: palette.textSecondary,
-              fontSize: 13,
-            ),
+            style: TextStyle(color: palette.textSecondary, fontSize: 13),
           ),
           if (onRetry != null) ...[
             const SizedBox(height: KSpacing.sm),

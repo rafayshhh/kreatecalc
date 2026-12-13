@@ -101,7 +101,11 @@ class _WebCalculatorWorkbenchState
             borderRadius: KRadius.md,
             child: Row(
               children: [
-                Icon(Icons.workspaces_rounded, size: 18, color: palette.primary),
+                Icon(
+                  Icons.workspaces_rounded,
+                  size: 18,
+                  color: palette.primary,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   'WORKBENCH STUDIO',
@@ -170,20 +174,25 @@ class _WebCalculatorWorkbenchState
 
           Expanded(
             child: switch (_activeTab) {
-              _WorkbenchTab.scientific =>
-                _buildScientificStudio(context, palette, history, historyNotifier, isWide),
+              _WorkbenchTab.scientific => _buildScientificStudio(
+                context,
+                palette,
+                history,
+                historyNotifier,
+                isWide,
+              ),
               _WorkbenchTab.graph => KGlassCard(
-                  padding: const EdgeInsets.all(KSpacing.xs),
-                  child: const GraphExplorerView(),
-                ),
+                padding: const EdgeInsets.all(KSpacing.xs),
+                child: const GraphExplorerView(),
+              ),
               _WorkbenchTab.solver => KGlassCard(
-                  padding: const EdgeInsets.all(KSpacing.xs),
-                  child: const EquationExplorerView(),
-                ),
+                padding: const EdgeInsets.all(KSpacing.xs),
+                child: const EquationExplorerView(),
+              ),
               _WorkbenchTab.table => KGlassCard(
-                  padding: const EdgeInsets.all(KSpacing.xs),
-                  child: const TableExplorerView(),
-                ),
+                padding: const EdgeInsets.all(KSpacing.xs),
+                child: const TableExplorerView(),
+              ),
             },
           ),
         ],
@@ -370,8 +379,7 @@ class _WebCalculatorWorkbenchState
         child: const KEmptyState(
           icon: Icons.receipt_long_rounded,
           title: 'Live Calculation Tape',
-          description:
-              'Evaluate any expression or specialized tool to pin results here. Tap any row to reuse it.',
+          description: 'Evaluate any expression or specialized tool to pin results here. Tap any row to reuse it.',
         ),
       );
     }

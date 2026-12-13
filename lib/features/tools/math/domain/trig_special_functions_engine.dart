@@ -9,7 +9,9 @@ class TrigSpecialFunctionsEngine {
   /// Computes all 6 hyperbolic functions and applicable inverse hyperbolic values.
   static Map<String, dynamic> evaluateHyperbolic(double x) {
     if (x.abs() > 709.0) {
-      throw ArgumentError('Magnitude |x| ≤ 709 required to prevent floating-point overflow');
+      throw ArgumentError(
+        'Magnitude |x| ≤ 709 required to prevent floating-point overflow',
+      );
     }
     final ex = math.exp(x);
     final emx = math.exp(-x);
@@ -121,7 +123,9 @@ class TrigSpecialFunctionsEngine {
 
     final arcsec = value.abs() >= 1.0 ? fromRad(math.acos(1.0 / value)) : null;
     final arccsc = value.abs() >= 1.0 ? fromRad(math.asin(1.0 / value)) : null;
-    final arccot = fromRad(value == 0 ? math.pi / 2.0 : (math.pi / 2.0 - math.atan(value)));
+    final arccot = fromRad(
+      value == 0 ? math.pi / 2.0 : (math.pi / 2.0 - math.atan(value)),
+    );
 
     return {
       'sec': secVal,
@@ -148,7 +152,8 @@ class TrigSpecialFunctionsEngine {
     if (coterminal.abs() < 1e-9 || (coterminal - 180).abs() < 1e-9) {
       quadrant = 'X-Axis (Quadrantal)';
       refAngle = 0.0;
-    } else if ((coterminal - 90).abs() < 1e-9 || (coterminal - 270).abs() < 1e-9) {
+    } else if ((coterminal - 90).abs() < 1e-9 ||
+        (coterminal - 270).abs() < 1e-9) {
       quadrant = 'Y-Axis (Quadrantal)';
       refAngle = 90.0;
     } else if (coterminal < 90) {
@@ -202,13 +207,18 @@ class TrigSpecialFunctionsEngine {
   }
 
   /// Gauss error function erf(x), complementary erfc(x), and inverse erf^-1(y).
-  static Map<String, dynamic> errorFunctionAnalysis(double x, {double? inverseTargetY}) {
+  static Map<String, dynamic> errorFunctionAnalysis(
+    double x, {
+    double? inverseTargetY,
+  }) {
     final erfX = _erf(x);
     final erfcX = 1.0 - erfX;
     double? invErf;
     if (inverseTargetY != null) {
       if (inverseTargetY <= -1.0 || inverseTargetY >= 1.0) {
-        throw ArgumentError('Inverse erf argument y must lie strictly in (-1, 1)');
+        throw ArgumentError(
+          'Inverse erf argument y must lie strictly in (-1, 1)',
+        );
       }
       invErf = _invErf(inverseTargetY);
     }
@@ -230,7 +240,10 @@ class TrigSpecialFunctionsEngine {
     final sign = x < 0 ? -1.0 : 1.0;
     final absX = x.abs();
     final t = 1.0 / (1.0 + p * absX);
-    final y = 1.0 - (((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t) * math.exp(-absX * absX);
+    final y =
+        1.0 -
+        (((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t) *
+            math.exp(-absX * absX);
     return sign * y;
   }
 

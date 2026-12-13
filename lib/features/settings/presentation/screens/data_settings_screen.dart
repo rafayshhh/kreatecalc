@@ -29,7 +29,10 @@ class DataSettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(KSpacing.md),
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: KSpacing.sm, bottom: KSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: KSpacing.sm,
+              bottom: KSpacing.sm,
+            ),
             child: Text(
               'LOCAL STORAGE',
               style: TextStyle(
@@ -69,7 +72,10 @@ class DataSettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: KSpacing.xl),
           Padding(
-            padding: const EdgeInsets.only(left: KSpacing.sm, bottom: KSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: KSpacing.sm,
+              bottom: KSpacing.sm,
+            ),
             child: Text(
               'CALCULATION HISTORY',
               style: TextStyle(
@@ -119,7 +125,8 @@ class DataSettingsScreen extends ConsumerWidget {
                             builder: (ctx) => AlertDialog(
                               title: const Text('Clear History?'),
                               content: const Text(
-                                  'Are you sure you want to permanently erase all saved calculation history?'),
+                                'Are you sure you want to permanently erase all saved calculation history?',
+                              ),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(ctx, false),
@@ -139,7 +146,9 @@ class DataSettingsScreen extends ConsumerWidget {
                             await ref.read(historyProvider.notifier).clearAll();
                             if (context.mounted) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('History cleared')),
+                                const SnackBar(
+                                  content: Text('History cleared'),
+                                ),
                               );
                             }
                           }
@@ -150,7 +159,10 @@ class DataSettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: KSpacing.xl),
           Padding(
-            padding: const EdgeInsets.only(left: KSpacing.sm, bottom: KSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: KSpacing.sm,
+              bottom: KSpacing.sm,
+            ),
             child: Text(
               'PINNED FAVORITES',
               style: TextStyle(

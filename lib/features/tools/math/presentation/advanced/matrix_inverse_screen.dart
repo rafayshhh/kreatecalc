@@ -15,7 +15,8 @@ class MatrixInverseScreen extends ConsumerStatefulWidget {
   const MatrixInverseScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<MatrixInverseScreen> createState() => _MatrixInverseScreenState();
+  ConsumerState<MatrixInverseScreen> createState() =>
+      _MatrixInverseScreenState();
 }
 
 class _MatrixInverseScreenState extends ConsumerState<MatrixInverseScreen> {
@@ -27,9 +28,11 @@ class _MatrixInverseScreenState extends ConsumerState<MatrixInverseScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a = map['a']?.toString() ?? '4.0';
         _b = map['b']?.toString() ?? '7.0';
         _c = map['c']?.toString() ?? '2.0';
@@ -50,7 +53,9 @@ class _MatrixInverseScreenState extends ConsumerState<MatrixInverseScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'a': _a, 'b': _b, 'c': _c, 'd': _d});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/advanced/matrix_inverse',
@@ -61,7 +66,6 @@ class _MatrixInverseScreenState extends ConsumerState<MatrixInverseScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final a = double.tryParse(_a) ?? 0.0;
     final b = double.tryParse(_b) ?? 0.0;
     final c = double.tryParse(_c) ?? 0.0;
@@ -69,7 +73,9 @@ class _MatrixInverseScreenState extends ConsumerState<MatrixInverseScreen> {
     final res = LinearAlgebraEngine.inverse2x2(a, b, c, d);
     final isInvertible = res['isInvertible'] as bool? ?? false;
     final det = res['determinant'] as double? ?? 0.0;
-    final matStr = isInvertible ? res['matrixString'] as String : res['error'] as String;
+    final matStr = isInvertible
+        ? res['matrixString'] as String
+        : res['error'] as String;
 
     return ToolPageScaffold(
       title: 'Matrix Inversion Calculator',
@@ -80,35 +86,37 @@ class _MatrixInverseScreenState extends ConsumerState<MatrixInverseScreen> {
       children: [
         ResultDisplayCard(
           title: 'Result',
-          value: isInvertible ? 'det = ${det.toStringAsFixed(2)}' : 'Non-Invertible (det = 0)',
+          value: isInvertible
+              ? 'det = ${det.toStringAsFixed(2)}'
+              : 'Non-Invertible (det = 0)',
           details: isInvertible
               ? 'Determinant: ${det.toStringAsFixed(3)}\nInverse A⁻¹:\n$matStr'
               : 'Determinant: 0.000\n$matStr',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'a₁₁',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'a₁₂',
-            initialValue: _b,
-            onChanged: (val) => setState(() => _b = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'a₂₁',
-            initialValue: _c,
-            onChanged: (val) => setState(() => _c = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'a₂₂',
-            initialValue: _d,
-            onChanged: (val) => setState(() => _d = val),
-          ),
+        PremiumNumericField(
+          label: 'a₁₁',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'a₁₂',
+          initialValue: _b,
+          onChanged: (val) => setState(() => _b = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'a₂₁',
+          initialValue: _c,
+          onChanged: (val) => setState(() => _c = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'a₂₂',
+          initialValue: _d,
+          onChanged: (val) => setState(() => _d = val),
+        ),
       ],
     );
   }

@@ -4,7 +4,10 @@ import '../data/tools_registry.dart';
 class ToolSearchEngine {
   ToolSearchEngine._();
 
-  static List<ToolDefinition> search(String query, [List<ToolDefinition>? pool]) {
+  static List<ToolDefinition> search(
+    String query, [
+    List<ToolDefinition>? pool,
+  ]) {
     final clean = query.trim().toLowerCase();
     final tools = pool ?? ToolsRegistry.allTools;
     if (clean.isEmpty) return tools;

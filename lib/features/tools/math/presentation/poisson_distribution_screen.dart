@@ -15,19 +15,23 @@ class PoissonDistributionScreen extends ConsumerStatefulWidget {
   const PoissonDistributionScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<PoissonDistributionScreen> createState() => _PoissonDistributionScreenState();
+  ConsumerState<PoissonDistributionScreen> createState() =>
+      _PoissonDistributionScreenState();
 }
 
-class _PoissonDistributionScreenState extends ConsumerState<PoissonDistributionScreen> {
+class _PoissonDistributionScreenState
+    extends ConsumerState<PoissonDistributionScreen> {
   String _lambda = '4.0';
   String _k = '3';
 
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _lambda = map['lambda']?.toString() ?? '4.0';
         _k = map['k']?.toString() ?? '3';
       } catch (_) {}
@@ -44,7 +48,9 @@ class _PoissonDistributionScreenState extends ConsumerState<PoissonDistributionS
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'lambda': _lambda, 'k': _k});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/poisson_distribution',
@@ -55,7 +61,6 @@ class _PoissonDistributionScreenState extends ConsumerState<PoissonDistributionS
 
   @override
   Widget build(BuildContext context) {
-
     final l = double.tryParse(_lambda) ?? 1.0;
     final k = int.tryParse(_k) ?? 0;
     final res = AdvancedStatisticsEngine.poissonDistribution(lambda: l, k: k);
@@ -64,28 +69,33 @@ class _PoissonDistributionScreenState extends ConsumerState<PoissonDistributionS
 
     return ToolPageScaffold(
       title: 'Poisson Distribution Probability',
-      description: 'Computes exact PMF P(X = k) and cumulative probability P(X ≤ k)',
+      description:
+          'Computes exact PMF P(X = k) and cumulative probability P(X ≤ k)',
       formula: 'P(X = k) = (λ^k · e^(-λ)) / k!',
       onReset: _reset,
-      onSave: () => _logHistory('Poisson(λ=$l, k=$k)', 'P(X=$k)=${(pmf * 100).toStringAsFixed(2)}%'),
+      onSave: () => _logHistory(
+        'Poisson(λ=$l, k=$k)',
+        'P(X=$k)=${(pmf * 100).toStringAsFixed(2)}%',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'P(X = $k) = ${(pmf * 100).toStringAsFixed(2)}%',
-          details: 'Exact PMF P(X = $k): ${pmf.toStringAsFixed(6)}\nCumulative P(X ≤ $k): ${cdf.toStringAsFixed(6)}\nDistribution Mean: $l\nStandard Deviation: ${(res['stdDev'] as double? ?? 0.0).toStringAsFixed(4)}',
+          details:
+              'Exact PMF P(X = $k): ${pmf.toStringAsFixed(6)}\nCumulative P(X ≤ $k): ${cdf.toStringAsFixed(6)}\nDistribution Mean: $l\nStandard Deviation: ${(res['stdDev'] as double? ?? 0.0).toStringAsFixed(4)}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Event Rate λ (Arrivals/Period)',
-            initialValue: _lambda,
-            onChanged: (val) => setState(() => _lambda = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Number of Occurrences k',
-            initialValue: _k,
-            onChanged: (val) => setState(() => _k = val),
-          ),
+        PremiumNumericField(
+          label: 'Event Rate λ (Arrivals/Period)',
+          initialValue: _lambda,
+          onChanged: (val) => setState(() => _lambda = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Number of Occurrences k',
+          initialValue: _k,
+          onChanged: (val) => setState(() => _k = val),
+        ),
       ],
     );
   }

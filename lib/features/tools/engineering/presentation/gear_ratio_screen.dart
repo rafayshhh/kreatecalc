@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class GearRatioScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _GearRatioScreenState extends ConsumerState<GearRatioScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _inputTeeth = data['inputTeeth']?.toString() ?? '20';
         _outputTeeth = data['outputTeeth']?.toString() ?? '60';
       } catch (_) {}
@@ -56,13 +59,18 @@ class _GearRatioScreenState extends ConsumerState<GearRatioScreen> {
         _ratio = r;
       });
 
-      final stateJson = jsonEncode({'inputTeeth': _inputTeeth, 'outputTeeth': _outputTeeth});
-      ref.read(historyProvider.notifier).add(
-        'Gear Ratio: $_outputTeeth / $_inputTeeth teeth',
-        '${r.toStringAsFixed(2)}:1',
-        toolRoute: '/tools/engineering/gear_ratio',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'inputTeeth': _inputTeeth,
+        'outputTeeth': _outputTeeth,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Gear Ratio: $_outputTeeth / $_inputTeeth teeth',
+            '${r.toStringAsFixed(2)}:1',
+            toolRoute: '/tools/engineering/gear_ratio',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _ratio = null;
@@ -91,7 +99,8 @@ class _GearRatioScreenState extends ConsumerState<GearRatioScreen> {
       inputs: [
         const KFormulaCard(
           formula: 'Gear Ratio = N_driven / N_driving',
-          description: 'Ratio of follower gear tooth count to driver gear tooth count.',
+          description:
+              'Ratio of follower gear tooth count to driver gear tooth count.',
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
@@ -124,7 +133,8 @@ class _GearRatioScreenState extends ConsumerState<GearRatioScreen> {
             secondaryLabel: 'Torque Multiplier',
             secondaryValue: '${_ratio!.toStringAsFixed(2)}x',
             formula: 'Ratio = N_out / N_in',
-            substitution: 'Ratio = $_outputTeeth / $_inputTeeth = ${_ratio!.toStringAsFixed(2)}',
+            substitution:
+                'Ratio = $_outputTeeth / $_inputTeeth = ${_ratio!.toStringAsFixed(2)}',
           ),
         ],
       ],

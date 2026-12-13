@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,17 +11,20 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class KineticPotentialScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const KineticPotentialScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<KineticPotentialScreen> createState() => _KineticPotentialScreenState();
+  ConsumerState<KineticPotentialScreen> createState() =>
+      _KineticPotentialScreenState();
 }
 
-class _KineticPotentialScreenState extends ConsumerState<KineticPotentialScreen> {
+class _KineticPotentialScreenState
+    extends ConsumerState<KineticPotentialScreen> {
   String _mass = '5.0';
   String _velocity = '10.0';
   String _height = '20.0';
@@ -34,7 +38,8 @@ class _KineticPotentialScreenState extends ConsumerState<KineticPotentialScreen>
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _mass = data['mass']?.toString() ?? '5.0';
         _velocity = data['velocity']?.toString() ?? '10.0';
         _height = data['height']?.toString() ?? '20.0';
@@ -65,13 +70,19 @@ class _KineticPotentialScreenState extends ConsumerState<KineticPotentialScreen>
         _pe = pe;
       });
 
-      final stateJson = jsonEncode({'mass': _mass, 'velocity': _velocity, 'height': _height});
-      ref.read(historyProvider.notifier).add(
-        'Mechanical Energy: KE=${ke.toStringAsFixed(1)}J, PE=${pe.toStringAsFixed(1)}J',
-        '${(ke + pe).toStringAsFixed(1)} J',
-        toolRoute: '/tools/physics/kinetic_potential',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'mass': _mass,
+        'velocity': _velocity,
+        'height': _height,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Mechanical Energy: KE=${ke.toStringAsFixed(1)}J, PE=${pe.toStringAsFixed(1)}J',
+            '${(ke + pe).toStringAsFixed(1)} J',
+            toolRoute: '/tools/physics/kinetic_potential',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _ke = null;
@@ -104,7 +115,8 @@ class _KineticPotentialScreenState extends ConsumerState<KineticPotentialScreen>
       inputs: [
         const KFormulaCard(
           formula: 'KE = ½mv²  |  PE = mgh  |  E_total = KE + PE',
-          description: 'Conservation of mechanical energy for a falling or moving body.',
+          description:
+              'Conservation of mechanical energy for a falling or moving body.',
         ),
         const SizedBox(height: KSpacing.md),
         PremiumNumericField(
@@ -147,7 +159,8 @@ class _KineticPotentialScreenState extends ConsumerState<KineticPotentialScreen>
             secondaryLabel: 'Kinetic Energy (KE)',
             secondaryValue: '${_ke!.toStringAsFixed(2)} J',
             formula: 'E = ½mv² + mgh',
-            substitution: 'KE = ${_ke!.toStringAsFixed(2)} J | PE = ${_pe!.toStringAsFixed(2)} J',
+            substitution:
+                'KE = ${_ke!.toStringAsFixed(2)} J | PE = ${_pe!.toStringAsFixed(2)} J',
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(

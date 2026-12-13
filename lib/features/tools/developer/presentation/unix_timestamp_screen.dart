@@ -6,14 +6,16 @@ import '../../../../core/widgets/k_stat_row.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/developer_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class UnixTimestampScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const UnixTimestampScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<UnixTimestampScreen> createState() => _UnixTimestampScreenState();
+  ConsumerState<UnixTimestampScreen> createState() =>
+      _UnixTimestampScreenState();
 }
 
 class _UnixTimestampScreenState extends ConsumerState<UnixTimestampScreen> {
@@ -51,7 +53,8 @@ class _UnixTimestampScreenState extends ConsumerState<UnixTimestampScreen> {
       icon: Icons.access_time_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: () {
-        _secController.text = '${DateTime.now().millisecondsSinceEpoch ~/ 1000}';
+        _secController.text =
+            '${DateTime.now().millisecondsSinceEpoch ~/ 1000}';
         _convertFromSec();
       },
       inputs: [
@@ -68,14 +71,27 @@ class _UnixTimestampScreenState extends ConsumerState<UnixTimestampScreen> {
       results: [
         ResultDisplayCard(
           label: 'UTC Human Date/Time',
-          value: _dateTime.toIso8601String().replaceAll('T', ' ').split('.').first,
+          value: _dateTime
+              .toIso8601String()
+              .replaceAll('T', ' ')
+              .split('.')
+              .first,
           secondaryLabel: 'Local Time',
-          secondaryValue: _dateTime.toLocal().toIso8601String().replaceAll('T', ' ').split('.').first,
+          secondaryValue: _dateTime
+              .toLocal()
+              .toIso8601String()
+              .replaceAll('T', ' ')
+              .split('.')
+              .first,
           formula: 'Epoch = Seconds since 1970-01-01 00:00:00 UTC',
-          substitution: '${_secController.text} = ${_dateTime.toIso8601String()}',
+          substitution:
+              '${_secController.text} = ${_dateTime.toIso8601String()}',
         ),
         const SizedBox(height: KSpacing.md),
-        KStatRow(label: 'Milliseconds (ms)', value: '${_dateTime.millisecondsSinceEpoch}'),
+        KStatRow(
+          label: 'Milliseconds (ms)',
+          value: '${_dateTime.millisecondsSinceEpoch}',
+        ),
       ],
     );
   }

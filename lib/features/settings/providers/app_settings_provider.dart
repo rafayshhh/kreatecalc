@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
+
 import '../../calculator/domain/math_engine.dart';
 
 class AppSettingsState {
@@ -75,8 +76,7 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
           orElse: () => AngleMode.degrees,
         );
         final thousands = box.get(thousandsKey, defaultValue: true) as bool;
-        final historyLimit =
-            box.get(historyLimitKey, defaultValue: 100) as int;
+        final historyLimit = box.get(historyLimitKey, defaultValue: 100) as int;
 
         return AppSettingsState(
           decimalPrecision: precision,
@@ -142,5 +142,5 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
 
 final appSettingsProvider =
     NotifierProvider<AppSettingsNotifier, AppSettingsState>(
-  AppSettingsNotifier.new,
-);
+      AppSettingsNotifier.new,
+    );

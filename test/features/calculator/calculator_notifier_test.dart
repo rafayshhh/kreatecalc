@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:calculator/features/calculator/domain/math_engine.dart';
-import 'package:calculator/features/calculator/providers/calculator_provider.dart';
+import 'package:kreatecalc/features/calculator/domain/math_engine.dart';
+import 'package:kreatecalc/features/calculator/providers/calculator_provider.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

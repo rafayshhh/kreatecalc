@@ -52,25 +52,26 @@ class ResultDisplayCard extends StatelessWidget {
     final textPrimary = KColors.textPrimaryAdaptive(context);
     final textSecondary = KColors.textSecondaryAdaptive(context);
 
-    final displayVal = (prefix != null ? '$prefix ' : '') +
+    final displayVal =
+        (prefix != null ? '$prefix ' : '') +
         value +
         (suffix != null ? ' $suffix' : '');
     final effectiveShare = isError
         ? null
         : (onShare ??
-            () {
-              ShareImagePreviewDialog.show(
-                context,
-                CalculationShareData(
-                  title: label,
-                  expression: formula ?? label,
-                  result: displayVal,
-                  formula: formula,
-                  substitution: substitution,
-                  timestamp: DateTime.now(),
-                ),
-              );
-            });
+              () {
+                ShareImagePreviewDialog.show(
+                  context,
+                  CalculationShareData(
+                    title: label,
+                    expression: formula ?? label,
+                    result: displayVal,
+                    formula: formula,
+                    substitution: substitution,
+                    timestamp: DateTime.now(),
+                  ),
+                );
+              });
 
     return KGlassCard(
       padding: const EdgeInsets.all(KSpacing.md),

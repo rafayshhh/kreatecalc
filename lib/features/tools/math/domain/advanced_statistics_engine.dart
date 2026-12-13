@@ -21,7 +21,11 @@ class AdvancedStatisticsEngine {
       final sign = x < 0 ? -1 : 1;
       final absX = x.abs();
       final t = 1.0 / (1.0 + p * absX);
-      final y = 1.0 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * math.exp(-absX * absX);
+      final y =
+          1.0 -
+          (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) *
+              t *
+              math.exp(-absX * absX);
       return sign * y;
     }
 
@@ -34,7 +38,8 @@ class AdvancedStatisticsEngine {
     required double mean,
     required double stdDev,
   }) {
-    if (stdDev <= 0) return {'error': 'Standard deviation must be strictly positive (> 0)'};
+    if (stdDev <= 0)
+      return {'error': 'Standard deviation must be strictly positive (> 0)'};
 
     final z = (rawScore - mean) / stdDev;
     final cdf = standardNormalCDF(z); // P(X <= rawScore)
@@ -61,7 +66,8 @@ class AdvancedStatisticsEngine {
     required double confidenceLevelPercent, // e.g. 95 for 95%
   }) {
     if (sampleSize <= 1) return {'error': 'Sample size must be greater than 1'};
-    if (sampleStdDev < 0) return {'error': 'Standard deviation cannot be negative'};
+    if (sampleStdDev < 0)
+      return {'error': 'Standard deviation cannot be negative'};
 
     // Approximate z-critical value:
     // 90% -> 1.645, 95% -> 1.960, 99% -> 2.576
@@ -92,17 +98,17 @@ class AdvancedStatisticsEngine {
       'marginOfError': marginOfError,
       'lowerBound': lowerBound,
       'upperBound': upperBound,
-      'intervalString': '[${lowerBound.toStringAsFixed(3)}, ${upperBound.toStringAsFixed(3)}]',
+      'intervalString':
+          '[${lowerBound.toStringAsFixed(3)}, ${upperBound.toStringAsFixed(3)}]',
     };
   }
 
   /// Ordinary Least Squares Linear Regression: y = mx + b
-  static Map<String, dynamic> linearRegression(
-    List<double> x,
-    List<double> y,
-  ) {
+  static Map<String, dynamic> linearRegression(List<double> x, List<double> y) {
     if (x.length != y.length || x.length < 2) {
-      return {'error': 'Lists x and y must have equal length with at least 2 points'};
+      return {
+        'error': 'Lists x and y must have equal length with at least 2 points',
+      };
     }
 
     final n = x.length;
@@ -122,7 +128,10 @@ class AdvancedStatisticsEngine {
 
     final denom = n * sumX2 - sumX * sumX;
     if (denom.abs() < 1e-12) {
-      return {'error': 'Vertical line (all x values are identical). Slope is undefined.'};
+      return {
+        'error':
+            'Vertical line (all x values are identical). Slope is undefined.',
+      };
     }
 
     final m = (n * sumXY - sumX * sumY) / denom;
@@ -130,7 +139,9 @@ class AdvancedStatisticsEngine {
 
     // Pearson correlation r
     final numR = n * sumXY - sumX * sumY;
-    final denR = math.sqrt((n * sumX2 - sumX * sumX) * (n * sumY2 - sumY * sumY));
+    final denR = math.sqrt(
+      (n * sumX2 - sumX * sumX) * (n * sumY2 - sumY * sumY),
+    );
     final r = denR > 1e-12 ? (numR / denR) : 0.0;
     final rSquared = r * r;
 
@@ -150,12 +161,16 @@ class AdvancedStatisticsEngine {
     List<double> expected,
   ) {
     if (observed.length != expected.length || observed.isEmpty) {
-      return {'error': 'Observed and expected lists must have the same non-zero length'};
+      return {
+        'error':
+            'Observed and expected lists must have the same non-zero length',
+      };
     }
 
     double chiSquare = 0;
     for (int i = 0; i < observed.length; i++) {
-      if (expected[i] <= 0) return {'error': 'Expected frequencies must be strictly positive'};
+      if (expected[i] <= 0)
+        return {'error': 'Expected frequencies must be strictly positive'};
       final diff = observed[i] - expected[i];
       chiSquare += (diff * diff) / expected[i];
     }
@@ -174,7 +189,8 @@ class AdvancedStatisticsEngine {
     required double lambda,
     required int k,
   }) {
-    if (lambda <= 0) return {'error': 'Rate parameter λ must be strictly positive (> 0)'};
+    if (lambda <= 0)
+      return {'error': 'Rate parameter λ must be strictly positive (> 0)'};
     if (k < 0) return {'error': 'Count k must be non-negative (≥ 0)'};
 
     double factorial(int n) {

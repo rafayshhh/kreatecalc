@@ -112,12 +112,14 @@ class _QuickLauncherDialogState extends State<QuickLauncherDialog> {
                   autofocus: true,
                   style: TextStyle(color: textPrimary, fontSize: 16),
                   onSubmitted: (_) {
-                    if (_results.isNotEmpty && _selectedIndex < _results.length) {
+                    if (_results.isNotEmpty &&
+                        _selectedIndex < _results.length) {
                       _launchTool(_results[_selectedIndex]);
                     }
                   },
                   decoration: InputDecoration(
-                    hintText: 'Search ${ToolsRegistry.allTools.length} tools, formulas, units...',
+                    hintText:
+                        'Search ${ToolsRegistry.allTools.length} tools, formulas, units...',
                     prefixIcon: Icon(Icons.search_rounded, color: primaryColor),
                     suffixIcon: _searchController.text.isNotEmpty
                         ? IconButton(
@@ -162,17 +164,16 @@ class _QuickLauncherDialogState extends State<QuickLauncherDialog> {
                       : ListView.separated(
                           shrinkWrap: true,
                           itemCount: _results.length,
-                          separatorBuilder: (_, __) => Divider(
-                            height: 1,
-                            color: palette.glassBorder,
-                          ),
+                          separatorBuilder: (_, __) =>
+                              Divider(height: 1, color: palette.glassBorder),
                           itemBuilder: (context, index) {
                             final tool = _results[index];
                             final isSelected = index == _selectedIndex;
                             return ListTile(
                               selected: isSelected,
-                              selectedTileColor:
-                                  primaryColor.withValues(alpha: 0.1),
+                              selectedTileColor: primaryColor.withValues(
+                                alpha: 0.1,
+                              ),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10),
                               ),

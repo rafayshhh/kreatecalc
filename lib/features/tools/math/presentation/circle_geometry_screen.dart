@@ -15,7 +15,8 @@ class CircleGeometryScreen extends ConsumerStatefulWidget {
   const CircleGeometryScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<CircleGeometryScreen> createState() => _CircleGeometryScreenState();
+  ConsumerState<CircleGeometryScreen> createState() =>
+      _CircleGeometryScreenState();
 }
 
 class _CircleGeometryScreenState extends ConsumerState<CircleGeometryScreen> {
@@ -25,9 +26,11 @@ class _CircleGeometryScreenState extends ConsumerState<CircleGeometryScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _radius = map['radius']?.toString() ?? '5.0';
         _angle = map['angle']?.toString() ?? '60.0';
       } catch (_) {}
@@ -44,7 +47,9 @@ class _CircleGeometryScreenState extends ConsumerState<CircleGeometryScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'radius': _radius, 'angle': _angle});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/circle_geometry',
@@ -55,7 +60,6 @@ class _CircleGeometryScreenState extends ConsumerState<CircleGeometryScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final radius = double.tryParse(_radius) ?? 0.0;
     final angle = double.tryParse(_angle) ?? 360.0;
     final res = Geometry3DEngine.circleMetrics(radius, angleDeg: angle);
@@ -69,25 +73,29 @@ class _CircleGeometryScreenState extends ConsumerState<CircleGeometryScreen> {
       description: 'Calculates radius, diameter, area, circumference, arc length, and sector',
       formula: 'A = πr²,  C = 2πr,  Arc = 2πr(θ/360°),  Sector = πr²(θ/360°)',
       onReset: _reset,
-      onSave: () => _logHistory('Circle r=$radius, θ=$angle°', 'A=${area.toStringAsFixed(2)}, C=${circ.toStringAsFixed(2)}'),
+      onSave: () => _logHistory(
+        'Circle r=$radius, θ=$angle°',
+        'A=${area.toStringAsFixed(2)}, C=${circ.toStringAsFixed(2)}',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'Area = ${area.toStringAsFixed(3)}',
-          details: 'Circumference: ${circ.toStringAsFixed(3)}\nDiameter: ${(radius * 2).toStringAsFixed(2)}\nArc Length: ${arc.toStringAsFixed(3)}\nSector Area: ${sector.toStringAsFixed(3)}',
+          details:
+              'Circumference: ${circ.toStringAsFixed(3)}\nDiameter: ${(radius * 2).toStringAsFixed(2)}\nArc Length: ${arc.toStringAsFixed(3)}\nSector Area: ${sector.toStringAsFixed(3)}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Radius r',
-            initialValue: _radius,
-            onChanged: (val) => setState(() => _radius = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Angle θ (Degrees)',
-            initialValue: _angle,
-            onChanged: (val) => setState(() => _angle = val),
-          ),
+        PremiumNumericField(
+          label: 'Radius r',
+          initialValue: _radius,
+          onChanged: (val) => setState(() => _radius = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Angle θ (Degrees)',
+          initialValue: _angle,
+          onChanged: (val) => setState(() => _angle = val),
+        ),
       ],
     );
   }

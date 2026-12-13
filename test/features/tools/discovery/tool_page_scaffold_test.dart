@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:calculator/core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/widgets/related_tools_section.dart';
+import 'package:kreatecalc/core/widgets/tool_page_scaffold.dart';
+import 'package:kreatecalc/core/widgets/related_tools_section.dart';
 
 void main() {
   testWidgets(

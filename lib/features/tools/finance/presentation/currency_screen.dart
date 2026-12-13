@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class CurrencyScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -38,7 +40,8 @@ class _CurrencyScreenState extends ConsumerState<CurrencyScreen> {
     if (a == null || r == null || a < 0 || r <= 0) {
       setState(() {
         _converted = null;
-        _error = 'Please enter valid non-negative amount and positive exchange rate';
+        _error =
+            'Please enter valid non-negative amount and positive exchange rate';
       });
       return;
     }
@@ -50,13 +53,20 @@ class _CurrencyScreenState extends ConsumerState<CurrencyScreen> {
         _converted = res['convertedAmount'] as double;
       });
 
-      final stateJson = jsonEncode({'amount': _amount, 'rate': _rate, 'src': _sourceCur, 'target': _targetCur});
-      ref.read(historyProvider.notifier).add(
-        'Currency: $_amount $_sourceCur -> $_targetCur',
-        '${_converted!.toStringAsFixed(2)} $_targetCur',
-        toolRoute: '/tools/finance/currency',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'amount': _amount,
+        'rate': _rate,
+        'src': _sourceCur,
+        'target': _targetCur,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Currency: $_amount $_sourceCur -> $_targetCur',
+            '${_converted!.toStringAsFixed(2)} $_targetCur',
+            toolRoute: '/tools/finance/currency',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _converted = null;
@@ -78,7 +88,8 @@ class _CurrencyScreenState extends ConsumerState<CurrencyScreen> {
     return ToolPageScaffold(
       toolId: 'currency',
       title: 'Currency Converter',
-      description: 'Convert between currencies using customized or live exchange rates.',
+      description:
+          'Convert between currencies using customized or live exchange rates.',
       icon: Icons.currency_exchange_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -112,7 +123,8 @@ class _CurrencyScreenState extends ConsumerState<CurrencyScreen> {
             secondaryLabel: 'Base Value',
             secondaryValue: '$_amount $_sourceCur',
             formula: 'Target = Base × ExchangeRate',
-            substitution: '$_amount × $_rate = ${_converted!.toStringAsFixed(2)}',
+            substitution:
+                '$_amount × $_rate = ${_converted!.toStringAsFixed(2)}',
           ),
         ],
       ],

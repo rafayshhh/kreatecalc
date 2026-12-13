@@ -15,10 +15,12 @@ class DerivativeCalculatorScreen extends ConsumerStatefulWidget {
   const DerivativeCalculatorScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<DerivativeCalculatorScreen> createState() => _DerivativeCalculatorScreenState();
+  ConsumerState<DerivativeCalculatorScreen> createState() =>
+      _DerivativeCalculatorScreenState();
 }
 
-class _DerivativeCalculatorScreenState extends ConsumerState<DerivativeCalculatorScreen> {
+class _DerivativeCalculatorScreenState
+    extends ConsumerState<DerivativeCalculatorScreen> {
   String _c2 = '1.0';
   String _c1 = '4.0';
   String _c0 = '5.0';
@@ -27,9 +29,11 @@ class _DerivativeCalculatorScreenState extends ConsumerState<DerivativeCalculato
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _c2 = map['c2']?.toString() ?? '1.0';
         _c1 = map['c1']?.toString() ?? '4.0';
         _c0 = map['c0']?.toString() ?? '5.0';
@@ -50,7 +54,9 @@ class _DerivativeCalculatorScreenState extends ConsumerState<DerivativeCalculato
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'c2': _c2, 'c1': _c1, 'c0': _c0, 'x': _x});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/advanced/derivative',
@@ -61,7 +67,6 @@ class _DerivativeCalculatorScreenState extends ConsumerState<DerivativeCalculato
 
   @override
   Widget build(BuildContext context) {
-
     final c2 = double.tryParse(_c2) ?? 0.0;
     final c1 = double.tryParse(_c1) ?? 0.0;
     final c0 = double.tryParse(_c0) ?? 0.0;
@@ -83,32 +88,33 @@ class _DerivativeCalculatorScreenState extends ConsumerState<DerivativeCalculato
         ResultDisplayCard(
           title: 'Result',
           value: "f'(x) = ${d1.toStringAsFixed(4)}",
-          details: "P(x) = $polyStr\nP'(x) = $derivStr\nf($x) = ${fVal.toStringAsFixed(4)}\nf''($x) = ${d2.toStringAsFixed(4)}",
+          details:
+              "P(x) = $polyStr\nP'(x) = $derivStr\nf($x) = ${fVal.toStringAsFixed(4)}\nf''($x) = ${d2.toStringAsFixed(4)}",
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Coeff x²',
-            initialValue: _c2,
-            onChanged: (val) => setState(() => _c2 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Coeff x',
-            initialValue: _c1,
-            onChanged: (val) => setState(() => _c1 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Constant',
-            initialValue: _c0,
-            onChanged: (val) => setState(() => _c0 = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Evaluate at x',
-            initialValue: _x,
-            onChanged: (val) => setState(() => _x = val),
-          ),
+        PremiumNumericField(
+          label: 'Coeff x²',
+          initialValue: _c2,
+          onChanged: (val) => setState(() => _c2 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Coeff x',
+          initialValue: _c1,
+          onChanged: (val) => setState(() => _c1 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Constant',
+          initialValue: _c0,
+          onChanged: (val) => setState(() => _c0 = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Evaluate at x',
+          initialValue: _x,
+          onChanged: (val) => setState(() => _x = val),
+        ),
       ],
     );
   }

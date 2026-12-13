@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/k_spacing.dart';
 import '../../../../core/services/feedback_service.dart';
@@ -210,8 +209,8 @@ class _CalculatorDisplayState extends ConsumerState<CalculatorDisplay> {
                         state.angleMode == AngleMode.degrees
                             ? 'DEG'
                             : state.angleMode == AngleMode.radians
-                                ? 'RAD'
-                                : 'GRAD',
+                            ? 'RAD'
+                            : 'GRAD',
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.bold,
@@ -283,9 +282,7 @@ class _CalculatorDisplayState extends ConsumerState<CalculatorDisplay> {
                       tooltip: 'Undo (Ctrl+Z)',
                       visualDensity: VisualDensity.compact,
                       onPressed: () {
-                        FeedbackService.buttonPress(
-                          ref.read(feedbackProvider),
-                        );
+                        FeedbackService.buttonPress(ref.read(feedbackProvider));
                         notifier.undo();
                       },
                     ),
@@ -296,9 +293,7 @@ class _CalculatorDisplayState extends ConsumerState<CalculatorDisplay> {
                       tooltip: 'Redo (Ctrl+Y)',
                       visualDensity: VisualDensity.compact,
                       onPressed: () {
-                        FeedbackService.buttonPress(
-                          ref.read(feedbackProvider),
-                        );
+                        FeedbackService.buttonPress(ref.read(feedbackProvider));
                         notifier.redo();
                       },
                     ),
@@ -335,7 +330,7 @@ class _CalculatorDisplayState extends ConsumerState<CalculatorDisplay> {
               cursorColor: primaryColor,
               cursorWidth: 2.5,
               cursorRadius: const Radius.circular(2),
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: widget.compactDesktop ? 22 : 25,
                 color: textSecondaryColor,
                 fontWeight: FontWeight.w500,
@@ -358,7 +353,7 @@ class _CalculatorDisplayState extends ConsumerState<CalculatorDisplay> {
             const SizedBox(height: 4),
             Text(
               '≈ $livePreview',
-              style: GoogleFonts.inter(
+              style: TextStyle(
                 fontSize: 15,
                 color: primaryColor.withValues(alpha: 0.85),
                 fontWeight: FontWeight.w500,
@@ -373,32 +368,35 @@ class _CalculatorDisplayState extends ConsumerState<CalculatorDisplay> {
 
           if (state.hasError && state.errorType != null)
             Container(
-              margin: const EdgeInsets.only(bottom: KSpacing.xs),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(
-                color: errorColor.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: errorColor.withValues(alpha: 0.35)),
-              ),
-              child: Text(
-                state.errorType!,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w600,
-                  color: errorColor,
-                ),
-              ),
-            )
+                  margin: const EdgeInsets.only(bottom: KSpacing.xs),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: errorColor.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: errorColor.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Text(
+                    state.errorType!,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: errorColor,
+                    ),
+                  ),
+                )
                 .animate(key: ValueKey(state.errorType))
                 .fadeIn()
                 .shakeX(amount: 3),
 
           // Result Line (Tap to Copy / Selectable)
           GestureDetector(
-            onTap: () => _copyResult(
-              context,
-              state.result.isEmpty ? '0' : state.result,
-            ),
+            onTap: () =>
+                _copyResult(context, state.result.isEmpty ? '0' : state.result),
             child: SingleChildScrollView(
               controller: _scrollController,
               scrollDirection: Axis.horizontal,
@@ -406,7 +404,7 @@ class _CalculatorDisplayState extends ConsumerState<CalculatorDisplay> {
               child: SelectableText(
                 state.result.isEmpty ? '0' : state.result,
                 textAlign: TextAlign.right,
-                style: GoogleFonts.inter(
+                style: TextStyle(
                   fontSize: widget.compactDesktop
                       ? (state.result.length > 12 ? 32 : 42)
                       : (state.result.length > 12 ? 38 : 50),

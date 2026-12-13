@@ -15,18 +15,22 @@ class CollatzConjectureScreen extends ConsumerStatefulWidget {
   const CollatzConjectureScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<CollatzConjectureScreen> createState() => _CollatzConjectureScreenState();
+  ConsumerState<CollatzConjectureScreen> createState() =>
+      _CollatzConjectureScreenState();
 }
 
-class _CollatzConjectureScreenState extends ConsumerState<CollatzConjectureScreen> {
+class _CollatzConjectureScreenState
+    extends ConsumerState<CollatzConjectureScreen> {
   String _n = '27';
 
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _n = map['n']?.toString() ?? '27';
       } catch (_) {}
     }
@@ -41,7 +45,9 @@ class _CollatzConjectureScreenState extends ConsumerState<CollatzConjectureScree
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'n': _n});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/collatz_conjecture',
@@ -52,13 +58,13 @@ class _CollatzConjectureScreenState extends ConsumerState<CollatzConjectureScree
 
   @override
   Widget build(BuildContext context) {
-
     final n = int.tryParse(_n) ?? 1;
     final res = NumberTheoryEngine.collatzSequence(n);
     final stopTime = res['stoppingTime'] as int? ?? 0;
     final peak = res['peakValue'] as int? ?? 0;
     final seq = res['sequence'] as List<int>? ?? [];
-    final preview = seq.take(8).join(' -> ') + (seq.length > 8 ? ' ... -> 1' : '');
+    final preview =
+        seq.take(8).join(' -> ') + (seq.length > 8 ? ' ... -> 1' : '');
 
     return ToolPageScaffold(
       title: 'Collatz Conjecture (3n + 1)',
@@ -70,14 +76,15 @@ class _CollatzConjectureScreenState extends ConsumerState<CollatzConjectureScree
         ResultDisplayCard(
           title: 'Result',
           value: 'Stopping Time: $stopTime steps',
-          details: 'Peak Value: $peak\nTotal Steps: $stopTime\nTrajectory Preview:\n$preview',
+          details:
+              'Peak Value: $peak\nTotal Steps: $stopTime\nTrajectory Preview:\n$preview',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Starting Integer n',
-            initialValue: _n,
-            onChanged: (val) => setState(() => _n = val),
-          ),
+        PremiumNumericField(
+          label: 'Starting Integer n',
+          initialValue: _n,
+          onChanged: (val) => setState(() => _n = val),
+        ),
       ],
     );
   }

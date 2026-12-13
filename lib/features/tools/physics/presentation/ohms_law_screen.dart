@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class OhmsLawScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -31,7 +33,8 @@ class _OhmsLawScreenState extends ConsumerState<OhmsLawScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _modeIndex = data['modeIndex'] ?? 0;
         _v = data['v']?.toString() ?? '12.0';
         _i = data['i']?.toString() ?? '2.0';
@@ -69,13 +72,24 @@ class _OhmsLawScreenState extends ConsumerState<OhmsLawScreen> {
         });
       }
 
-      final stateJson = jsonEncode({'modeIndex': _modeIndex, 'v': _v, 'i': _i, 'r': _r});
-      ref.read(historyProvider.notifier).add(
-        "Ohm's Law: ${_modeIndex == 0 ? "Voltage" : _modeIndex == 1 ? "Current" : "Resistance"}",
-        _result!.toStringAsFixed(2),
-        toolRoute: '/tools/physics/ohms_law',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'modeIndex': _modeIndex,
+        'v': _v,
+        'i': _i,
+        'r': _r,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            "Ohm's Law: ${_modeIndex == 0
+                ? "Voltage"
+                : _modeIndex == 1
+                ? "Current"
+                : "Resistance"}",
+            _result!.toStringAsFixed(2),
+            toolRoute: '/tools/physics/ohms_law',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -96,13 +110,22 @@ class _OhmsLawScreenState extends ConsumerState<OhmsLawScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final label = _modeIndex == 0 ? 'Voltage (V)' : _modeIndex == 1 ? 'Current (I)' : 'Resistance (R)';
-    final unit = _modeIndex == 0 ? 'V' : _modeIndex == 1 ? 'A' : 'Ω';
+    final label = _modeIndex == 0
+        ? 'Voltage (V)'
+        : _modeIndex == 1
+        ? 'Current (I)'
+        : 'Resistance (R)';
+    final unit = _modeIndex == 0
+        ? 'V'
+        : _modeIndex == 1
+        ? 'A'
+        : 'Ω';
 
     return ToolPageScaffold(
       toolId: 'ohms_law',
       title: "Ohm's Law Calculator",
-      description: 'Solve voltage, current, and resistance in DC electrical circuits.',
+      description:
+          'Solve voltage, current, and resistance in DC electrical circuits.',
       icon: Icons.electric_bolt_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/physics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class VelocityScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -30,7 +32,8 @@ class _VelocityScreenState extends ConsumerState<VelocityScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _distance = data['distance']?.toString() ?? '100.0';
         _time = data['time']?.toString() ?? '9.58';
       } catch (_) {}
@@ -57,12 +60,14 @@ class _VelocityScreenState extends ConsumerState<VelocityScreen> {
       });
 
       final stateJson = jsonEncode({'distance': _distance, 'time': _time});
-      ref.read(historyProvider.notifier).add(
-        'Velocity: $_distance m / $_time s',
-        '${v.toStringAsFixed(2)} m/s',
-        toolRoute: '/tools/physics/velocity',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Velocity: $_distance m / $_time s',
+            '${v.toStringAsFixed(2)} m/s',
+            toolRoute: '/tools/physics/velocity',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _velocity = null;
@@ -84,7 +89,8 @@ class _VelocityScreenState extends ConsumerState<VelocityScreen> {
     return ToolPageScaffold(
       toolId: 'velocity',
       title: 'Velocity Calculator',
-      description: 'Compute average linear velocity from displacement and elapsed time.',
+      description:
+          'Compute average linear velocity from displacement and elapsed time.',
       icon: Icons.speed_rounded,
       onBack: () => context.safeBackFromUri(),
       onRefresh: _reset,
@@ -124,7 +130,8 @@ class _VelocityScreenState extends ConsumerState<VelocityScreen> {
             secondaryLabel: 'Kilometers per Hour',
             secondaryValue: '${(_velocity! * 3.6).toStringAsFixed(2)} km/h',
             formula: 'v = d / t',
-            substitution: 'v = $_distance m / $_time s = ${_velocity!.toStringAsFixed(2)} m/s',
+            substitution:
+                'v = $_distance m / $_time s = ${_velocity!.toStringAsFixed(2)} m/s',
           ),
         ],
       ],

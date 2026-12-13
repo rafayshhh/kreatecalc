@@ -21,7 +21,9 @@ class AlgebraPolynomialEngine {
     double d,
   ) {
     if (a.abs() < 1e-12) {
-      throw ArgumentError('Leading coefficient a cannot be 0 for a cubic equation');
+      throw ArgumentError(
+        'Leading coefficient a cannot be 0 for a cubic equation',
+      );
     }
 
     final p = b / a;
@@ -145,7 +147,9 @@ class AlgebraPolynomialEngine {
     double c,
   ) {
     if (coefficientsDescending.length < 2) {
-      throw ArgumentError('Polynomial must have degree at least 1 (≥ 2 coefficients)');
+      throw ArgumentError(
+        'Polynomial must have degree at least 1 (≥ 2 coefficients)',
+      );
     }
     final out = <double>[coefficientsDescending[0]];
     for (int i = 1; i < coefficientsDescending.length; i++) {
@@ -232,7 +236,9 @@ class AlgebraPolynomialEngine {
       final allReals = op == '>' || op == '>=';
       return {
         'hasSolution': allReals,
-        'intervalString': allReals ? '(-∞, +∞) (All Real Numbers)' : '∅ (No Solution)',
+        'intervalString': allReals
+            ? '(-∞, +∞) (All Real Numbers)'
+            : '∅ (No Solution)',
         'bounds': <double>[],
       };
     }
@@ -247,7 +253,9 @@ class AlgebraPolynomialEngine {
     bool hasSol = true;
     switch (op) {
       case '=':
-        interval = c == 0 ? 'x = ${_fmt(low)}' : 'x = ${_fmt(low)}, x = ${_fmt(high)}';
+        interval = c == 0
+            ? 'x = ${_fmt(low)}'
+            : 'x = ${_fmt(low)}, x = ${_fmt(high)}';
         break;
       case '<':
         if (c == 0) {
@@ -295,7 +303,8 @@ class AlgebraPolynomialEngine {
 
     if (mode == 'exponential') {
       if (a.abs() < 1e-12) throw ArgumentError('Multiplier a cannot be 0');
-      if (kOrD.abs() < 1e-12) throw ArgumentError('Exponent factor k cannot be 0');
+      if (kOrD.abs() < 1e-12)
+        throw ArgumentError('Exponent factor k cannot be 0');
       final ratio = c / a;
       if (ratio <= 0) {
         throw ArgumentError('Target ratio c/a must be strictly positive');
@@ -372,7 +381,9 @@ class AlgebraPolynomialEngine {
         .map(double.tryParse)
         .toList();
     if (parts.isEmpty || parts.any((v) => v == null)) {
-      throw ArgumentError('Enter valid numeric coefficients separated by commas');
+      throw ArgumentError(
+        'Enter valid numeric coefficients separated by commas',
+      );
     }
     return parts.cast<double>();
   }
@@ -410,6 +421,9 @@ class AlgebraPolynomialEngine {
   static String _fmt(double v) {
     if (v.abs() < 1e-11) return '0';
     if ((v - v.roundToDouble()).abs() < 1e-9) return v.round().toString();
-    return v.toStringAsFixed(4).replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
+    return v
+        .toStringAsFixed(4)
+        .replaceAll(RegExp(r'0+$'), '')
+        .replaceAll(RegExp(r'\.$'), '');
   }
 }

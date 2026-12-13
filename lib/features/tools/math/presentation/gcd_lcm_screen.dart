@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/math_utilities_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class GcdLcmScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -53,12 +55,14 @@ class _GcdLcmScreenState extends ConsumerState<GcdLcmScreen> {
       });
 
       final stateJson = jsonEncode({'valA': _valA, 'valB': _valB});
-      ref.read(historyProvider.notifier).add(
-        'GCD/LCM: $_valA and $_valB',
-        'GCD=$g, LCM=$l',
-        toolRoute: '/tools/math/gcd_lcm',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'GCD/LCM: $_valA and $_valB',
+            'GCD=$g, LCM=$l',
+            toolRoute: '/tools/math/gcd_lcm',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _gcd = null;
@@ -122,7 +126,8 @@ class _GcdLcmScreenState extends ConsumerState<GcdLcmScreen> {
             secondaryLabel: 'Least Common Multiple (LCM)',
             secondaryValue: '$_lcm',
             formula: 'Euclidean Algorithm | LCM = (|a × b|) / GCD',
-            substitution: 'GCD($_valA, $_valB) = $_gcd | LCM($_valA, $_valB) = $_lcm',
+            substitution:
+                'GCD($_valA, $_valB) = $_gcd | LCM($_valA, $_valB) = $_lcm',
           ),
         ],
       ],

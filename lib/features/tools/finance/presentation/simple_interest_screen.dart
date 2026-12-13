@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,14 +9,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/finance_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SimpleInterestScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const SimpleInterestScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<SimpleInterestScreen> createState() => _SimpleInterestScreenState();
+  ConsumerState<SimpleInterestScreen> createState() =>
+      _SimpleInterestScreenState();
 }
 
 class _SimpleInterestScreenState extends ConsumerState<SimpleInterestScreen> {
@@ -44,19 +47,29 @@ class _SimpleInterestScreenState extends ConsumerState<SimpleInterestScreen> {
     }
 
     try {
-      final res = FinanceEngine.calculateSimpleInterest(principal: p, annualRatePercent: r, timeYears: t);
+      final res = FinanceEngine.calculateSimpleInterest(
+        principal: p,
+        annualRatePercent: r,
+        timeYears: t,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'principal': _principal, 'rate': _rate, 'years': _years});
-      ref.read(historyProvider.notifier).add(
-        'Simple Interest: \$$_principal @ $_rate% for $_years yrs',
-        '\$${(res['interest'] as double).toStringAsFixed(2)}',
-        toolRoute: '/tools/finance/simple_interest',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'principal': _principal,
+        'rate': _rate,
+        'years': _years,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Simple Interest: \$$_principal @ $_rate% for $_years yrs',
+            '\$${(res['interest'] as double).toStringAsFixed(2)}',
+            toolRoute: '/tools/finance/simple_interest',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -122,9 +135,11 @@ class _SimpleInterestScreenState extends ConsumerState<SimpleInterestScreen> {
             label: 'Total Accumulated Interest',
             value: '\$${(_result!['interest'] as double).toStringAsFixed(2)}',
             secondaryLabel: 'Final Total Amount',
-            secondaryValue: '\$${(_result!['finalAmount'] as double).toStringAsFixed(2)}',
+            secondaryValue:
+                '\$${(_result!['finalAmount'] as double).toStringAsFixed(2)}',
             formula: 'I = P × r × t',
-            substitution: '\$$_principal × $_rate% × $_years yrs = \$${(_result!['interest'] as double).toStringAsFixed(2)}',
+            substitution:
+                '\$$_principal × $_rate% × $_years yrs = \$${(_result!['interest'] as double).toStringAsFixed(2)}',
           ),
         ],
       ],

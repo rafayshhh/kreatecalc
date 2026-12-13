@@ -1,11 +1,13 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../domain/date_time_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class WeekNumberScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -23,7 +25,8 @@ class _WeekNumberScreenState extends ConsumerState<WeekNumberScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         if (data['date'] != null) _date = DateTime.parse(data['date']);
       } catch (_) {}
     }
@@ -54,9 +57,18 @@ class _WeekNumberScreenState extends ConsumerState<WeekNumberScreen> {
       onRefresh: () => setState(() => _date = DateTime.now()),
       inputs: [
         ListTile(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Colors.white24)),
-          title: const Text('Calendar Date', style: TextStyle(fontSize: 12, color: Colors.grey)),
-          subtitle: Text('${_date.year}-${_date.month.toString().padLeft(2, '0')}-${_date.day.toString().padLeft(2, '0')}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Colors.white24),
+          ),
+          title: const Text(
+            'Calendar Date',
+            style: TextStyle(fontSize: 12, color: Colors.grey),
+          ),
+          subtitle: Text(
+            '${_date.year}-${_date.month.toString().padLeft(2, '0')}-${_date.day.toString().padLeft(2, '0')}',
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          ),
           trailing: const Icon(Icons.edit_calendar_rounded),
           onTap: _selectDate,
         ),

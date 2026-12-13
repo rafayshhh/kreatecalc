@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,7 +10,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/developer_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class DataTransferScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -33,7 +35,8 @@ class _DataTransferScreenState extends ConsumerState<DataTransferScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _fileSize = data['fileSize']?.toString() ?? '5.0';
         _fileUnit = data['fileUnit'] ?? 'GB';
         _speed = data['speed']?.toString() ?? '100.0';
@@ -66,13 +69,20 @@ class _DataTransferScreenState extends ConsumerState<DataTransferScreen> {
         _result = res;
       });
 
-      final stateJson = jsonEncode({'fileSize': _fileSize, 'fileUnit': _fileUnit, 'speed': _speed, 'speedUnit': _speedUnit});
-      ref.read(historyProvider.notifier).add(
-        'Transfer: $_fileSize $_fileUnit @ $_speed $_speedUnit',
-        res.formattedDuration,
-        toolRoute: '/tools/developer/data_transfer',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'fileSize': _fileSize,
+        'fileUnit': _fileUnit,
+        'speed': _speed,
+        'speedUnit': _speedUnit,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Transfer: $_fileSize $_fileUnit @ $_speed $_speedUnit',
+            res.formattedDuration,
+            toolRoute: '/tools/developer/data_transfer',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -118,8 +128,16 @@ class _DataTransferScreenState extends ConsumerState<DataTransferScreen> {
             Expanded(
               child: DropdownButtonFormField<String>(
                 initialValue: _fileUnit,
-                decoration: const InputDecoration(border: OutlineInputBorder(), contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 12)),
-                items: ['B', 'KB', 'MB', 'GB', 'TB'].map((u) => DropdownMenuItem(value: u, child: Text(u))).toList(),
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 12,
+                  ),
+                ),
+                items: ['B', 'KB', 'MB', 'GB', 'TB']
+                    .map((u) => DropdownMenuItem(value: u, child: Text(u)))
+                    .toList(),
                 onChanged: (v) {
                   if (v != null) {
                     setState(() => _fileUnit = v);
@@ -148,8 +166,16 @@ class _DataTransferScreenState extends ConsumerState<DataTransferScreen> {
             Expanded(
               child: DropdownButtonFormField<String>(
                 initialValue: _speedUnit,
-                decoration: const InputDecoration(border: OutlineInputBorder(), contentPadding: EdgeInsets.symmetric(horizontal: 8, vertical: 12)),
-                items: ['Kbps', 'Mbps', 'Gbps', 'KB/s', 'MB/s', 'GB/s'].map((u) => DropdownMenuItem(value: u, child: Text(u))).toList(),
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 12,
+                  ),
+                ),
+                items: ['Kbps', 'Mbps', 'Gbps', 'KB/s', 'MB/s', 'GB/s']
+                    .map((u) => DropdownMenuItem(value: u, child: Text(u)))
+                    .toList(),
                 onChanged: (v) {
                   if (v != null) {
                     setState(() => _speedUnit = v);
@@ -174,7 +200,10 @@ class _DataTransferScreenState extends ConsumerState<DataTransferScreen> {
             substitution: '\$_fileSize \$_fileUnit @ \$_speed \$_speedUnit',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(label: 'Total Bytes', value: '${_result!.totalBytes.toInt()} B'),
+          KStatRow(
+            label: 'Total Bytes',
+            value: '${_result!.totalBytes.toInt()} B',
+          ),
         ],
       ],
     );

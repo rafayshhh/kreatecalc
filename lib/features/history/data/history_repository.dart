@@ -14,25 +14,42 @@ class HiveHistoryRepository implements HistoryRepository {
 
   HiveHistoryRepository(this._box);
 
+  bool get isAvailable => _box?.isOpen ?? false;
+  final Map<String, HistoryEntryV2> _sessionEntries = {};
+
   @override
   Future<void> addEntry(HistoryEntryV2 entry) async {
-    await _box?.put(entry.id, entry);
+    if (!isAvailable) {
+      _sessionEntries[entry.id] = entry;
+      return;
+    }
+    await _box!.put(entry.id, entry);
   }
 
   @override
   Future<void> deleteEntry(String id) async {
-    await _box?.delete(id);
+    if (!isAvailable) {
+      _sessionEntries.remove(id);
+      return;
+    }
+    await _box!.delete(id);
   }
 
   @override
   Future<void> clearAll() async {
-    await _box?.clear();
+    if (!isAvailable) {
+      _sessionEntries.clear();
+      return;
+    }
+    await _box!.clear();
   }
 
   @override
   List<HistoryEntryV2> getEntries() {
     final box = _box;
-    if (box == null) return const [];
+    if (box == null)
+      return _sessionEntries.values.toList()
+        ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
     return box.values.toList()
       ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
   }

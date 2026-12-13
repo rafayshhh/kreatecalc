@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,14 +10,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/statistics_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class DistributionsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const DistributionsScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<DistributionsScreen> createState() => _DistributionsScreenState();
+  ConsumerState<DistributionsScreen> createState() =>
+      _DistributionsScreenState();
 }
 
 class _DistributionsScreenState extends ConsumerState<DistributionsScreen> {
@@ -37,7 +40,14 @@ class _DistributionsScreenState extends ConsumerState<DistributionsScreen> {
     final k = int.tryParse(_successesK);
     final p = double.tryParse(_probP);
 
-    if (n == null || k == null || p == null || n < 0 || k < 0 || k > n || p < 0 || p > 1) {
+    if (n == null ||
+        k == null ||
+        p == null ||
+        n < 0 ||
+        k < 0 ||
+        k > n ||
+        p < 0 ||
+        p > 1) {
       setState(() {
         _result = null;
         _error = 'Values must satisfy 0 ≤ k ≤ n and 0 ≤ p ≤ 1';
@@ -46,19 +56,29 @@ class _DistributionsScreenState extends ConsumerState<DistributionsScreen> {
     }
 
     try {
-      final res = StatisticsEngine.calculateBinomialDistribution(trials: n, successes: k, probability: p);
+      final res = StatisticsEngine.calculateBinomialDistribution(
+        trials: n,
+        successes: k,
+        probability: p,
+      );
       setState(() {
         _error = null;
         _result = res;
       });
 
-      final stateJson = jsonEncode({'n': _trialsN, 'k': _successesK, 'p': _probP});
-      ref.read(historyProvider.notifier).add(
-        'Binomial: n=$_trialsN, k=$_successesK, p=$_probP',
-        'P(X=k)=${(res['exactProbability'] as double).toStringAsFixed(4)}',
-        toolRoute: '/tools/math/distributions',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'n': _trialsN,
+        'k': _successesK,
+        'p': _probP,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Binomial: n=$_trialsN, k=$_successesK, p=$_probP',
+            'P(X=k)=${(res['exactProbability'] as double).toStringAsFixed(4)}',
+            toolRoute: '/tools/math/distributions',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _result = null;
@@ -129,14 +149,22 @@ class _DistributionsScreenState extends ConsumerState<DistributionsScreen> {
         else if (_result != null) ...[
           ResultDisplayCard(
             label: 'Exact Probability P(X = k)',
-            value: (_result!['exactProbability'] as double).toStringAsFixed(6).replaceAll(RegExp(r'\.?0+\$'), ''),
+            value: (_result!['exactProbability'] as double)
+                .toStringAsFixed(6)
+                .replaceAll(RegExp(r'\.?0+\$'), ''),
             secondaryLabel: 'Percentage',
-            secondaryValue: '${((_result!['exactProbability'] as double) * 100).toStringAsFixed(3)}%',
+            secondaryValue:
+                '${((_result!['exactProbability'] as double) * 100).toStringAsFixed(3)}%',
             formula: 'P(X=k) = (nCk) × p^k × (1-p)^(n-k)',
-            substitution: 'P(X=$_successesK) = ${(_result!['exactProbability'] as double).toStringAsFixed(6)}',
+            substitution:
+                'P(X=$_successesK) = ${(_result!['exactProbability'] as double).toStringAsFixed(6)}',
           ),
           const SizedBox(height: KSpacing.md),
-          KStatRow(label: 'Cumulative P(X ≤ k)', value: '${(_result!['cumulativeProbability'] as double).toStringAsFixed(6)}'),
+          KStatRow(
+            label: 'Cumulative P(X ≤ k)',
+            value:
+                '${(_result!['cumulativeProbability'] as double).toStringAsFixed(6)}',
+          ),
         ],
       ],
     );

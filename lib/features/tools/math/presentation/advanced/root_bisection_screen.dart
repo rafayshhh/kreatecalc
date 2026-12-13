@@ -15,7 +15,8 @@ class RootBisectionScreen extends ConsumerStatefulWidget {
   const RootBisectionScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<RootBisectionScreen> createState() => _RootBisectionScreenState();
+  ConsumerState<RootBisectionScreen> createState() =>
+      _RootBisectionScreenState();
 }
 
 class _RootBisectionScreenState extends ConsumerState<RootBisectionScreen> {
@@ -25,9 +26,11 @@ class _RootBisectionScreenState extends ConsumerState<RootBisectionScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a = map['a']?.toString() ?? '0.0';
         _b = map['b']?.toString() ?? '2.0';
       } catch (_) {}
@@ -44,7 +47,9 @@ class _RootBisectionScreenState extends ConsumerState<RootBisectionScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'a': _a, 'b': _b});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/advanced/root_bisection',
@@ -55,7 +60,6 @@ class _RootBisectionScreenState extends ConsumerState<RootBisectionScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final a = double.tryParse(_a) ?? 0.0;
     final b = double.tryParse(_b) ?? 2.0;
     double f(double x) => x * x - 2.0;
@@ -68,25 +72,29 @@ class _RootBisectionScreenState extends ConsumerState<RootBisectionScreen> {
       description: 'Locates transcendental roots in interval [a, b] using binary subdivision',
       formula: 'c = (a + b) / 2, until |f(c)| < ε',
       onReset: _reset,
-      onSave: () => _logHistory('Bisection root on [$a, $b]', 'x ≈ ${rootVal.toStringAsFixed(6)}'),
+      onSave: () => _logHistory(
+        'Bisection root on [$a, $b]',
+        'x ≈ ${rootVal.toStringAsFixed(6)}',
+      ),
       children: [
         ResultDisplayCard(
           title: 'Result',
           value: 'Root x ≈ ${rootVal.toStringAsFixed(6)}',
-          details: 'Iterations: $iter\nf(root) = ${(res['fc'] as double).toStringAsFixed(8)}\nConverged: ${res['converged']}',
+          details:
+              'Iterations: $iter\nf(root) = ${(res['fc'] as double).toStringAsFixed(8)}\nConverged: ${res['converged']}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Interval Start a',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Interval End b',
-            initialValue: _b,
-            onChanged: (val) => setState(() => _b = val),
-          ),
+        PremiumNumericField(
+          label: 'Interval Start a',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Interval End b',
+          initialValue: _b,
+          onChanged: (val) => setState(() => _b = val),
+        ),
       ],
     );
   }

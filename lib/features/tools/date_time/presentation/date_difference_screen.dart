@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,14 +9,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/date_time_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class DateDifferenceScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const DateDifferenceScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<DateDifferenceScreen> createState() => _DateDifferenceScreenState();
+  ConsumerState<DateDifferenceScreen> createState() =>
+      _DateDifferenceScreenState();
 }
 
 class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
@@ -28,8 +31,10 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
-        if (data['startDate'] != null) _startDate = DateTime.parse(data['startDate']);
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        if (data['startDate'] != null)
+          _startDate = DateTime.parse(data['startDate']);
         if (data['endDate'] != null) _endDate = DateTime.parse(data['endDate']);
       } catch (_) {}
     }
@@ -37,7 +42,10 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
   }
 
   void _calculate() {
-    final res = DateTimeEngine.calculateDifference(start: _startDate, end: _endDate);
+    final res = DateTimeEngine.calculateDifference(
+      start: _startDate,
+      end: _endDate,
+    );
     setState(() {
       _result = res;
     });
@@ -47,12 +55,14 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
       'endDate': _endDate.toIso8601String(),
     });
 
-    ref.read(historyProvider.notifier).add(
-      'Date Difference: ${res.formattedSummary}',
-      '${res.totalDays} Days',
-      toolRoute: '/tools/date_time/date_difference',
-      toolStateJson: stateJson,
-    );
+    ref
+        .read(historyProvider.notifier)
+        .add(
+          'Date Difference: ${res.formattedSummary}',
+          '${res.totalDays} Days',
+          toolRoute: '/tools/date_time/date_difference',
+          toolStateJson: stateJson,
+        );
   }
 
   Future<void> _selectDate(bool isStart) async {
@@ -75,7 +85,8 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
     }
   }
 
-  String _format(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  String _format(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
@@ -97,9 +108,18 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
           children: [
             Expanded(
               child: ListTile(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Colors.white24)),
-                title: const Text('Start Date', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                subtitle: Text(_format(_startDate), style: const TextStyle(fontWeight: FontWeight.bold)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Colors.white24),
+                ),
+                title: const Text(
+                  'Start Date',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+                subtitle: Text(
+                  _format(_startDate),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
                 trailing: const Icon(Icons.event_available_rounded, size: 18),
                 onTap: () => _selectDate(true),
               ),
@@ -107,9 +127,18 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
             const SizedBox(width: KSpacing.md),
             Expanded(
               child: ListTile(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: const BorderSide(color: Colors.white24)),
-                title: const Text('End Date', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                subtitle: Text(_format(_endDate), style: const TextStyle(fontWeight: FontWeight.bold)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Colors.white24),
+                ),
+                title: const Text(
+                  'End Date',
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+                subtitle: Text(
+                  _format(_endDate),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
                 trailing: const Icon(Icons.event_busy_rounded, size: 18),
                 onTap: () => _selectDate(false),
               ),
@@ -125,7 +154,8 @@ class _DateDifferenceScreenState extends ConsumerState<DateDifferenceScreen> {
             secondaryLabel: 'Total Days',
             secondaryValue: '${_result!.totalDays} days',
             formula: 'Difference = EndDate - StartDate',
-            substitution: '${_format(_startDate)} to ${_format(_endDate)} = ${_result!.totalDays} days',
+            substitution:
+                '${_format(_startDate)} to ${_format(_endDate)} = ${_result!.totalDays} days',
           ),
           const SizedBox(height: KSpacing.md),
           KStatRow(label: 'Total Weeks', value: '${_result!.totalWeeks} weeks'),

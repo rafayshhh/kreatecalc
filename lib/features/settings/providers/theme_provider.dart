@@ -42,8 +42,9 @@ class ThemeNotifier extends Notifier<ThemeMode> {
   }
 }
 
-final themeProvider =
-    NotifierProvider<ThemeNotifier, ThemeMode>(ThemeNotifier.new);
+final themeProvider = NotifierProvider<ThemeNotifier, ThemeMode>(
+  ThemeNotifier.new,
+);
 
 class ColorThemeNotifier extends Notifier<KColorTheme> {
   static const String boxName = 'kreate_settings_box';
@@ -56,7 +57,7 @@ class ColorThemeNotifier extends Notifier<KColorTheme> {
         final box = Hive.box(boxName);
         final raw = box.get(key, defaultValue: 'kreateBlue') as String?;
         return KColorTheme.values.firstWhere(
-          (e) => e.name == raw,
+          (e) => e.name == raw || e.toString().split('.').last == raw,
           orElse: () => KColorTheme.kreateBlue,
         );
       }
@@ -69,11 +70,12 @@ class ColorThemeNotifier extends Notifier<KColorTheme> {
     try {
       if (Hive.isBoxOpen(boxName)) {
         final box = Hive.box(boxName);
-        await box.put(key, colorTheme.name);
+        await box.put(key, colorTheme.toString().split('.').last);
       }
     } catch (_) {}
   }
 }
 
-final colorThemeProvider =
-    NotifierProvider<ColorThemeNotifier, KColorTheme>(ColorThemeNotifier.new);
+final colorThemeProvider = NotifierProvider<ColorThemeNotifier, KColorTheme>(
+  ColorThemeNotifier.new,
+);

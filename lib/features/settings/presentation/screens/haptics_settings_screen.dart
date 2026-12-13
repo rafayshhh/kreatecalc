@@ -27,7 +27,10 @@ class HapticsSettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(KSpacing.md),
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: KSpacing.sm, bottom: KSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: KSpacing.sm,
+              bottom: KSpacing.sm,
+            ),
             child: Text(
               'HAPTIC FEEDBACK INTENSITY',
               style: TextStyle(
@@ -67,12 +70,16 @@ class HapticsSettingsScreen extends ConsumerWidget {
                       val.label,
                       style: TextStyle(
                         color: textPrimary,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                        fontWeight: isSelected
+                            ? FontWeight.bold
+                            : FontWeight.normal,
                       ),
                     ),
                     onChanged: (newVal) {
                       if (newVal != null) {
-                        ref.read(feedbackProvider.notifier).setIntensity(newVal);
+                        ref
+                            .read(feedbackProvider.notifier)
+                            .setIntensity(newVal);
                         FeedbackService.buttonPress(newVal);
                       }
                     },
@@ -83,7 +90,10 @@ class HapticsSettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: KSpacing.xl),
           Padding(
-            padding: const EdgeInsets.only(left: KSpacing.sm, bottom: KSpacing.sm),
+            padding: const EdgeInsets.only(
+              left: KSpacing.sm,
+              bottom: KSpacing.sm,
+            ),
             child: Text(
               'TEST TACTILE PROFILES',
               style: TextStyle(
@@ -100,7 +110,10 @@ class HapticsSettingsScreen extends ConsumerWidget {
               children: [
                 ListTile(
                   leading: Icon(Icons.touch_app_rounded, color: primaryColor),
-                  title: Text('Standard Button Tap', style: TextStyle(color: textPrimary)),
+                  title: Text(
+                    'Standard Button Tap',
+                    style: TextStyle(color: textPrimary),
+                  ),
                   trailing: OutlinedButton(
                     onPressed: () => FeedbackService.buttonPress(intensity),
                     child: const Text('Test'),
@@ -108,8 +121,14 @@ class HapticsSettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(),
                 ListTile(
-                  leading: const Icon(Icons.calculate_rounded, color: Colors.amber),
-                  title: Text('Operator Press', style: TextStyle(color: textPrimary)),
+                  leading: const Icon(
+                    Icons.calculate_rounded,
+                    color: Colors.amber,
+                  ),
+                  title: Text(
+                    'Operator Press',
+                    style: TextStyle(color: textPrimary),
+                  ),
                   trailing: OutlinedButton(
                     onPressed: () => FeedbackService.operatorPress(intensity),
                     child: const Text('Test'),
@@ -117,8 +136,14 @@ class HapticsSettingsScreen extends ConsumerWidget {
                 ),
                 const Divider(),
                 ListTile(
-                  leading: const Icon(Icons.warning_amber_rounded, color: Colors.redAccent),
-                  title: Text('Error Shockwave', style: TextStyle(color: textPrimary)),
+                  leading: const Icon(
+                    Icons.warning_amber_rounded,
+                    color: Colors.redAccent,
+                  ),
+                  title: Text(
+                    'Error Shockwave',
+                    style: TextStyle(color: textPrimary),
+                  ),
                   trailing: OutlinedButton(
                     onPressed: () => FeedbackService.error(intensity),
                     child: const Text('Test'),

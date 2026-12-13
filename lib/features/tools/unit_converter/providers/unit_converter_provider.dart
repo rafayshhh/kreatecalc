@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../domain/conversion_category.dart';
 import '../domain/unit_definition.dart';
 import '../data/unit_registry.dart';
@@ -62,7 +63,9 @@ class UnitConverterNotifier extends Notifier<UnitConverterState> {
       if (res % 1 == 0 && res.abs() < 1e12) {
         initialResult = res.toInt().toString();
       } else {
-        initialResult = res.toStringAsFixed(8).replaceAll(RegExp(r'\.?0+$'), '');
+        initialResult = res
+            .toStringAsFixed(8)
+            .replaceAll(RegExp(r'\.?0+$'), '');
       }
     } catch (_) {}
 
@@ -120,7 +123,11 @@ class UnitConverterNotifier extends Notifier<UnitConverterState> {
   void _recalculate() {
     final cleanInput = state.inputValue.replaceAll(',', '').trim();
     if (cleanInput.isEmpty) {
-      state = state.copyWith(resultValue: '', formula: null, errorMessage: null);
+      state = state.copyWith(
+        resultValue: '',
+        formula: null,
+        errorMessage: null,
+      );
       return;
     }
 
@@ -148,10 +155,7 @@ class UnitConverterNotifier extends Notifier<UnitConverterState> {
         formatted = res.toStringAsFixed(8).replaceAll(RegExp(r'\.?0+$'), '');
       }
 
-      state = state.copyWith(
-        resultValue: formatted,
-        errorMessage: null,
-      );
+      state = state.copyWith(resultValue: formatted, errorMessage: null);
     } catch (e) {
       state = state.copyWith(
         resultValue: '',

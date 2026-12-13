@@ -1,3 +1,5 @@
+import 'features/history/data/history_storage.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -44,18 +46,7 @@ void main() async {
     KreateLogger.error('Notifier initialization error: $e', e, st);
   }
 
-  Box<HistoryEntryV2>? newBox;
-  try {
-    newBox = await Hive.openBox<HistoryEntryV2>('kreate_history_box_v2');
-  } catch (e, st) {
-    KreateLogger.error('Failed to open history box: $e', e, st);
-    try {
-      await Hive.deleteBoxFromDisk('kreate_history_box_v2');
-      newBox = await Hive.openBox<HistoryEntryV2>('kreate_history_box_v2');
-    } catch (e2, st2) {
-      KreateLogger.error('Failed to recover history box: $e2', e2, st2);
-    }
-  }
+  final newBox = await openHistoryStorage();
 
   final historyRepo = HiveHistoryRepository(newBox);
 
@@ -77,7 +68,7 @@ class KreateCalculatorApp extends ConsumerWidget {
     final colorTheme = ref.watch(colorThemeProvider);
 
     return MaterialApp.router(
-      title: 'Calculator',
+      title: 'KreateCalc+',
       debugShowCheckedModeBanner: false,
       theme: KTheme.buildTheme(
         brightness: Brightness.light,
@@ -89,6 +80,32 @@ class KreateCalculatorApp extends ConsumerWidget {
       ),
       themeMode: themeMode,
       routerConfig: router,
+      builder: (context, child) => Column(
+        children: [
+          if (historyRepoUnavailable(ref))
+            Material(
+              color: Theme.of(context).colorScheme.errorContainer,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(
+                    'History storage could not be opened. Existing data was preserved. New calculations are temporary until you restart successfully.',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onErrorContainer,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          Expanded(child: child ?? const SizedBox.shrink()),
+        ],
+      ),
     );
   }
+}
+
+bool historyRepoUnavailable(WidgetRef ref) {
+  final repository = ref.watch(historyRepositoryProvider);
+  return repository is HiveHistoryRepository && !repository.isAvailable;
 }

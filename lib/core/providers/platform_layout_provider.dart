@@ -1,3 +1,5 @@
+import '../constants/k_design.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,5 +11,5 @@ final isWebPlatformProvider = Provider<bool>((ref) => kIsWeb);
 
 /// Returns `true` when either running in Web mode or on wide desktop viewports.
 bool useWebWorkspace(WidgetRef ref, double width) {
-  return ref.watch(isWebPlatformProvider) || width >= 900;
+  return ref.watch(isWebPlatformProvider) || width >= KDesign.desktop;
 }

@@ -9,7 +9,8 @@ import '../../../../core/widgets/specialized_tool_header.dart';
 import '../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../core/widgets/result_display_card.dart';
 import '../providers/time_math_provider.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class TimeMathScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;

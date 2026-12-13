@@ -49,11 +49,12 @@ class StatisticsEngine {
     List<double> modes = [];
     String modeText;
     if (maxFreq > 1) {
-      modes = frequency.entries
-          .where((e) => e.value == maxFreq)
-          .map((e) => e.key)
-          .toList()
-        ..sort();
+      modes =
+          frequency.entries
+              .where((e) => e.value == maxFreq)
+              .map((e) => e.key)
+              .toList()
+            ..sort();
       if (modes.length == frequency.length) {
         // Every element has equal frequency > 1
         modes = [];
@@ -127,7 +128,9 @@ class StatisticsEngine {
   /// Range, Quartiles (Q1, Median, Q3), and IQR
   static Map<String, dynamic> calculateRangeIQR(List<num> dataset) {
     if (dataset.length < 4) {
-      throw ArgumentError('Range & IQR analysis requires at least 4 data points');
+      throw ArgumentError(
+        'Range & IQR analysis requires at least 4 data points',
+      );
     }
 
     final sorted = dataset.map((e) => e.toDouble()).toList()..sort();
@@ -191,7 +194,8 @@ class StatisticsEngine {
     }
 
     final double fraction = rank - lowerIndex;
-    return sorted[lowerIndex] + fraction * (sorted[upperIndex] - sorted[lowerIndex]);
+    return sorted[lowerIndex] +
+        fraction * (sorted[upperIndex] - sorted[lowerIndex]);
   }
 
   /// Permutations: nPr = n! / (n - r)!
@@ -224,7 +228,9 @@ class StatisticsEngine {
   /// Basic Probability
   static Map<String, dynamic> calculateProbability(num favorable, num total) {
     if (total <= 0 || favorable < 0 || favorable > total) {
-      throw ArgumentError('Invalid arguments for probability: favorable=$favorable, total=$total');
+      throw ArgumentError(
+        'Invalid arguments for probability: favorable=$favorable, total=$total',
+      );
     }
 
     final double prob = favorable / total;
@@ -255,12 +261,21 @@ class StatisticsEngine {
     final effectiveK = k ?? successes ?? 0;
     final effectiveP = p ?? probability ?? 0.0;
 
-    if (effectiveN < 0 || effectiveK < 0 || effectiveK > effectiveN || effectiveP < 0 || effectiveP > 1) {
-      throw ArgumentError('Invalid parameters for binomial distribution: n=$effectiveN, k=$effectiveK, p=$effectiveP');
+    if (effectiveN < 0 ||
+        effectiveK < 0 ||
+        effectiveK > effectiveN ||
+        effectiveP < 0 ||
+        effectiveP > 1) {
+      throw ArgumentError(
+        'Invalid parameters for binomial distribution: n=$effectiveN, k=$effectiveK, p=$effectiveP',
+      );
     }
 
     final nCk = combinations(effectiveN, effectiveK);
-    final exact = nCk * math.pow(effectiveP, effectiveK) * math.pow(1.0 - effectiveP, effectiveN - effectiveK);
+    final exact =
+        nCk *
+        math.pow(effectiveP, effectiveK) *
+        math.pow(1.0 - effectiveP, effectiveN - effectiveK);
     final expected = effectiveN * effectiveP;
     final variance = effectiveN * effectiveP * (1.0 - effectiveP);
     final stdDev = math.sqrt(variance);

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:calculator/features/tools/physics/domain/physics_engine.dart';
-import 'package:calculator/features/tools/engineering/domain/engineering_engine.dart';
+import 'package:kreatecalc/features/tools/physics/domain/physics_engine.dart';
+import 'package:kreatecalc/features/tools/engineering/domain/engineering_engine.dart';
 
 void main() {
   group('PhysicsEngine', () {

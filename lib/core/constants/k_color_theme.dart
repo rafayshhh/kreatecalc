@@ -82,9 +82,14 @@ class KThemePalette {
 /// 6 distinctive, cohesive brand color themes with dedicated Light and Dark palettes.
 enum KColorTheme {
   kreateBlue(
-    name: 'Kreate Blue',
-    subtitle: 'Signature electric cyan & navy glassmorphism',
+    name: 'Kreate Teal',
+    subtitle: 'Signature emerald, cyan and midnight teal',
     accentColor: Color(0xFF00E5FF),
+  ),
+  amoled(
+    name: 'AMOLED',
+    subtitle: 'Pure black with teal accents',
+    accentColor: Color(0xFF00E5CC),
   ),
   classic(
     name: 'Classic',
@@ -124,37 +129,40 @@ enum KColorTheme {
 
   KThemePalette get darkPalette {
     switch (this) {
+      case KColorTheme.amoled:
       case KColorTheme.kreateBlue:
-        return const KThemePalette(
+        return KThemePalette(
           primary: Color(0xFF00E5FF),
           primaryContainer: Color(0x2600E5FF),
           onPrimaryContainer: Color(0xFF00E5FF),
-          secondary: Color(0xFF3D5AFE),
-          secondaryContainer: Color(0x263D5AFE),
-          background: Color(0xFF070B19),
-          backgroundElevated: Color(0xFF0F1528),
-          surface: Color(0xFF141C33),
-          surfaceElevated: Color(0xFF1B2440),
-          surfaceVariant: Color(0xFF182038),
-          card: Color(0xFF131B31),
-          glassSurface: Color(0x1A4072FF),
-          glassBorder: Color(0x334072FF),
-          divider: Color(0x264072FF),
+          secondary: Color(0xFF00BFA5),
+          secondaryContainer: Color(0x2600BFA5),
+          background: this == KColorTheme.amoled
+              ? const Color(0xFF000000)
+              : const Color(0xFF001416),
+          backgroundElevated: Color(0xFF032327),
+          surface: Color(0xFF063035),
+          surfaceElevated: Color(0xFF0A3B40),
+          surfaceVariant: Color(0xFF09363B),
+          card: Color(0xFF062D32),
+          glassSurface: Color(0x1A00BFA5),
+          glassBorder: Color(0x3300BFA5),
+          divider: Color(0x2600BFA5),
           textPrimary: Color(0xFFFFFFFF),
           textSecondary: Color(0xB3FFFFFF),
           textMuted: Color(0x80FFFFFF),
           operatorBg: Color(0x2400E5FF),
           operatorText: Color(0xFF00E5FF),
           equalsBg: Color(0xFF00E5FF),
-          equalsText: Color(0xFF070B19),
+          equalsText: Color(0xFF001416),
           actionBg: Color(0x26FF1744),
           actionText: Color(0xFFFF5252),
-          secondaryButtonBg: Color(0xFF141C33),
+          secondaryButtonBg: Color(0xFF063035),
           secondaryButtonText: Color(0xB3FFFFFF),
-          numButtonBg: Color(0xFF1B2440),
+          numButtonBg: Color(0xFF0A3B40),
           numButtonText: Color(0xFFFFFFFF),
-          inputBg: Color(0xFF1B2440),
-          inputBorder: Color(0x334072FF),
+          inputBg: Color(0xFF0A3B40),
+          inputBorder: Color(0x3300BFA5),
           inputBorderFocused: Color(0xFF00E5FF),
         );
       case KColorTheme.classic:
@@ -327,38 +335,39 @@ enum KColorTheme {
 
   KThemePalette get lightPalette {
     switch (this) {
+      case KColorTheme.amoled:
       case KColorTheme.kreateBlue:
         return const KThemePalette(
-          primary: Color(0xFF0091EA),
-          primaryContainer: Color(0xFFE1F5FE),
-          onPrimaryContainer: Color(0xFF01579B),
-          secondary: Color(0xFF3D5AFE),
-          secondaryContainer: Color(0xFFE8EAF6),
-          background: Color(0xFFF3F6FA),
-          backgroundElevated: Color(0xFFE8EEF5),
+          primary: Color(0xFF00796B),
+          primaryContainer: Color(0xFFDDF3ED),
+          onPrimaryContainer: Color(0xFF004D40),
+          secondary: Color(0xFF00BFA5),
+          secondaryContainer: Color(0xFFDDF3ED),
+          background: Color(0xFFF2F8F7),
+          backgroundElevated: Color(0xFFE4EFED),
           surface: Color(0xFFFFFFFF),
-          surfaceElevated: Color(0xFFF0F4F9),
-          surfaceVariant: Color(0xFFE2E8F0),
+          surfaceElevated: Color(0xFFEFF6F4),
+          surfaceVariant: Color(0xFFE7F1EF),
           card: Color(0xFFFFFFFF),
-          glassSurface: Color(0x15007AFF),
-          glassBorder: Color(0x25007AFF),
-          divider: Color(0x1A007AFF),
-          textPrimary: Color(0xFF0B132B),
-          textSecondary: Color(0xFF475569),
-          textMuted: Color(0xFF94A3B8),
+          glassSurface: Color(0x1500796B),
+          glassBorder: Color(0x2500796B),
+          divider: Color(0x1A00796B),
+          textPrimary: Color(0xFF0B2526),
+          textSecondary: Color(0xFF3D5C5D),
+          textMuted: Color(0xFF567575),
           operatorBg: Color(0xFFE0F7FA),
           operatorText: Color(0xFF00838F),
-          equalsBg: Color(0xFF0091EA),
+          equalsBg: Color(0xFF00796B),
           equalsText: Color(0xFFFFFFFF),
           actionBg: Color(0xFFFFEBEE),
           actionText: Color(0xFFD32F2F),
-          secondaryButtonBg: Color(0xFFF0F4F9),
-          secondaryButtonText: Color(0xFF475569),
+          secondaryButtonBg: Color(0xFFEFF6F4),
+          secondaryButtonText: Color(0xFF3D5C5D),
           numButtonBg: Color(0xFFFFFFFF),
-          numButtonText: Color(0xFF0B132B),
+          numButtonText: Color(0xFF0B2526),
           inputBg: Color(0xFFFFFFFF),
-          inputBorder: Color(0x25007AFF),
-          inputBorderFocused: Color(0xFF0091EA),
+          inputBorder: Color(0x2500796B),
+          inputBorderFocused: Color(0xFF00796B),
         );
       case KColorTheme.classic:
         return const KThemePalette(

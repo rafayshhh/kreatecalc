@@ -240,4 +240,3 @@ class EquationSolverEngine {
     return val.toStringAsFixed(4).replaceAll(RegExp(r'\.?0+$'), '');
   }
 }
-

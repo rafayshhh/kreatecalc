@@ -44,8 +44,9 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
         .where((c) => ToolsRegistry.getToolsByCategory(c).isNotEmpty)
         .toList();
 
-    final searchResults =
-        _query.isEmpty ? const <ToolDefinition>[] : ToolSearchEngine.search(_query);
+    final searchResults = _query.isEmpty
+        ? const <ToolDefinition>[]
+        : ToolSearchEngine.search(_query);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -66,7 +67,7 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
           builder: (context, constraints) {
             final isWebLayout =
                 useWebWorkspace(ref, constraints.maxWidth) &&
-                    constraints.maxWidth >= 680;
+                constraints.maxWidth >= 680;
 
             return Center(
               child: ConstrainedBox(
@@ -90,8 +91,9 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color:
-                                            primaryColor.withValues(alpha: 0.14),
+                                        color: primaryColor.withValues(
+                                          alpha: 0.14,
+                                        ),
                                         borderRadius: BorderRadius.circular(14),
                                       ),
                                       child: Icon(
@@ -131,7 +133,10 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                                 FilledButton.icon(
                                   onPressed: () =>
                                       context.push('/tools/directory'),
-                                  icon: const Icon(Icons.apps_rounded, size: 17),
+                                  icon: const Icon(
+                                    Icons.apps_rounded,
+                                    size: 17,
+                                  ),
                                   label: const Text('Browse All'),
                                 ),
                               ],
@@ -181,7 +186,10 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                                 FilledButton.icon(
                                   onPressed: () =>
                                       context.push('/tools/directory'),
-                                  icon: const Icon(Icons.apps_rounded, size: 18),
+                                  icon: const Icon(
+                                    Icons.apps_rounded,
+                                    size: 18,
+                                  ),
                                   label: const Text('Browse All'),
                                 ),
                               ],
@@ -197,8 +205,14 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                       decoration: InputDecoration(
                         hintText:
                             'Quick find across ${ToolsRegistry.allTools.length} tools (e.g. quadratic, bmi, voltage, matrix)...',
-                        hintStyle: TextStyle(color: textSecondary, fontSize: 13),
-                        prefixIcon: Icon(Icons.search_rounded, color: primaryColor),
+                        hintStyle: TextStyle(
+                          color: textSecondary,
+                          fontSize: 13,
+                        ),
+                        prefixIcon: Icon(
+                          Icons.search_rounded,
+                          color: primaryColor,
+                        ),
                         suffixIcon: _query.isNotEmpty
                             ? IconButton(
                                 icon: const Icon(Icons.clear_rounded, size: 18),
@@ -238,7 +252,12 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                           title: 'No matching calculators found',
                           description:
                               'Try another formula name, keyword, or subject.',
-                          suggestions: const ['loan', 'integral', 'ohm', 'density'],
+                          suggestions: const [
+                            'loan',
+                            'integral',
+                            'ohm',
+                            'density',
+                          ],
                           onSuggestionSelected: (s) {
                             setState(() {
                               _searchController.text = s;
@@ -252,11 +271,11 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                           physics: const NeverScrollableScrollPhysics(),
                           gridDelegate:
                               const SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 380,
-                            mainAxisExtent: 116,
-                            crossAxisSpacing: KSpacing.md,
-                            mainAxisSpacing: KSpacing.md,
-                          ),
+                                maxCrossAxisExtent: 380,
+                                mainAxisExtent: 116,
+                                crossAxisSpacing: KSpacing.md,
+                                mainAxisSpacing: KSpacing.md,
+                              ),
                           itemCount: searchResults.length,
                           itemBuilder: (context, i) => KToolCard(
                             tool: searchResults[i],
@@ -339,8 +358,9 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                         itemCount: activeCategories.length,
                         itemBuilder: (context, index) {
                           final category = activeCategories[index];
-                          final count =
-                              ToolsRegistry.getToolsByCategory(category).length;
+                          final count = ToolsRegistry.getToolsByCategory(
+                            category,
+                          ).length;
 
                           return KGlassCard(
                             onTap: () => context.push(
@@ -358,8 +378,9 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(8),
                                       decoration: BoxDecoration(
-                                        color:
-                                            primaryColor.withValues(alpha: 0.12),
+                                        color: primaryColor.withValues(
+                                          alpha: 0.12,
+                                        ),
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Icon(
@@ -424,11 +445,11 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                             physics: const NeverScrollableScrollPhysics(),
                             gridDelegate:
                                 const SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: 380,
-                              mainAxisExtent: 116,
-                              crossAxisSpacing: KSpacing.md,
-                              mainAxisSpacing: KSpacing.md,
-                            ),
+                                  maxCrossAxisExtent: 380,
+                                  mainAxisExtent: 116,
+                                  crossAxisSpacing: KSpacing.md,
+                                  mainAxisSpacing: KSpacing.md,
+                                ),
                             itemCount: recommendations.length,
                             itemBuilder: (context, i) => KToolCard(
                               tool: recommendations[i],
@@ -440,8 +461,9 @@ class _ToolsScreenState extends ConsumerState<ToolsScreen> {
                         else
                           ...recommendations.map((tool) {
                             return Padding(
-                              padding:
-                                  const EdgeInsets.only(bottom: KSpacing.sm),
+                              padding: const EdgeInsets.only(
+                                bottom: KSpacing.sm,
+                              ),
                               child: KToolCard(
                                 tool: tool,
                                 onTap: () => context.push(tool.route),

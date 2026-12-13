@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../history/providers/history_provider.dart';
@@ -83,10 +84,7 @@ class DateDiffNotifier extends StateNotifier<DateDiffState> {
         errorMessage: '',
       );
     } catch (e) {
-      state = state.copyWith(
-        hasError: true,
-        errorMessage: e.toString(),
-      );
+      state = state.copyWith(hasError: true, errorMessage: e.toString());
     }
   }
 
@@ -111,23 +109,28 @@ class DateDiffNotifier extends StateNotifier<DateDiffState> {
       return;
     }
 
-    final sStr = '${state.startDate!.year}-${state.startDate!.month.toString().padLeft(2, '0')}-${state.startDate!.day.toString().padLeft(2, '0')}';
-    final eStr = '${state.endDate!.year}-${state.endDate!.month.toString().padLeft(2, '0')}-${state.endDate!.day.toString().padLeft(2, '0')}';
+    final sStr =
+        '${state.startDate!.year}-${state.startDate!.month.toString().padLeft(2, '0')}-${state.startDate!.day.toString().padLeft(2, '0')}';
+    final eStr =
+        '${state.endDate!.year}-${state.endDate!.month.toString().padLeft(2, '0')}-${state.endDate!.day.toString().padLeft(2, '0')}';
     final stateJson = jsonEncode({
       'startDate': state.startDate!.toIso8601String(),
       'endDate': state.endDate!.toIso8601String(),
     });
 
-    ref.read(historyProvider.notifier).add(
-      'Date Difference: $sStr to $eStr',
-      '${state.formattedDifference} (${state.totalDays})',
-      toolRoute: '/tools/date_diff',
-      toolStateJson: stateJson,
-    );
+    ref
+        .read(historyProvider.notifier)
+        .add(
+          'Date Difference: $sStr to $eStr',
+          '${state.formattedDifference} (${state.totalDays})',
+          toolRoute: '/tools/date_diff',
+          toolStateJson: stateJson,
+        );
   }
 }
 
-final dateDiffProvider =
-    StateNotifierProvider<DateDiffNotifier, DateDiffState>((ref) {
-  return DateDiffNotifier(ref);
-});
+final dateDiffProvider = StateNotifierProvider<DateDiffNotifier, DateDiffState>(
+  (ref) {
+    return DateDiffNotifier(ref);
+  },
+);

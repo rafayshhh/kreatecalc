@@ -27,9 +27,11 @@ class _EigenvaluesScreenState extends ConsumerState<EigenvaluesScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a = map['a']?.toString() ?? '4.0';
         _b = map['b']?.toString() ?? '1.0';
         _c = map['c']?.toString() ?? '2.0';
@@ -50,7 +52,9 @@ class _EigenvaluesScreenState extends ConsumerState<EigenvaluesScreen> {
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'a': _a, 'b': _b, 'c': _c, 'd': _d});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/advanced/eigenvalues',
@@ -61,7 +65,6 @@ class _EigenvaluesScreenState extends ConsumerState<EigenvaluesScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     final a = double.tryParse(_a) ?? 0.0;
     final b = double.tryParse(_b) ?? 0.0;
     final c = double.tryParse(_c) ?? 0.0;
@@ -73,7 +76,8 @@ class _EigenvaluesScreenState extends ConsumerState<EigenvaluesScreen> {
 
     return ToolPageScaffold(
       title: 'Matrix Eigenvalues & Trace',
-      description: 'Computes eigenvalues, trace, and determinant for 2x2 matrix',
+      description:
+          'Computes eigenvalues, trace, and determinant for 2x2 matrix',
       formula: 'det(A - λI) = 0  =>  λ² - Tr(A)λ + det(A) = 0',
       onReset: _reset,
       onSave: () => _logHistory('Eigenvalues [[$a, $b], [$c, $d]]', '$eigStr'),
@@ -81,32 +85,33 @@ class _EigenvaluesScreenState extends ConsumerState<EigenvaluesScreen> {
         ResultDisplayCard(
           title: 'Result',
           value: '$eigStr',
-          details: 'Trace: ${tr.toStringAsFixed(3)}\nDeterminant: ${dt.toStringAsFixed(3)}\nEquation: ${res['characteristicEq']}',
+          details:
+              'Trace: ${tr.toStringAsFixed(3)}\nDeterminant: ${dt.toStringAsFixed(3)}\nEquation: ${res['characteristicEq']}',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Matrix [0,0]',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Matrix [0,1]',
-            initialValue: _b,
-            onChanged: (val) => setState(() => _b = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Matrix [1,0]',
-            initialValue: _c,
-            onChanged: (val) => setState(() => _c = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Matrix [1,1]',
-            initialValue: _d,
-            onChanged: (val) => setState(() => _d = val),
-          ),
+        PremiumNumericField(
+          label: 'Matrix [0,0]',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Matrix [0,1]',
+          initialValue: _b,
+          onChanged: (val) => setState(() => _b = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Matrix [1,0]',
+          initialValue: _c,
+          onChanged: (val) => setState(() => _c = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Matrix [1,1]',
+          initialValue: _d,
+          onChanged: (val) => setState(() => _d = val),
+        ),
       ],
     );
   }

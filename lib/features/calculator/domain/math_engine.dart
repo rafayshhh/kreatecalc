@@ -1,10 +1,6 @@
 import 'dart:math' as math;
 
-enum AngleMode {
-  degrees,
-  radians,
-  gradians,
-}
+enum AngleMode { degrees, radians, gradians }
 
 class MathEngine {
   MathEngine._();
@@ -183,7 +179,11 @@ class _MathParser {
       if (ch == '*' || ch == '×' || ch == '/' || ch == '÷') {
         pos++;
         _skipWhitespace();
-        if (pos >= text.length || text[pos] == '*' || text[pos] == '/' || text[pos] == '×' || text[pos] == '÷') {
+        if (pos >= text.length ||
+            text[pos] == '*' ||
+            text[pos] == '/' ||
+            text[pos] == '×' ||
+            text[pos] == '÷') {
           throw FormatException('Invalid consecutive operator');
         }
         final right = _parsePower();
@@ -214,7 +214,8 @@ class _MathParser {
   bool _isImplicitMulStart(String ch) {
     if (ch == '(') return true;
     if (ch == 'p' || ch == 'e') {
-      if (pos + 1 < text.length && text[pos] == 'p' && text[pos + 1] == 'i') return true;
+      if (pos + 1 < text.length && text[pos] == 'p' && text[pos + 1] == 'i')
+        return true;
       if (ch == 'e') {
         // Check if scientific notation e.g. 1e3 or constant e
         if (pos + 1 < text.length) {
@@ -284,7 +285,8 @@ class _MathParser {
   // Unary operators (+, -)
   double _parseUnary() {
     _skipWhitespace();
-    if (pos >= text.length) throw FormatException('Unexpected end of expression');
+    if (pos >= text.length)
+      throw FormatException('Unexpected end of expression');
 
     if (text[pos] == '+') {
       pos++;
@@ -309,7 +311,9 @@ class _MathParser {
       if (pos < text.length && text[pos] == '!') {
         pos++;
         if (val < 0 || val % 1 != 0) {
-          throw ArgumentError('Factorial only defined for non-negative integers');
+          throw ArgumentError(
+            'Factorial only defined for non-negative integers',
+          );
         }
         val = _factorial(val.toInt());
       } else {
@@ -331,7 +335,8 @@ class _MathParser {
   // Atoms: Numbers, Parentheses, Functions, Constants
   double _parseAtom() {
     _skipWhitespace();
-    if (pos >= text.length) throw FormatException('Unexpected end of expression');
+    if (pos >= text.length)
+      throw FormatException('Unexpected end of expression');
 
     final ch = text[pos];
 
@@ -451,7 +456,8 @@ class _MathParser {
         if (angleMode == AngleMode.degrees && ((x - 90) % 180).abs() < 1e-11) {
           throw ArgumentError('Tangent is undefined at $x°');
         }
-        if (angleMode == AngleMode.gradians && ((x - 100) % 200).abs() < 1e-11) {
+        if (angleMode == AngleMode.gradians &&
+            ((x - 100) % 200).abs() < 1e-11) {
           throw ArgumentError('Tangent is undefined at $x grad');
         }
         final rad = _toRad(x);
@@ -472,7 +478,9 @@ class _MathParser {
         if (x < 0) throw ArgumentError('sqrt of negative number');
         return math.sqrt(x);
       case 'cbrt':
-        return x < 0 ? -math.pow(-x, 1.0 / 3.0).toDouble() : math.pow(x, 1.0 / 3.0).toDouble();
+        return x < 0
+            ? -math.pow(-x, 1.0 / 3.0).toDouble()
+            : math.pow(x, 1.0 / 3.0).toDouble();
       case 'log':
         if (x <= 0) throw ArgumentError('log of non-positive number');
         return math.log(x) / math.ln10;

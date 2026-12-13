@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -8,7 +9,8 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class InductorsScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
@@ -34,8 +36,11 @@ class _InductorsScreenState extends ConsumerState<InductorsScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
-        final list = (data['values'] as List?)?.map((e) => e.toString()).toList();
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final list = (data['values'] as List?)
+            ?.map((e) => e.toString())
+            .toList();
         if (list != null && list.isNotEmpty) {
           _controllers.clear();
           for (final val in list) {
@@ -80,12 +85,14 @@ class _InductorsScreenState extends ConsumerState<InductorsScreen> {
       });
 
       final stateJson = jsonEncode({'values': values});
-      ref.read(historyProvider.notifier).add(
-        'Inductors: Series=${s.toStringAsFixed(2)}mH, Parallel=${p.toStringAsFixed(2)}mH',
-        '${s.toStringAsFixed(2)} mH',
-        toolRoute: '/tools/engineering/inductors',
-        toolStateJson: stateJson,
-      );
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'Inductors: Series=${s.toStringAsFixed(2)}mH, Parallel=${p.toStringAsFixed(2)}mH',
+            '${s.toStringAsFixed(2)} mH',
+            toolRoute: '/tools/engineering/inductors',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _seriesL = null;
@@ -146,7 +153,9 @@ class _InductorsScreenState extends ConsumerState<InductorsScreen> {
                 Expanded(
                   child: TextFormField(
                     controller: ctrl,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: InputDecoration(
                       labelText: 'Inductor L${idx + 1}',
                       suffixText: 'mH',
@@ -157,7 +166,10 @@ class _InductorsScreenState extends ConsumerState<InductorsScreen> {
                 ),
                 if (_controllers.length > 2)
                   IconButton(
-                    icon: const Icon(Icons.remove_circle_outline, color: Colors.redAccent),
+                    icon: const Icon(
+                      Icons.remove_circle_outline,
+                      color: Colors.redAccent,
+                    ),
                     onPressed: () => _removeInductor(idx),
                   ),
               ],
@@ -183,7 +195,8 @@ class _InductorsScreenState extends ConsumerState<InductorsScreen> {
             secondaryLabel: 'Parallel Equivalent (L_parallel)',
             secondaryValue: '${_parallelL!.toStringAsFixed(2)} mH',
             formula: 'L_series = Σ Lᵢ | 1/L_parallel = Σ (1/Lᵢ)',
-            substitution: 'Series: ${_seriesL!.toStringAsFixed(2)} mH | Parallel: ${_parallelL!.toStringAsFixed(2)} mH',
+            substitution:
+                'Series: ${_seriesL!.toStringAsFixed(2)} mH | Parallel: ${_parallelL!.toStringAsFixed(2)} mH',
           ),
         ],
       ],

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:calculator/features/history/data/history_repository.dart';
-import 'package:calculator/features/history/domain/history_entry.dart';
-import 'package:calculator/features/history/providers/history_provider.dart';
+import 'package:kreatecalc/features/history/data/history_repository.dart';
+import 'package:kreatecalc/features/history/domain/history_entry.dart';
+import 'package:kreatecalc/features/history/providers/history_provider.dart';
 
 void main() {
   group('History Performance & Large Dataset', () {

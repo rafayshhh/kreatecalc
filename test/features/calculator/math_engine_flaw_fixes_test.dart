@@ -1,33 +1,48 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:calculator/features/calculator/domain/math_engine.dart';
-import 'package:calculator/features/calculator/domain/smart_formatter.dart';
-import 'package:calculator/features/tools/math/domain/math_utilities_engine.dart';
-import 'package:calculator/features/tools/financial/domain/financial_engine.dart';
-import 'package:calculator/features/tools/chemistry/domain/chemistry_engine.dart';
-import 'package:calculator/features/tools/math/domain/linear_algebra_engine.dart';
-import 'package:calculator/features/tools/finance/domain/finance_engine.dart';
+import 'package:kreatecalc/features/calculator/domain/math_engine.dart';
+import 'package:kreatecalc/features/calculator/domain/smart_formatter.dart';
+import 'package:kreatecalc/features/tools/math/domain/math_utilities_engine.dart';
+import 'package:kreatecalc/features/tools/financial/domain/financial_engine.dart';
+import 'package:kreatecalc/features/tools/chemistry/domain/chemistry_engine.dart';
+import 'package:kreatecalc/features/tools/math/domain/linear_algebra_engine.dart';
+import 'package:kreatecalc/features/tools/finance/domain/finance_engine.dart';
 
 void main() {
   group('Codebase Flaw Fixes & Domain Invariant Tests', () {
     test('Fix 1: Tangent asymptote throws ArgumentError at 90°, 270°, and -90° in DEG and 100 in GRAD', () {
       expect(
-        () => CalculatorEngine.calculate('tan(90)', angleMode: AngleMode.degrees),
+        () =>
+            CalculatorEngine.calculate('tan(90)', angleMode: AngleMode.degrees),
         throwsA(isA<ArgumentError>()),
       );
       expect(
-        () => CalculatorEngine.calculate('tan(270)', angleMode: AngleMode.degrees),
+        () => CalculatorEngine.calculate(
+          'tan(270)',
+          angleMode: AngleMode.degrees,
+        ),
         throwsA(isA<ArgumentError>()),
       );
       expect(
-        () => CalculatorEngine.calculate('tan(-90)', angleMode: AngleMode.degrees),
+        () => CalculatorEngine.calculate(
+          'tan(-90)',
+          angleMode: AngleMode.degrees,
+        ),
         throwsA(isA<ArgumentError>()),
       );
       expect(
-        () => CalculatorEngine.calculate('tan(100)', angleMode: AngleMode.gradians),
+        () => CalculatorEngine.calculate(
+          'tan(100)',
+          angleMode: AngleMode.gradians,
+        ),
         throwsA(isA<ArgumentError>()),
       );
       // Valid tangent still works
-      expect(double.parse(CalculatorEngine.calculate('tan(45)', angleMode: AngleMode.degrees)), closeTo(1.0, 1e-10));
+      expect(
+        double.parse(
+          CalculatorEngine.calculate('tan(45)', angleMode: AngleMode.degrees),
+        ),
+        closeTo(1.0, 1e-10),
+      );
     });
 
     test('Fix 2: Zero base with negative exponent throws division by zero', () {
@@ -99,9 +114,18 @@ void main() {
       expect(water.totalMolarMass, closeTo(18.015, 0.01));
 
       final calciumHydroxide = ChemistryEngine.calculateMolarMass('Ca(OH)₂');
-      expect(calciumHydroxide.elements.firstWhere((e) => e.symbol == 'Ca').count, 1);
-      expect(calciumHydroxide.elements.firstWhere((e) => e.symbol == 'O').count, 2);
-      expect(calciumHydroxide.elements.firstWhere((e) => e.symbol == 'H').count, 2);
+      expect(
+        calciumHydroxide.elements.firstWhere((e) => e.symbol == 'Ca').count,
+        1,
+      );
+      expect(
+        calciumHydroxide.elements.firstWhere((e) => e.symbol == 'O').count,
+        2,
+      );
+      expect(
+        calciumHydroxide.elements.firstWhere((e) => e.symbol == 'H').count,
+        2,
+      );
 
       // Malformed parentheses throw ArgumentError
       expect(
@@ -129,13 +153,16 @@ void main() {
       expect(valid['scalarProjection'], closeTo(2.0, 1e-10));
     });
 
-    test('Fix 8: Reverse percentage at -100% does not divide by zero or crash', () {
-      final res = FinanceEngine.calculatePercentage(
-        mode: 'reversePercent',
-        val1: -100.0,
-        val2: 50.0,
-      );
-      expect(res['result'].isNaN, isTrue);
-    });
+    test(
+      'Fix 8: Reverse percentage at -100% does not divide by zero or crash',
+      () {
+        final res = FinanceEngine.calculatePercentage(
+          mode: 'reversePercent',
+          val1: -100.0,
+          val2: 50.0,
+        );
+        expect(res['result'].isNaN, isTrue);
+      },
+    );
   });
 }

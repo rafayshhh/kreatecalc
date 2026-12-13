@@ -1,8 +1,10 @@
 import 'dart:ui' as ui;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
+
 import 'web_download_stub.dart'
     if (dart.library.js_interop) 'web_download_web.dart';
 
@@ -13,8 +15,9 @@ class ImageShareService {
   /// Captures a RenderRepaintBoundary widget into high-resolution PNG byte data.
   static Future<Uint8List?> capturePng(GlobalKey boundaryKey) async {
     try {
-      final boundary = boundaryKey.currentContext?.findRenderObject()
-          as RenderRepaintBoundary?;
+      final boundary =
+          boundaryKey.currentContext?.findRenderObject()
+              as RenderRepaintBoundary?;
       if (boundary == null) return null;
 
       final image = await boundary.toImage(pixelRatio: 3.0);
@@ -53,10 +56,7 @@ class ImageShareService {
           mimeType: 'image/png',
         );
         await SharePlus.instance.share(
-          ShareParams(
-            files: [xFile],
-            text: 'Saved from Calculator',
-          ),
+          ShareParams(files: [xFile], text: 'Saved from Calculator'),
         );
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -99,10 +99,7 @@ class ImageShareService {
             mimeType: 'image/png',
           );
           final result = await SharePlus.instance.share(
-            ShareParams(
-              files: [xFile],
-              text: text,
-            ),
+            ShareParams(files: [xFile], text: text),
           );
           if (result.status == ShareResultStatus.success) {
             return true;
@@ -119,10 +116,7 @@ class ImageShareService {
         mimeType: 'image/png',
       );
       final result = await SharePlus.instance.share(
-        ShareParams(
-          files: [xFile],
-          text: text,
-        ),
+        ShareParams(files: [xFile], text: text),
       );
       return result.status == ShareResultStatus.success;
     } catch (e) {

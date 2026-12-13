@@ -5,14 +5,16 @@ import '../../../../../core/constants/k_spacing.dart';
 import '../../../../../core/widgets/premium_numeric_field.dart';
 import '../../../../../core/widgets/result_display_card.dart';
 import '../../../../../core/widgets/tool_page_scaffold.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class SeriesSummationScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const SeriesSummationScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<SeriesSummationScreen> createState() => _SeriesSummationScreenState();
+  ConsumerState<SeriesSummationScreen> createState() =>
+      _SeriesSummationScreenState();
 }
 
 class _SeriesSummationScreenState extends ConsumerState<SeriesSummationScreen> {
@@ -34,9 +36,12 @@ class _SeriesSummationScreenState extends ConsumerState<SeriesSummationScreen> {
 
     double s = 0.0;
     for (int i = k; i <= n; i++) {
-      if (_power == 1) s += i;
-      else if (_power == 2) s += (i * i);
-      else s += (i * i * i);
+      if (_power == 1)
+        s += i;
+      else if (_power == 2)
+        s += (i * i);
+      else
+        s += (i * i * i);
     }
 
     setState(() => _sum = s);
@@ -72,9 +77,27 @@ class _SeriesSummationScreenState extends ConsumerState<SeriesSummationScreen> {
         const SizedBox(height: KSpacing.md),
         Row(
           children: [
-            Expanded(child: PremiumNumericField(label: 'Lower Bound (k)', value: _startK, onChanged: (v) { _startK = v; _calculate(); })),
+            Expanded(
+              child: PremiumNumericField(
+                label: 'Lower Bound (k)',
+                value: _startK,
+                onChanged: (v) {
+                  _startK = v;
+                  _calculate();
+                },
+              ),
+            ),
             const SizedBox(width: KSpacing.md),
-            Expanded(child: PremiumNumericField(label: 'Upper Bound (n)', value: _endN, onChanged: (v) { _endN = v; _calculate(); })),
+            Expanded(
+              child: PremiumNumericField(
+                label: 'Upper Bound (n)',
+                value: _endN,
+                onChanged: (v) {
+                  _endN = v;
+                  _calculate();
+                },
+              ),
+            ),
           ],
         ),
       ],
@@ -84,7 +107,8 @@ class _SeriesSummationScreenState extends ConsumerState<SeriesSummationScreen> {
             label: 'Series Sum (Σ)',
             value: '${_sum!.toInt()}',
             secondaryLabel: 'Terms Count',
-            secondaryValue: '${(int.tryParse(_endN) ?? 0) - (int.tryParse(_startK) ?? 0) + 1}',
+            secondaryValue:
+                '${(int.tryParse(_endN) ?? 0) - (int.tryParse(_startK) ?? 0) + 1}',
             formula: 'Σ_{k=$_startK}^{$_endN} k^$_power',
             substitution: 'Total Sum = ${_sum!.toInt()}',
           ),

@@ -15,10 +15,12 @@ class DiophantineEquationScreen extends ConsumerStatefulWidget {
   const DiophantineEquationScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<DiophantineEquationScreen> createState() => _DiophantineEquationScreenState();
+  ConsumerState<DiophantineEquationScreen> createState() =>
+      _DiophantineEquationScreenState();
 }
 
-class _DiophantineEquationScreenState extends ConsumerState<DiophantineEquationScreen> {
+class _DiophantineEquationScreenState
+    extends ConsumerState<DiophantineEquationScreen> {
   String _a = '15';
   String _b = '21';
   String _c = '6';
@@ -26,9 +28,11 @@ class _DiophantineEquationScreenState extends ConsumerState<DiophantineEquationS
   @override
   void initState() {
     super.initState();
-    if (widget.initialStateJson != null && widget.initialStateJson!.isNotEmpty) {
+    if (widget.initialStateJson != null &&
+        widget.initialStateJson!.isNotEmpty) {
       try {
-        final map = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final map =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _a = map['a']?.toString() ?? '15';
         _b = map['b']?.toString() ?? '21';
         _c = map['c']?.toString() ?? '6';
@@ -47,7 +51,9 @@ class _DiophantineEquationScreenState extends ConsumerState<DiophantineEquationS
   void _logHistory(String expression, String result) {
     try {
       final stateJson = jsonEncode({'a': _a, 'b': _b, 'c': _c});
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             expression,
             result,
             toolRoute: '/tools/math/diophantine_equation',
@@ -58,14 +64,15 @@ class _DiophantineEquationScreenState extends ConsumerState<DiophantineEquationS
 
   @override
   Widget build(BuildContext context) {
-
     final a = int.tryParse(_a) ?? 1;
     final b = int.tryParse(_b) ?? 1;
     final c = int.tryParse(_c) ?? 1;
     final res = NumberTheoryEngine.solveDiophantine(a, b, c);
     final hasSol = res['hasSolution'] as bool? ?? false;
     final gcd = res['gcd'] as int? ?? 1;
-    final genStr = hasSol ? res['generalSolution'] as String : res['error'] as String;
+    final genStr = hasSol
+        ? res['generalSolution'] as String
+        : res['error'] as String;
 
     return ToolPageScaffold(
       title: 'Linear Diophantine Equation',
@@ -77,26 +84,27 @@ class _DiophantineEquationScreenState extends ConsumerState<DiophantineEquationS
         ResultDisplayCard(
           title: 'Result',
           value: 'gcd(a, b) = $gcd',
-          details: 'Has Solution: $hasSol\ngcd($a, $b) = $gcd\nSolution:\n$genStr',
+          details:
+              'Has Solution: $hasSol\ngcd($a, $b) = $gcd\nSolution:\n$genStr',
         ),
         const SizedBox(height: KSpacing.lg),
-          PremiumNumericField(
-            label: 'Coefficient a',
-            initialValue: _a,
-            onChanged: (val) => setState(() => _a = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Coefficient b',
-            initialValue: _b,
-            onChanged: (val) => setState(() => _b = val),
-          ),
-          const SizedBox(height: KSpacing.md),
-          PremiumNumericField(
-            label: 'Constant c',
-            initialValue: _c,
-            onChanged: (val) => setState(() => _c = val),
-          ),
+        PremiumNumericField(
+          label: 'Coefficient a',
+          initialValue: _a,
+          onChanged: (val) => setState(() => _a = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Coefficient b',
+          initialValue: _b,
+          onChanged: (val) => setState(() => _b = val),
+        ),
+        const SizedBox(height: KSpacing.md),
+        PremiumNumericField(
+          label: 'Constant c',
+          initialValue: _c,
+          onChanged: (val) => setState(() => _c = val),
+        ),
       ],
     );
   }

@@ -147,9 +147,9 @@ class _TableExplorerViewState extends ConsumerState<TableExplorerView> {
           final formatted = rounded % 1 == 0 && rounded.abs() < 1e14
               ? rounded.toInt().toString()
               : rounded
-                  .toStringAsFixed(6)
-                  .replaceAll(RegExp(r'0+$'), '')
-                  .replaceAll(RegExp(r'\.$'), '');
+                    .toStringAsFixed(6)
+                    .replaceAll(RegExp(r'0+$'), '')
+                    .replaceAll(RegExp(r'\.$'), '');
           _rows.add((x, formatted));
         }
       } catch (_) {
@@ -168,7 +168,9 @@ class _TableExplorerViewState extends ConsumerState<TableExplorerView> {
         'step': _step,
         'angleMode': _angleMode.name,
       });
-      ref.read(historyProvider.notifier).add(
+      ref
+          .read(historyProvider.notifier)
+          .add(
             'Table: f(x) = $_func',
             '${_rows.length} rows (${_fmtNum(_start)}..${_fmtNum(_end)}, step ${_fmtNum(_step)})',
             toolRoute: '/calculator/table',
@@ -234,7 +236,10 @@ class _TableExplorerViewState extends ConsumerState<TableExplorerView> {
               FilterChip(
                 label: Text(
                   _angleMode == AngleMode.radians ? 'RAD' : 'DEG',
-                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 selected: _angleMode == AngleMode.radians,
                 onSelected: (_) {
@@ -363,10 +368,8 @@ class _TableExplorerViewState extends ConsumerState<TableExplorerView> {
                 borderRadius: KRadius.md,
                 child: ListView.separated(
                   itemCount: _rows.length,
-                  separatorBuilder: (_, __) => Divider(
-                    height: 1,
-                    color: palette.glassBorder,
-                  ),
+                  separatorBuilder: (_, __) =>
+                      Divider(height: 1, color: palette.glassBorder),
                   itemBuilder: (context, index) {
                     final (x, y) = _rows[index];
                     final xFormatted = x % 1 == 0
@@ -457,7 +460,10 @@ class _RangeInput extends StatelessWidget {
         isDense: true,
         filled: true,
         fillColor: palette.inputBg,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: 10,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(color: palette.glassBorder),

@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,14 +10,16 @@ import '../../../../core/widgets/result_display_card.dart';
 import '../../../../core/widgets/tool_page_scaffold.dart';
 import '../../../history/providers/history_provider.dart';
 import '../domain/engineering_engine.dart';
-import 'package:calculator/core/navigation/safe_navigation.dart';
+
+import 'package:kreatecalc/core/navigation/safe_navigation.dart';
 
 class RcTimeConstantScreen extends ConsumerStatefulWidget {
   final String? initialStateJson;
   const RcTimeConstantScreen({super.key, this.initialStateJson});
 
   @override
-  ConsumerState<RcTimeConstantScreen> createState() => _RcTimeConstantScreenState();
+  ConsumerState<RcTimeConstantScreen> createState() =>
+      _RcTimeConstantScreenState();
 }
 
 class _RcTimeConstantScreenState extends ConsumerState<RcTimeConstantScreen> {
@@ -30,7 +33,8 @@ class _RcTimeConstantScreenState extends ConsumerState<RcTimeConstantScreen> {
     super.initState();
     if (widget.initialStateJson != null) {
       try {
-        final data = jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
+        final data =
+            jsonDecode(widget.initialStateJson!) as Map<String, dynamic>;
         _resistance = data['resistance']?.toString() ?? '10000.0';
         _capacitance = data['capacitance']?.toString() ?? '0.0001';
       } catch (_) {}
@@ -56,13 +60,18 @@ class _RcTimeConstantScreenState extends ConsumerState<RcTimeConstantScreen> {
         _tau = t;
       });
 
-      final stateJson = jsonEncode({'resistance': _resistance, 'capacitance': _capacitance});
-      ref.read(historyProvider.notifier).add(
-        'RC Time Constant: $_resistance Ω × $_capacitance F',
-        '${t.toStringAsFixed(3)} s',
-        toolRoute: '/tools/engineering/rc_time_constant',
-        toolStateJson: stateJson,
-      );
+      final stateJson = jsonEncode({
+        'resistance': _resistance,
+        'capacitance': _capacitance,
+      });
+      ref
+          .read(historyProvider.notifier)
+          .add(
+            'RC Time Constant: $_resistance Ω × $_capacitance F',
+            '${t.toStringAsFixed(3)} s',
+            toolRoute: '/tools/engineering/rc_time_constant',
+            toolStateJson: stateJson,
+          );
     } catch (e) {
       setState(() {
         _tau = null;
@@ -124,7 +133,8 @@ class _RcTimeConstantScreenState extends ConsumerState<RcTimeConstantScreen> {
             secondaryLabel: 'Full Charge (5τ)',
             secondaryValue: '${(_tau! * 5.0).toStringAsFixed(3)} s',
             formula: 'τ = R × C',
-            substitution: 'τ = $_resistance Ω × $_capacitance F = ${_tau!.toStringAsFixed(3)} s',
+            substitution:
+                'τ = $_resistance Ω × $_capacitance F = ${_tau!.toStringAsFixed(3)} s',
           ),
         ],
       ],

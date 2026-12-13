@@ -2,12 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../domain/tool_definition.dart';
 
-enum MathFieldType {
-  number,
-  integer,
-  text,
-  choice,
-}
+enum MathFieldType { number, integer, text, choice }
 
 class MathFieldChoice {
   final String value;
@@ -47,17 +42,16 @@ class MathFieldSpec {
     String? suffix,
     bool Function(Map<String, String> values)? visibleWhen,
     String Function(Map<String, String> values)? dynamicLabel,
-  }) =>
-      MathFieldSpec(
-        key: key,
-        label: label,
-        type: MathFieldType.number,
-        defaultValue: defaultValue,
-        hint: hint,
-        suffix: suffix,
-        visibleWhen: visibleWhen,
-        dynamicLabel: dynamicLabel,
-      );
+  }) => MathFieldSpec(
+    key: key,
+    label: label,
+    type: MathFieldType.number,
+    defaultValue: defaultValue,
+    hint: hint,
+    suffix: suffix,
+    visibleWhen: visibleWhen,
+    dynamicLabel: dynamicLabel,
+  );
 
   factory MathFieldSpec.integer({
     required String key,
@@ -67,17 +61,16 @@ class MathFieldSpec {
     String? suffix,
     bool Function(Map<String, String> values)? visibleWhen,
     String Function(Map<String, String> values)? dynamicLabel,
-  }) =>
-      MathFieldSpec(
-        key: key,
-        label: label,
-        type: MathFieldType.integer,
-        defaultValue: defaultValue,
-        hint: hint,
-        suffix: suffix,
-        visibleWhen: visibleWhen,
-        dynamicLabel: dynamicLabel,
-      );
+  }) => MathFieldSpec(
+    key: key,
+    label: label,
+    type: MathFieldType.integer,
+    defaultValue: defaultValue,
+    hint: hint,
+    suffix: suffix,
+    visibleWhen: visibleWhen,
+    dynamicLabel: dynamicLabel,
+  );
 
   factory MathFieldSpec.text({
     required String key,
@@ -87,17 +80,16 @@ class MathFieldSpec {
     String? suffix,
     bool Function(Map<String, String> values)? visibleWhen,
     String Function(Map<String, String> values)? dynamicLabel,
-  }) =>
-      MathFieldSpec(
-        key: key,
-        label: label,
-        type: MathFieldType.text,
-        defaultValue: defaultValue,
-        hint: hint,
-        suffix: suffix,
-        visibleWhen: visibleWhen,
-        dynamicLabel: dynamicLabel,
-      );
+  }) => MathFieldSpec(
+    key: key,
+    label: label,
+    type: MathFieldType.text,
+    defaultValue: defaultValue,
+    hint: hint,
+    suffix: suffix,
+    visibleWhen: visibleWhen,
+    dynamicLabel: dynamicLabel,
+  );
 
   factory MathFieldSpec.choice({
     required String key,
@@ -105,15 +97,14 @@ class MathFieldSpec {
     required String defaultValue,
     required List<MathFieldChoice> choices,
     bool Function(Map<String, String> values)? visibleWhen,
-  }) =>
-      MathFieldSpec(
-        key: key,
-        label: label,
-        type: MathFieldType.choice,
-        defaultValue: defaultValue,
-        choices: choices,
-        visibleWhen: visibleWhen,
-      );
+  }) => MathFieldSpec(
+    key: key,
+    label: label,
+    type: MathFieldType.choice,
+    defaultValue: defaultValue,
+    choices: choices,
+    visibleWhen: visibleWhen,
+  );
 }
 
 class MathPreset {
@@ -191,15 +182,15 @@ class MathToolSpec {
   String get route => '/tools/math/$id';
 
   ToolDefinition toToolDefinition() => ToolDefinition(
-        id: id,
-        title: title,
-        description: description,
-        icon: icon,
-        category: ToolCategory.mathematics,
-        subcategory: subcategory,
-        route: route,
-        keywords: keywords,
-      );
+    id: id,
+    title: title,
+    description: description,
+    icon: icon,
+    category: ToolCategory.mathematics,
+    subcategory: subcategory,
+    route: route,
+    keywords: keywords,
+  );
 
   static double reqNum(Map<String, String> values, String key, String label) {
     final raw = (values[key] ?? '').trim();
@@ -240,7 +231,9 @@ class MathToolSpec {
       final parts = exp.split('e');
       var mant = parts[0];
       if (mant.contains('.')) {
-        mant = mant.replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
+        mant = mant
+            .replaceAll(RegExp(r'0+$'), '')
+            .replaceAll(RegExp(r'\.$'), '');
       }
       return '${mant}e${parts[1]}';
     }
